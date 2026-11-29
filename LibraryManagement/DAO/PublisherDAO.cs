@@ -5,7 +5,7 @@ using System.Data;
 
 namespace LibraryManagement.DAO
 {
-    /// <summary>Nhà xuất bản</summary>
+    //Nhà xuất bản
     internal class PublisherDAO
     {
         private static PublisherDAO? instance;
@@ -23,8 +23,7 @@ namespace LibraryManagement.DAO
 
         private PublisherDAO() { }
 
-        /// <summary>Lấy toàn bộ nhà xuất bản</summary>
-        
+        //Lấy toàn bộ nhà xuất bản
         public List<Publisher> LoadPublisherList()
         {
             List<Publisher> publishers = new List<Publisher>();
@@ -37,8 +36,7 @@ namespace LibraryManagement.DAO
             return publishers;
         }
 
-        /// <summary>Tìm NXB theo tên (LIKE)</summary>
-        
+        //Tìm NXB theo tên (LIKE)
         public List<Publisher> SearchPublishers(string PublisherName)
         {
             List<Publisher> publishers = new List<Publisher>();
@@ -52,8 +50,7 @@ namespace LibraryManagement.DAO
             return publishers;
         }
 
-        /// <summary>Thêm NXB</summary>
-        
+        //Thêm NXB
         public bool AddPublisher(Publisher publisher)
         {
             string query = "EXEC USP_AddPublisher @name , @ID";
@@ -66,8 +63,7 @@ namespace LibraryManagement.DAO
             return false;
         }
 
-        /// <summary>Sửa NXB theo publisher.ID</summary>
-        
+        //Sửa NXB theo publisher.ID
         public bool UpdatePublisher(Publisher publisher)
         {
             string query = "EXEC USP_UpdatePublisher @publisherId , @name";
@@ -75,7 +71,7 @@ namespace LibraryManagement.DAO
             return result > 0;
         }
 
-        /// <summary>Xóa NXB; trả false nếu còn sách của NXB này</summary>
+        //Xóa NXB; trả false nếu còn sách của NXB này
         
         public bool DeletePublisher(int publisherId)
         {
@@ -84,8 +80,7 @@ namespace LibraryManagement.DAO
             return result > 0;
         }
 
-        /// <summary>Kiểm tra trùng tên NXB</summary>
-        
+        //Kiểm tra trùng tên NXB
         public bool IsNameExists(string name)
         {
             string query = "EXEC USP_IsPublisherNameExists @name";

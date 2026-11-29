@@ -5,7 +5,7 @@ using System.Data;
 
 namespace LibraryManagement.DAO
 {
-    /// <summary>Thống kê, báo cáo</summary>
+    //Thống kê, báo cáo
     internal class StatisticalDAO
     {
         private static StatisticalDAO? instance;
@@ -23,8 +23,7 @@ namespace LibraryManagement.DAO
 
         private StatisticalDAO() { }
 
-        /// <summary>Tổng phiếu mượn, đã trả, chưa trả, tổng phạt trong khoảng ngày</summary>
-        
+        //Tổng phiếu mượn, đã trả, chưa trả, tổng phạt trong khoảng ngày
         public BorrowSummary GetSummary(DateTime fromDate, DateTime toDate)
         {
             string query = "EXEC USP_GetBorrowSummary @fromDate , @toDate";
@@ -37,8 +36,7 @@ namespace LibraryManagement.DAO
             return new BorrowSummary();
         }
 
-        /// <summary>Số lượt mượn, trả và tiền phạt theo từng ngày</summary>
-        
+        //Số lượt mượn, trả và tiền phạt theo từng ngày
         public List<BorrowStat> GetBorrowReturnByDate(DateTime fromDate, DateTime toDate)
         {
             string query = "EXEC USP_GetBorrowReturnByDate @fromDate , @toDate";
@@ -52,8 +50,7 @@ namespace LibraryManagement.DAO
             return stats;
         }
 
-        /// <summary>Top sách được mượn nhiều nhất trong khoảng ngày</summary>
-        
+        //Top sách được mượn nhiều nhất trong khoảng ngày
         public List<TopBook> GetTopBorrowedBooks(int top, DateTime fromDate, DateTime toDate)
         {
             string query = "EXEC USP_GetTopBorrowedBooks @top , @fromDate , @toDate";

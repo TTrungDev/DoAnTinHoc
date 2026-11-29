@@ -5,7 +5,7 @@ using System.Data;
 
 namespace LibraryManagement.DAO
 {
-    /// <summary>Sách, tìm kiếm, lọc, sắp xếp</summary>
+    //Sách, tìm kiếm, lọc, sắp xếp
     internal class BookDAO
     {
         private static BookDAO instance;
@@ -21,10 +21,7 @@ namespace LibraryManagement.DAO
             private set { instance = value; }
         }
 
-        private BookDAO() { }
-
-        /// <summary>Lấy toàn bộ sách (JOIN để có CategoryName, AuthorName, PublisherName)</summary>
-        
+        //Lấy toàn bộ sách (JOIN để có CategoryName, AuthorName, PublisherName)
         public List<Book> LoadBookList()
         {
             List<Book> books = new List<Book>();
@@ -37,8 +34,7 @@ namespace LibraryManagement.DAO
             return books;
         }
 
-        /// <summary>Tìm/lọc/sắp xếp. criteria: ID | Title | Author | Publisher | Category (rỗng = tìm mọi cột). categoryId null = không lọc. sortBy: Title | PublishYear | Quantity</summary>
-        
+        //Tìm/lọc/sắp xếp. criteria: ID | Title | Author | Publisher | Category (rỗng = tìm mọi cột). categoryId null = không lọc. sortBy: Title | PublishYear | Quantity
         public List<Book> SearchBooks(string title, string criteria, int? categoryId, string sortBy, bool ascending)
         {
            string query = "EXEC USP_SearchBooks @title , @criteria , @categoryId , @sortBy , @ascending";
@@ -52,8 +48,7 @@ namespace LibraryManagement.DAO
             return books;
         }
 
-        /// <summary>Lấy 1 cuốn sách, không có thì null</summary>
-        
+        //Lấy 1 cuốn sách, không có thì null
         public Book? GetBookById(int bookId)
         {
             string query = "EXEC USP_GetBookById @bookId";
@@ -65,8 +60,7 @@ namespace LibraryManagement.DAO
             return null;
         }
 
-        /// <summary>Thêm sách (Available ban đầu = Quantity)</summary>
-        
+        //Thêm sách (Available ban đầu = Quantity)
         public bool AddBook(Book book)
         {
             string query = "EXEC USP_AddBook @title , @authorId , @publisherId , @categoryId , @publishYear , @quantity";
@@ -74,7 +68,7 @@ namespace LibraryManagement.DAO
             return result > 0;
         }
 
-        /// <summary>Sửa sách theo book.ID</summary>
+        //Sửa sách theo book.ID
         
         public bool UpdateBook(Book book)
         {
@@ -84,8 +78,7 @@ namespace LibraryManagement.DAO
 
         }
 
-        /// <summary>Xóa sách; trả false nếu sách đã có trong phiếu mượn</summary>
-        
+        //Xóa sách; trả false nếu sách đã có trong phiếu mượn
         public bool DeleteBook(int bookId)
         {
             string query = "EXEC USP_DeleteBook @bookId";
@@ -93,8 +86,7 @@ namespace LibraryManagement.DAO
             return result > 0;
         }
 
-        /// <summary>Các sách độc giả đã mượn (có Description), làm dữ liệu cho AI đề xuất</summary>
-        
+        //Các sách độc giả đã mượn (có Description), làm dữ liệu cho AI đề xuất
         public List<Book> LoadBooksBorrowedByReader(int readerId)
         {
             string query = "EXEC USP_GetBooksBorrowedByReader @readerId";

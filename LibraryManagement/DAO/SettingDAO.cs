@@ -5,7 +5,7 @@ using System.Data;
 
 namespace LibraryManagement.DAO
 {
-    /// <summary>Cấu hình hệ thống do Admin chỉnh</summary>
+    //Cấu hình hệ thống do Admin chỉnh
     internal class SettingDAO
     {
         private static SettingDAO? instance;
@@ -23,8 +23,7 @@ namespace LibraryManagement.DAO
 
         private SettingDAO() { }
 
-        /// <summary>Lấy toàn bộ cấu hình</summary>
-        
+        //Lấy toàn bộ cấu hình
         public List<Setting> LoadSettingList()
         {
             List<Setting> settings = new List<Setting>();
@@ -37,8 +36,7 @@ namespace LibraryManagement.DAO
             return settings;
         }
 
-        /// <summary>Giá trị của 1 cấu hình, không có thì trả chuỗi rỗng</summary>
-        
+        //Giá trị của 1 cấu hình, không có thì trả chuỗi rỗng
         public string GetValue(string key)
         {
             string query = "EXEC USP_GetSettingValue @key";
@@ -50,8 +48,7 @@ namespace LibraryManagement.DAO
             return string.Empty;
         }
 
-        /// <summary>Cập nhật giá trị cấu hình</summary>
-        
+        //Cập nhật giá trị cấu hình
         public bool UpdateSetting(string key, string value)
         {
             string query = "EXEC USP_UpdateSetting @key , @value";
@@ -59,24 +56,21 @@ namespace LibraryManagement.DAO
             return result > 0;
         }
 
-        /// <summary>Tiền phạt mỗi ngày trễ (khóa FinePerDay)</summary>
-        
+        //Tiền phạt mỗi ngày trễ (khóa FinePerDay)
         public decimal GetFinePerDay()
         {
             string finePerDayStr = GetValue("FinePerDay");
             return decimal.TryParse(finePerDayStr, out decimal finePerDay) ? finePerDay : 0;
         }
 
-        /// <summary>Số ngày mượn tối đa (khóa MaxBorrowDays)</summary>
-        
+        //Số ngày mượn tối đa (khóa MaxBorrowDays)
         public int GetMaxBorrowDays()
         {
             string maxBorrowDaysStr = GetValue("MaxBorrowDays");
             return int.TryParse(maxBorrowDaysStr, out int maxBorrowDays) ? maxBorrowDays : 0;
         }
 
-        /// <summary>Số sách tối đa mỗi độc giả mượn cùng lúc (khóa MaxBooksPerReader)</summary>
-        
+        //Số sách tối đa mỗi độc giả mượn cùng lúc (khóa MaxBooksPerReader)
         public int GetMaxBooksPerReader()
         {
             string maxBooksPerReaderStr = GetValue("MaxBooksPerReader");

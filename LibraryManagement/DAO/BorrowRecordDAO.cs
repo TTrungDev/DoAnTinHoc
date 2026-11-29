@@ -5,7 +5,7 @@ using System.Data;
 
 namespace LibraryManagement.DAO
 {
-    /// <summary>Phiếu mượn sách</summary>
+    //Phiếu mượn sách
     internal class BorrowRecordDAO
     {
         private static BorrowRecordDAO? instance;
@@ -23,8 +23,8 @@ namespace LibraryManagement.DAO
 
         private BorrowRecordDAO() { }
 
-        /// <summary>Lập phiếu mượn: thêm BorrowRecords + BorrowDetails (record.Details) và trừ Books.Available trong 1 transaction. Trả BorrowID mới, thất bại trả 0</summary>
-        
+        //Lập phiếu mượn: thêm BorrowRecords + BorrowDetails (record.Details) và trừ Books.Available trong 1 transaction. Trả BorrowID mới, thất bại trả 0
+
         public int CreateBorrowRecord(BorrowRecord record)
         {
             string query = "EXEC USP_CreateBorrowRecord @readerId , @issuedBy , @borrowDate , @dueDate";
@@ -34,8 +34,7 @@ namespace LibraryManagement.DAO
             return (result != null && result != DBNull.Value) ? Convert.ToInt32(result) : 0;
         }
 
-        /// <summary>Danh sách phiếu mượn (có ReaderName, IssuedByName), mới nhất trước</summary>
-        
+        //Danh sách phiếu mượn (có ReaderName, IssuedByName), mới nhất trước
         public List<BorrowRecord> LoadBorrowRecordList()
         {
             List<BorrowRecord> records = new List<BorrowRecord>();
@@ -48,8 +47,7 @@ namespace LibraryManagement.DAO
             return records;
         }
 
-        /// <summary>Phiếu mượn của 1 độc giả (dùng cho lịch sử của độc giả)</summary>
-        
+        //Phiếu mượn của 1 độc giả (dùng cho lịch sử của độc giả)
         public List<BorrowRecord> LoadBorrowRecordsByReader(int readerId)
         {
             List<BorrowRecord> records = new List<BorrowRecord>();
@@ -62,8 +60,7 @@ namespace LibraryManagement.DAO
             return records;
         }
 
-        /// <summary>Các cuốn trong 1 phiếu (có BookTitle)</summary>
-        
+        //Các cuốn trong 1 phiếu (có BookTitle)
         public List<BorrowDetail> LoadBorrowDetails(int borrowId)
         {
             List<BorrowDetail> details = new List<BorrowDetail>();
@@ -76,8 +73,7 @@ namespace LibraryManagement.DAO
             return details;
         }
 
-        /// <summary>Tổng số cuốn độc giả đang mượn chưa trả (kiểm tra MaxBooksPerReader)</summary>
-        
+        //Tổng số cuốn độc giả đang mượn chưa trả (kiểm tra MaxBooksPerReader)
         public int CountBooksBorrowing(int readerId)
         {
             string query = "EXEC USP_CountBooksBorrowing @readerId";
@@ -85,8 +81,7 @@ namespace LibraryManagement.DAO
             return (result != null && result != DBNull.Value) ? Convert.ToInt32(result) : 0;
         }
 
-        /// <summary>Độc giả có sách quá hạn chưa trả không (nếu có thì không cho mượn)</summary>
-        
+        //Độc giả có sách quá hạn chưa trả không (nếu có thì không cho mượn)
         public bool HasOverdue(int readerId)
         {
            string query = "EXEC USP_HasOverdue @readerId";
@@ -94,8 +89,7 @@ namespace LibraryManagement.DAO
             return (result != null && result != DBNull.Value) ? Convert.ToInt32(result) > 0 : false;
         }
 
-        /// <summary>Số cuốn còn trong kho của 1 sách</summary>
-        
+        //Số cuốn còn trong kho của 1 sách
         public int GetAvailable(int bookId)
         {
             string query = "EXEC USP_GetAvailable @bookId";

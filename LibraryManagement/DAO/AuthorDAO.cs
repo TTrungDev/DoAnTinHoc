@@ -5,7 +5,7 @@ using System.Data;
 
 namespace LibraryManagement.DAO
 {
-    /// <summary>Tác giả</summary>
+    //Tác giả
     internal class AuthorDAO
     {
         private static AuthorDAO? instance;
@@ -23,8 +23,7 @@ namespace LibraryManagement.DAO
 
         private AuthorDAO() { }
 
-        /// <summary>Lấy toàn bộ tác giả</summary>
-        
+        //Lấy toàn bộ tác giả
         public List<Author> LoadAuthorList()
         {
             List<Author> authors = new List<Author>();
@@ -37,8 +36,7 @@ namespace LibraryManagement.DAO
             return authors;
         }
 
-        /// <summary>Tìm tác giả theo tên (LIKE)</summary>
-        
+        //Tìm tác giả theo tên (LIKE)
         public List<Author> SearchAuthors(string AuthorsName)
         {
             string query = "EXEC USP_SearchAuthors @AthorsName";
@@ -52,8 +50,7 @@ namespace LibraryManagement.DAO
             return authors;
         }
 
-        /// <summary>Thêm tác giả</summary>
-        
+        //Thêm tác giả
         public bool AddAuthor(Author author)
         {
             string query = "EXEC USP_AddAuthor @name , @ID";
@@ -61,8 +58,7 @@ namespace LibraryManagement.DAO
             return result > 0;
         }
 
-        /// <summary>Sửa tác giả theo author.ID</summary>
-        
+        //Sửa tác giả theo author.ID
         public bool UpdateAuthor(Author author)
         {
             string query = "EXEC USP_UpdateAuthor @name , @ID";
@@ -70,9 +66,8 @@ namespace LibraryManagement.DAO
             return result > 0;
         }
 
-        /// <summary>Xóa tác giả; trả false nếu còn sách của tác giả này</summary>
-        
-        public bool DeleteAuthor(int authorId)
+        //Xóa tác giả; trả false nếu còn sách của tác giả này
+         public bool DeleteAuthor(int authorId)
         {
             string query = "EXEC USP_DeleteAuthor @authorId";
             int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { authorId });

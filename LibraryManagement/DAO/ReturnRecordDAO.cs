@@ -5,7 +5,7 @@ using System.Data;
 
 namespace LibraryManagement.DAO
 {
-    /// <summary>Trả sách và tính phạt</summary>
+    //Trả sách và tính phạt
     internal class ReturnRecordDAO
     {
         private static ReturnRecordDAO? instance;
@@ -23,8 +23,7 @@ namespace LibraryManagement.DAO
 
         private ReturnRecordDAO() { }
 
-        /// <summary>Các cuốn độc giả đang mượn chưa trả (có BookTitle, BorrowDate, DueDate)</summary>
-        
+        //Các cuốn độc giả đang mượn chưa trả (có BookTitle, BorrowDate, DueDate)
         public List<BorrowDetail> LoadUnreturnedDetails(int readerId)
         {
             List<BorrowDetail> unreturnedDetails = new List<BorrowDetail>();
@@ -38,8 +37,7 @@ namespace LibraryManagement.DAO
             return unreturnedDetails;
         }
 
-        /// <summary>Các cuốn chưa trả của 1 phiếu (tìm theo mã phiếu)</summary>
-        
+        //Các cuốn chưa trả của 1 phiếu (tìm theo mã phiếu)
         public List<BorrowDetail> LoadUnreturnedDetailsByBorrowId(int borrowId)
         {
             List<BorrowDetail> unreturnedDetails = new List<BorrowDetail>();
@@ -53,8 +51,7 @@ namespace LibraryManagement.DAO
             return unreturnedDetails;
         }
 
-        /// <summary>Tiền phạt = số ngày trễ x FinePerDay (lấy từ Settings). Không trễ trả 0</summary>
-        
+        //Tiền phạt = số ngày trễ x FinePerDay (lấy từ Settings). Không trễ trả 0
         public decimal CalculateFine(DateTime dueDate, DateTime returnDate)
         {
             string query = "EXEC USP_GetFinePerDay";
@@ -71,8 +68,7 @@ namespace LibraryManagement.DAO
             return 0;
         }
 
-        /// <summary>Trả các cuốn đã chọn trong 1 transaction: ghi ReturnDate và FineAmount, cộng lại Available, trừ phạt vào Balance, ghi WalletTransactions (Fine). Thất bại thì message nêu lý do</summary>
-        
+        //Trả các cuốn đã chọn trong 1 transaction: ghi ReturnDate và FineAmount, cộng lại Available, trừ phạt vào Balance, ghi WalletTransactions (Fine). Thất bại thì message nêu lý do
         public bool ReturnBooks(List<int> detailIds, DateTime returnDate, int staffId, out string message)
         {
             message = string.Empty;

@@ -5,7 +5,7 @@ using System.Data;
 
 namespace LibraryManagement.DAO
 {
-    /// <summary>Sách quá hạn</summary>
+    //Sách quá hạn
     internal class OverdueDAO
     {
         private static OverdueDAO? instance;
@@ -23,8 +23,7 @@ namespace LibraryManagement.DAO
 
         private OverdueDAO() { }
 
-        /// <summary>Sách quá hạn chưa trả: DaysLate = hôm nay - DueDate, FineAmount = DaysLate x FinePerDay. Tính bằng query, không lưu cứng</summary>
-        
+        //Sách quá hạn chưa trả: DaysLate = hôm nay - DueDate, FineAmount = DaysLate x FinePerDay. Tính bằng query, không lưu cứng
         public List<OverdueItem> LoadOverdueList()
         {
             List<OverdueItem> overdueItems = new List<OverdueItem>();
@@ -37,8 +36,7 @@ namespace LibraryManagement.DAO
             return overdueItems;
         }
 
-        /// <summary>Tìm trong danh sách quá hạn theo tên độc giả hoặc tên sách</summary>
-        
+        //Tìm trong danh sách quá hạn theo tên độc giả hoặc tên sách
         public List<OverdueItem> SearchOverdue(string ReaderName, string BookTitle)
         {
             List<OverdueItem> overdueItems = new List<OverdueItem>();
