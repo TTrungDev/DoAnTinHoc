@@ -1,3 +1,5 @@
+USE LibraryManagement; 
+GO
 -- Books
 
 -- Lấy thông tin tất cả các sách
@@ -87,20 +89,11 @@ GO
 --GO
 
 
---exec USP_AddBook @title = 'wbbbbbb', @categoryId = 24,
---@authorId = 30, @publisherId =20,
---@publishYear =2099, @quantity =5, @description =''
-
---UPDATE Books
---    SET Available =5
---    WHERE BookID = 50
-
-
---exec USP_DeleteBook @bookId = 50
---exec USP_DeleteBook @bookId = 51
-
-
---exec USP_GetBooks
-
---select * from books
-
+-- Số cuốn còn trong kho của 1 sách
+CREATE OR ALTER PROC USP_GetAvailable 
+@bookId INT
+AS
+BEGIN
+    SELECT Available FROM Books WHERE BookID = @bookId;
+END
+GO

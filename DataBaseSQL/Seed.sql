@@ -62,6 +62,7 @@ INSERT INTO Accounts (UserID, Username, PasswordHash, Role) VALUES
 (@Tuan,  'tuan',  CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'docgia123'), 2), 'Reader'),
 (@Han,   'han',   CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'docgia123'), 2), 'Reader');
 
+
 -- ---------- Lịch sử quỹ (Amount dương = nạp, âm = trừ phạt) ----------
 -- Số dư Users.Balance ở trên đã khớp với các giao dịch này
 INSERT INTO WalletTransactions (UserID, Amount, TransType, Note, CreatedBy, CreatedAt) VALUES
@@ -72,7 +73,7 @@ INSERT INTO WalletTransactions (UserID, Amount, TransType, Note, CreatedBy, Crea
 (@Nhung, 20000,  'Deposit', N'Nạp quỹ tại quầy',          @Khoa, DATEADD(DAY,-26,GETDATE())),
 (@Han,   50000,  'Deposit', N'Nạp quỹ tại quầy',          @Khoa, DATEADD(DAY,-45,GETDATE())),
 (@Han,   -4000,  'Fine',    N'Phạt trả sách trễ 2 ngày',  @Khoa, DATEADD(DAY,-24,GETDATE()));
-GO
+
 
 -- ---------- Danh mục ----------
 INSERT INTO Categories (CategoryName, Description) VALUES
@@ -161,42 +162,42 @@ DECLARE @bSapiens INT    = (SELECT BookID FROM Books WHERE Title = N'Sapiens: L�
 DECLARE @bHomoDeus INT   = (SELECT BookID FROM Books WHERE Title = N'Homo Deus');
 DECLARE @bThoiGian INT   = (SELECT BookID FROM Books WHERE Title = N'Lược sử thời gian');
 
----- ---------- Phiếu mượn ----------
----- BR1: đã trả hết, 1 cuốn trả trễ 4 ngày (phạt 8.000)
---INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@An, @Lan, DATEADD(DAY,-30,@Today), DATEADD(DAY,-16,@Today));
---DECLARE @br1 INT = SCOPE_IDENTITY();
----- BR2: Hà trả 1 cuốn đúng hạn, còn 1 cuốn QUÁ HẠN 6 ngày
---INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@Ha, @Khoa, DATEADD(DAY,-20,@Today), DATEADD(DAY,-6,@Today));
---DECLARE @br2 INT = SCOPE_IDENTITY();
----- BR3: Bảo đang mượn, chưa tới hạn
---INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@Bao, @Lan, DATEADD(DAY,-10,@Today), DATEADD(DAY,4,@Today));
---DECLARE @br3 INT = SCOPE_IDENTITY();
----- BR4: Nhung QUÁ HẠN 11 ngày, cả 2 cuốn chưa trả
---INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@Nhung, @Khoa, DATEADD(DAY,-25,@Today), DATEADD(DAY,-11,@Today));
---DECLARE @br4 INT = SCOPE_IDENTITY();
----- BR5: Tuấn đang mượn, chưa tới hạn (mượn 2 cuốn Dế Mèn)
---INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@Tuan, @Lan, DATEADD(DAY,-5,@Today), DATEADD(DAY,9,@Today));
---DECLARE @br5 INT = SCOPE_IDENTITY();
----- BR6: Hân đã trả hết, 1 cuốn trễ 2 ngày (phạt 4.000)
---INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@Han, @Khoa, DATEADD(DAY,-40,@Today), DATEADD(DAY,-26,@Today));
---DECLARE @br6 INT = SCOPE_IDENTITY();
----- BR7: An mượn thêm, chưa tới hạn
---INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@An, @Lan, DATEADD(DAY,-3,@Today), DATEADD(DAY,11,@Today));
---DECLARE @br7 INT = SCOPE_IDENTITY();
+-- ---------- Phiếu mượn ----------
+-- BR1: đã trả hết, 1 cuốn trả trễ 4 ngày (phạt 8.000)
+INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@An, @Lan, DATEADD(DAY,-30,@Today), DATEADD(DAY,-16,@Today));
+DECLARE @br1 INT = SCOPE_IDENTITY();
+-- BR2: Hà trả 1 cuốn đúng hạn, còn 1 cuốn QUÁ HẠN 6 ngày
+INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@Ha, @Khoa, DATEADD(DAY,-20,@Today), DATEADD(DAY,-6,@Today));
+DECLARE @br2 INT = SCOPE_IDENTITY();
+-- BR3: Bảo đang mượn, chưa tới hạn
+INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@Bao, @Lan, DATEADD(DAY,-10,@Today), DATEADD(DAY,4,@Today));
+DECLARE @br3 INT = SCOPE_IDENTITY();
+-- BR4: Nhung QUÁ HẠN 11 ngày, cả 2 cuốn chưa trả
+INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@Nhung, @Khoa, DATEADD(DAY,-25,@Today), DATEADD(DAY,-11,@Today));
+DECLARE @br4 INT = SCOPE_IDENTITY();
+-- BR5: Tuấn đang mượn, chưa tới hạn (mượn 2 cuốn Dế Mèn)
+INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@Tuan, @Lan, DATEADD(DAY,-5,@Today), DATEADD(DAY,9,@Today));
+DECLARE @br5 INT = SCOPE_IDENTITY();
+-- BR6: Hân đã trả hết, 1 cuốn trễ 2 ngày (phạt 4.000)
+INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@Han, @Khoa, DATEADD(DAY,-40,@Today), DATEADD(DAY,-26,@Today));
+DECLARE @br6 INT = SCOPE_IDENTITY();
+-- BR7: An mượn thêm, chưa tới hạn
+INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate) VALUES (@An, @Lan, DATEADD(DAY,-3,@Today), DATEADD(DAY,11,@Today));
+DECLARE @br7 INT = SCOPE_IDENTITY();
 
----- ---------- Chi tiết phiếu mượn (ReturnDate NULL = chưa trả) ----------
---INSERT INTO BorrowDetails (BorrowID, BookID, Quantity, ReturnDate, FineAmount) VALUES
---(@br1, @bMatBiec,    1, DATEADD(DAY,-18,@Today), 0),
---(@br1, @bChiPheo,    1, DATEADD(DAY,-12,@Today), 8000),
---(@br2, @bDacNhanTam, 1, DATEADD(DAY,-8,@Today),  0),
---(@br2, @bGiaKim,     1, NULL, 0),
---(@br3, @bCleanCode,  1, NULL, 0),
---(@br3, @bSapiens,    1, NULL, 0),
---(@br4, @bHoaVang,    1, NULL, 0),
---(@br4, @bThoiGian,   1, NULL, 0),
---(@br5, @bDeMen,      2, NULL, 0),
---(@br5, @bDacNhanTam, 1, NULL, 0),
---(@br6, @bMatBiec,    1, DATEADD(DAY,-27,@Today), 0),
---(@br6, @bHomoDeus,   1, DATEADD(DAY,-24,@Today), 4000),
---(@br7, @bVeTuoiTho,  1, NULL, 0);
+-- ---------- Chi tiết phiếu mượn (ReturnDate NULL = chưa trả) ----------
+INSERT INTO BorrowDetails (BorrowID, BookID, Quantity, ReturnDate, FineAmount) VALUES
+(@br1, @bMatBiec,    1, DATEADD(DAY,-18,@Today), 0),
+(@br1, @bChiPheo,    1, DATEADD(DAY,-12,@Today), 8000),
+(@br2, @bDacNhanTam, 1, DATEADD(DAY,-8,@Today),  0),
+(@br2, @bGiaKim,     1, NULL, 0),
+(@br3, @bCleanCode,  1, NULL, 0),
+(@br3, @bSapiens,    1, NULL, 0),
+(@br4, @bHoaVang,    1, NULL, 0),
+(@br4, @bThoiGian,   1, NULL, 0),
+(@br5, @bDeMen,      2, NULL, 0),
+(@br5, @bDacNhanTam, 1, NULL, 0),
+(@br6, @bMatBiec,    1, DATEADD(DAY,-27,@Today), 0),
+(@br6, @bHomoDeus,   1, DATEADD(DAY,-24,@Today), 4000),
+(@br7, @bVeTuoiTho,  1, NULL, 0);
 
