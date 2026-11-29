@@ -24,7 +24,7 @@ namespace LibraryManagement.DAO
         private BorrowRecordDAO() { }
 
         /// <summary>Lập phiếu mượn: thêm BorrowRecords + BorrowDetails (record.Details) và trừ Books.Available trong 1 transaction. Trả BorrowID mới, thất bại trả 0</summary>
-        /// <remarks>SP đề xuất: USP_CreateBorrowRecord</remarks>
+        
         public int CreateBorrowRecord(BorrowRecord record)
         {
             string query = "EXEC USP_CreateBorrowRecord @readerId , @issuedBy , @borrowDate , @dueDate";
@@ -35,7 +35,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Danh sách phiếu mượn (có ReaderName, IssuedByName), mới nhất trước</summary>
-        /// <remarks>SP đề xuất: USP_GetBorrowRecords</remarks>
+        
         public List<BorrowRecord> LoadBorrowRecordList()
         {
             List<BorrowRecord> records = new List<BorrowRecord>();
@@ -49,7 +49,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Phiếu mượn của 1 độc giả (dùng cho lịch sử của độc giả)</summary>
-        /// <remarks>SP đề xuất: USP_GetBorrowRecordsByReader</remarks>
+        
         public List<BorrowRecord> LoadBorrowRecordsByReader(int readerId)
         {
             List<BorrowRecord> records = new List<BorrowRecord>();
@@ -63,7 +63,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Các cuốn trong 1 phiếu (có BookTitle)</summary>
-        /// <remarks>SP đề xuất: USP_GetBorrowDetails</remarks>
+        
         public List<BorrowDetail> LoadBorrowDetails(int borrowId)
         {
             List<BorrowDetail> details = new List<BorrowDetail>();
@@ -77,7 +77,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Tổng số cuốn độc giả đang mượn chưa trả (kiểm tra MaxBooksPerReader)</summary>
-        /// <remarks>SP đề xuất: USP_CountBooksBorrowing</remarks>
+        
         public int CountBooksBorrowing(int readerId)
         {
             string query = "EXEC USP_CountBooksBorrowing @readerId";
@@ -86,7 +86,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Độc giả có sách quá hạn chưa trả không (nếu có thì không cho mượn)</summary>
-        /// <remarks>SP đề xuất: USP_HasOverdue</remarks>
+        
         public bool HasOverdue(int readerId)
         {
            string query = "EXEC USP_HasOverdue @readerId";
@@ -95,7 +95,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Số cuốn còn trong kho của 1 sách</summary>
-        /// <remarks>SP đề xuất: USP_GetAvailable</remarks>
+        
         public int GetAvailable(int bookId)
         {
             string query = "EXEC USP_GetAvailable @bookId";

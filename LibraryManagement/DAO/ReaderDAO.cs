@@ -34,7 +34,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Lấy 1 độc giả, không có thì null</summary>
-        /// <remarks>SP đề xuất: USP_GetReaderById</remarks>
+        
         public Reader? GetReaderById(int readerId)
         {
             string query = "EXEC USP_GetReaderById @readerId";
@@ -48,7 +48,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Tìm theo tên, SĐT hoặc email (LIKE)</summary>
-        /// <remarks>SP đề xuất: USP_SearchReaders</remarks>
+        
         public List<Reader> SearchReaders(string fullname)
         {
             string query = "EXEC USP_SearchReaders @fullname";
@@ -63,7 +63,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Thêm độc giả (Users)</summary>
-        /// <remarks>SP đề xuất: USP_AddReader</remarks>
+        
         public bool AddReader(Reader reader)
         {
             string query = "EXEC USP_AddReader @fullname , @email , @phoneNumber , @address";
@@ -72,7 +72,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Sửa độc giả theo reader.ID (không sửa Balance)</summary>
-        /// <remarks>SP đề xuất: USP_UpdateReader</remarks>
+        
         public bool UpdateReader(Reader reader)
         {
             string query = "EXEC USP_UpdateReader @readerId , @fullname , @email , @phoneNumber , @address";
@@ -90,10 +90,20 @@ namespace LibraryManagement.DAO
             }
 
         /// <summary>Lịch sử nạp quỹ và phạt của độc giả, mới nhất trước</summary>
-        /// <remarks>SP đề xuất: USP_GetWalletHistory</remarks>
+        
         public List<WalletTransaction> LoadWalletHistory(int readerId)
+        {
+            List<WalletTransaction> transactions = new List<WalletTransaction>();
+            DataTable data = DataProvider.Instance.ExecuteQuery("EXEC USP_GetWalletHistory @readerId", new object[] { readerId });
+            foreach (DataRow item in data.Rows)
+            {
+                WalletTransaction transaction = new WalletTransaction(item);
+                transactions.Add(transaction);
+            }
+            return transactions;
+        }
         /// <summary>Xóa độc giả; trả false nếu còn sách chưa trả hoặc đã có phiếu mượn</summary>
-        /// <remarks>SP đề xuất: USP_DeleteReader</remarks>
+        
         public bool DeleteReader(int readerId)
         {
             string query = "EXEC USP_DeleteReader @readerId";
@@ -102,7 +112,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Kiểm tra trùng email (bỏ qua chính độc giả đang sửa)</summary>
-        /// <remarks>SP đề xuất: USP_IsEmailExists</remarks>
+        
         public bool IsEmailExists(string email, int? excludeReaderId = null)
         {
            string query = "EXEC USP_IsEmailExists @email , @excludeReaderId";
@@ -111,7 +121,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Số dư quỹ hiện tại</summary>
-        /// <remarks>SP đề xuất: USP_GetBalance</remarks>
+        
         public decimal GetBalance(int readerId)
         {
             string query = "EXEC USP_GetBalance @readerId";

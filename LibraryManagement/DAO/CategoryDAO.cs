@@ -44,7 +44,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Tìm thể loại theo tên (LIKE)</summary>
-        /// <remarks>SP đề xuất: USP_SearchCategories</remarks>
+        
         public List<Category> SearchCategories(string keyword)
         {
             List<Category> categoryList = new List<Category>();
@@ -61,7 +61,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Thêm thể loại</summary>
-        /// <remarks>SP đề xuất: USP_AddCategory</remarks>
+        
         public bool AddCategory(Category category)
         {
             string query = "EXEC USP_AddCategory @name , @ID";
@@ -70,7 +70,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Sửa thể loại theo category.ID</summary>
-        /// <remarks>SP đề xuất: USP_UpdateCategory</remarks>
+        
         public bool UpdateCategory(Category category)
         {
             string query = "EXEC USP_UpdateCategory @name , @ID";
@@ -79,7 +79,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Xóa thể loại; trả false nếu còn sách thuộc thể loại này</summary>
-        /// <remarks>SP đề xuất: USP_DeleteCategory</remarks>
+        
         public bool DeleteCategory(int categoryId)
         {
             string query = "EXEC USP_DeleteCategory @categoryId";
@@ -88,7 +88,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Kiểm tra trùng tên thể loại</summary>
-        /// <remarks>SP đề xuất: USP_IsCategoryNameExists</remarks>
+        
         public bool IsNameExists(string name)
         {
             string query = "EXEC USP_IsCategoryNameExists @name";

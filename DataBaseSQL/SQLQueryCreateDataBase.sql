@@ -186,3 +186,9 @@ BEGIN
     WHERE AuthorName LIKE '%' + @AuthorName + '%'
 END
 GO
+CREATE PROC USP_GetBorrowRecords
+AS
+BEGIN
+     
+END
+GO

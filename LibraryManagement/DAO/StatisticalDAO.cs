@@ -24,7 +24,7 @@ namespace LibraryManagement.DAO
         private StatisticalDAO() { }
 
         /// <summary>Tổng phiếu mượn, đã trả, chưa trả, tổng phạt trong khoảng ngày</summary>
-        /// <remarks>SP đề xuất: USP_GetBorrowSummary</remarks>
+        
         public BorrowSummary GetSummary(DateTime fromDate, DateTime toDate)
         {
             string query = "EXEC USP_GetBorrowSummary @fromDate , @toDate";
@@ -38,7 +38,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Số lượt mượn, trả và tiền phạt theo từng ngày</summary>
-        /// <remarks>SP đề xuất: USP_GetBorrowReturnByDate</remarks>
+        
         public List<BorrowStat> GetBorrowReturnByDate(DateTime fromDate, DateTime toDate)
         {
             string query = "EXEC USP_GetBorrowReturnByDate @fromDate , @toDate";
@@ -53,7 +53,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Top sách được mượn nhiều nhất trong khoảng ngày</summary>
-        /// <remarks>SP đề xuất: USP_GetTopBorrowedBooks</remarks>
+        
         public List<TopBook> GetTopBorrowedBooks(int top, DateTime fromDate, DateTime toDate)
         {
             string query = "EXEC USP_GetTopBorrowedBooks @top , @fromDate , @toDate";

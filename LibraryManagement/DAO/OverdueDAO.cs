@@ -24,7 +24,7 @@ namespace LibraryManagement.DAO
         private OverdueDAO() { }
 
         /// <summary>Sách quá hạn chưa trả: DaysLate = hôm nay - DueDate, FineAmount = DaysLate x FinePerDay. Tính bằng query, không lưu cứng</summary>
-        /// <remarks>SP đề xuất: USP_GetOverdueList</remarks>
+        
         public List<OverdueItem> LoadOverdueList()
         {
             List<OverdueItem> overdueItems = new List<OverdueItem>();
@@ -38,7 +38,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Tìm trong danh sách quá hạn theo tên độc giả hoặc tên sách</summary>
-        /// <remarks>SP đề xuất: USP_SearchOverdue</remarks>
+        
         public List<OverdueItem> SearchOverdue(string ReaderName, string BookTitle)
         {
             List<OverdueItem> overdueItems = new List<OverdueItem>();

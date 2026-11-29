@@ -5,17 +5,33 @@ using System.Data;
 namespace LibraryManagement.DTO
 {
     /// <summary>Tác giả (bảng Authors)</summary>
-    internal class Author
+    public class Author
     {
-        public int ID { get; set; }
-        public string Name { get; set; } = "";
+        private int iD;
+        private string authorsName;
 
+        public int ID
+        {
+            get { return iD; }
+            set { iD = value; }
+        }
+        public string AuthorsName
+        {
+            get { return authorsName; }
+            set { authorsName = value; }
+        }
+
+        public Author(int iD,string authorsName)
+        {
+            this.ID = iD;
+            this.AuthorsName = authorsName;
+        }
         public Author() { }
 
         public Author(DataRow row)
         {
-            ID = Convert.ToInt32(row["AuthorID"]);
-            Name = row["AuthorName"].ToString() ?? "";
+            ID = (int)row["ID"];
+            AuthorsName = row["AuthorsName"].ToString();
         }
     }
 }

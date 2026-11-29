@@ -24,7 +24,7 @@ namespace LibraryManagement.DAO
         private AccountDAO() { }
 
         /// <summary>Đăng nhập: trả về tài khoản (kèm FullName) hoặc null nếu sai tên/mật khẩu</summary>
-        /// <remarks>SP đề xuất: USP_Login</remarks>
+       
         public bool Login(string username, string passwordHash)
         {
                 string query = "EXEC USP_Login @username , @passwordHash";
@@ -35,7 +35,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Đăng ký độc giả mới: tạo Users + Accounts (Role = Reader) trong 1 transaction</summary>
-        /// <remarks>SP đề xuất: USP_Register</remarks>
+        
         public bool Register(Reader reader, string username, string passwordHash)
         {
             string query = "EXEC USP_Register @username , @passwordHash , @fullname , @email , @PhoneNumber , @Adress";
@@ -45,7 +45,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Lấy toàn bộ tài khoản (JOIN Users để có FullName)</summary>
-        /// <remarks>SP đề xuất: USP_GetAccounts</remarks>
+        
         public List<Account> LoadAccountList()
         {
             List<Account> accounts = new List<Account>();
@@ -59,7 +59,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Tạo tài khoản cho 1 User đã có (account.UserID)</summary>
-        /// <remarks>SP đề xuất: USP_AddAccount</remarks>
+        
         public bool AddAccount(Account account)
         {
             string query = "EXEC USP_AddAccount @userId , @username , @passwordHash , @role";
@@ -69,7 +69,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Đổi vai trò (Admin, Librarian, Reader)</summary>
-        /// <remarks>SP đề xuất: USP_UpdateAccountRole</remarks>
+        
         public bool UpdateRole(int accountId, string role)
         {
             string query = "EXEC USP_UpdateAccountRole @accountId , @role";
@@ -78,7 +78,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Đổi mật khẩu (nhận vào hash, không nhận mật khẩu gốc)</summary>
-        /// <remarks>SP đề xuất: USP_ChangePassword</remarks>
+        
         public bool ChangePassword(int accountId, string newPasswordHash)
         {
             string query = "EXEC USP_ChangePassword @accountId , @newPasswordHash";
@@ -87,7 +87,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Xóa tài khoản</summary>
-        /// <remarks>SP đề xuất: USP_DeleteAccount</remarks>
+        
         public bool DeleteAccount(int accountId)
         {
             string query = "EXEC USP_DeleteAccount @accountId";
@@ -96,7 +96,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Kiểm tra tên đăng nhập đã tồn tại chưa</summary>
-        /// <remarks>SP đề xuất: USP_IsUsernameExists</remarks>
+        
         public bool IsUsernameExists(string username)
         {
             string query = "EXEC USP_IsUsernameExists @username";

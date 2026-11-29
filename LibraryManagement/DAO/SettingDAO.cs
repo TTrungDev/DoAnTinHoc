@@ -24,7 +24,7 @@ namespace LibraryManagement.DAO
         private SettingDAO() { }
 
         /// <summary>Lấy toàn bộ cấu hình</summary>
-        /// <remarks>SP đề xuất: USP_GetSettings</remarks>
+        
         public List<Setting> LoadSettingList()
         {
             List<Setting> settings = new List<Setting>();
@@ -38,7 +38,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Giá trị của 1 cấu hình, không có thì trả chuỗi rỗng</summary>
-        /// <remarks>SP đề xuất: USP_GetSettingValue</remarks>
+        
         public string GetValue(string key)
         {
             string query = "EXEC USP_GetSettingValue @key";
@@ -51,7 +51,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Cập nhật giá trị cấu hình</summary>
-        /// <remarks>SP đề xuất: USP_UpdateSetting</remarks>
+        
         public bool UpdateSetting(string key, string value)
         {
             string query = "EXEC USP_UpdateSetting @key , @value";
@@ -60,7 +60,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Tiền phạt mỗi ngày trễ (khóa FinePerDay)</summary>
-        /// <remarks>SP đề xuất: (dùng GetValue)</remarks>
+        
         public decimal GetFinePerDay()
         {
             string finePerDayStr = GetValue("FinePerDay");
@@ -68,7 +68,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Số ngày mượn tối đa (khóa MaxBorrowDays)</summary>
-        /// <remarks>SP đề xuất: (dùng GetValue)</remarks>
+        
         public int GetMaxBorrowDays()
         {
             string maxBorrowDaysStr = GetValue("MaxBorrowDays");
@@ -76,7 +76,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Số sách tối đa mỗi độc giả mượn cùng lúc (khóa MaxBooksPerReader)</summary>
-        /// <remarks>SP đề xuất: (dùng GetValue)</remarks>
+        
         public int GetMaxBooksPerReader()
         {
             string maxBooksPerReaderStr = GetValue("MaxBooksPerReader");

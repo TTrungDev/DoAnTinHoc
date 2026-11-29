@@ -5,14 +5,37 @@ using System.Data;
 namespace LibraryManagement.DTO
 {
     /// <summary>Cấu hình hệ thống (bảng Settings)</summary>
-    internal class Setting
+    public class Setting
     {
-        public string Key { get; set; } = "";
-        public string Value { get; set; } = "";
-        public string Description { get; set; } = "";
+        private string key;
+        private string value;
+        private string description;
+
+        public string Key
+        {
+            get { return key; }
+            set { key = value; }
+        }
+
+        public string Value
+        {
+            get { return value; }
+            set { value = value; }
+        }
+
+        public string Description
+        {
+            get { return description; }
+            set { description = value; }
+        }
 
         public Setting() { }
-
+        public Setting(string key, string value, string description)
+        {
+            this.Key = key;
+            this.Value = value;
+            this.Description = description;
+        }
         public Setting(DataRow row)
         {
             Key = row["SettingKey"].ToString() ?? "";

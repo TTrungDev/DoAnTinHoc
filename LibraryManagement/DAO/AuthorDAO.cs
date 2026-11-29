@@ -24,7 +24,7 @@ namespace LibraryManagement.DAO
         private AuthorDAO() { }
 
         /// <summary>Lấy toàn bộ tác giả</summary>
-        /// <remarks>SP đề xuất: USP_GetAuthors</remarks>
+        
         public List<Author> LoadAuthorList()
         {
             List<Author> authors = new List<Author>();
@@ -38,7 +38,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Tìm tác giả theo tên (LIKE)</summary>
-        /// <remarks>SP đề xuất: USP_SearchAuthors</remarks>
+        
         public List<Author> SearchAuthors(string AuthorsName)
         {
             string query = "EXEC USP_SearchAuthors @AthorsName";
@@ -53,7 +53,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Thêm tác giả</summary>
-        /// <remarks>SP đề xuất: USP_AddAuthor</remarks>
+        
         public bool AddAuthor(Author author)
         {
             string query = "EXEC USP_AddAuthor @name , @ID";
@@ -62,7 +62,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Sửa tác giả theo author.ID</summary>
-        /// <remarks>SP đề xuất: USP_UpdateAuthor</remarks>
+        
         public bool UpdateAuthor(Author author)
         {
             string query = "EXEC USP_UpdateAuthor @name , @ID";
@@ -71,7 +71,7 @@ namespace LibraryManagement.DAO
         }
 
         /// <summary>Xóa tác giả; trả false nếu còn sách của tác giả này</summary>
-        /// <remarks>SP đề xuất: USP_DeleteAuthor</remarks>
+        
         public bool DeleteAuthor(int authorId)
         {
             string query = "EXEC USP_DeleteAuthor @authorId";
