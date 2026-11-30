@@ -189,6 +189,6 @@ GO
 CREATE PROC USP_GetBorrowRecords
 AS
 BEGIN
-     
+     select * from BorrowRecords
 END
 GO
