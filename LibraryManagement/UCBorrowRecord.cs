@@ -1,4 +1,5 @@
 ﻿using LibraryManagement.DAO;
+using LibraryManagement.DTO;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,7 +19,7 @@ namespace LibraryManagement
         }
         public void showBorrowRecordList()
         {
-            dgvBorrowRecord.DataSource = BorrowRecordDAO.Instance.LoadBorrowRecordList();
+            //dgvBorrowRecord.DataSource = BorrowRecordDAO.Instance.LoadBorrowRecordList();
         }
     }
 }

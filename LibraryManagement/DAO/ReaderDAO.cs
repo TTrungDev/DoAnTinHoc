@@ -114,6 +114,10 @@ namespace LibraryManagement.DAO
             }
             return 0;
         }
+        
+        //Lịch sử nạp quỹ và phạt của độc giả, mới nhất trước
+        public List<WalletTransaction> LoadGetWalletHistory(int readerId)
+        {
             string query = "EXEC USP_GetWalletHistory @readerId";
             DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { readerId });
             List<WalletTransaction> transactions = new List<WalletTransaction>();

@@ -54,7 +54,7 @@ namespace LibraryManagement.DAO
         public bool AddAuthor(Author author)
         {
             string query = "EXEC USP_AddAuthor @name , @ID";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { author.Name,author.ID });
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { author.AuthorsName,author.ID });
             return result > 0;
         }
 
@@ -62,7 +62,7 @@ namespace LibraryManagement.DAO
         public bool UpdateAuthor(Author author)
         {
             string query = "EXEC USP_UpdateAuthor @name , @ID";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { author.Name, author.ID });
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { author.AuthorsName, author.ID });
             return result > 0;
         }
 

@@ -37,7 +37,7 @@ namespace LibraryManagement.DTO
             Name = row["CategoryName"].ToString() ?? "";
             Description = row["Description"].ToString() ?? "";
         }
-        public Category() { }
+
         public Category(int id, string name, string description)
         {
             this.ID = id;
