@@ -19,7 +19,7 @@ CREATE TABLE Users (
 GO
 
 -- Accounts: Thông tin đăng nhập của người dùng, mỗi người dùng chỉ có 1 tài khoản
-CREATE TABLE Accounts (
+CREATE OR ALTER TABLE Accounts (
     AccountID INT IDENTITY(1,1) PRIMARY KEY,
     UserID INT NOT NULL UNIQUE REFERENCES Users(UserID), -- Quan hệ 1-1 với bảng Users
     Username NVARCHAR(50) NOT NULL UNIQUE,
@@ -120,75 +120,4 @@ CREATE TABLE Settings (
     SettingValue NVARCHAR(100) NOT NULL, -- Giá trị cấu hình
     Description NVARCHAR(200) NULL -- Mô tả cấu hình
 );
-GO
-
---------------------------
--- Stored Procedure: Lấy thông tin thể loại sách theo tên thể loại
-
-CREATE PROC USP_GetCategories
-AS
-BEGIN
-    SELECT * FROM Categories
-END
-GO
-CREATE PROC USP_GetCategoriesByCategoryName
-@categoryName NVARCHAR(100)
-AS
-BEGIN
-    SELECT * FROM Categories 
-    WHERE CategoryName = @categoryName
-END
-GO
-CREATE PROC USP_GetBooks
-AS
-BEGIN
-    SELECT * FROM Books
-END
-GO
-CREATE PROC USP_GetBooksByTitle
-@Title NVARCHAR(200)
-AS
-BEGIN
-    SELECT * FROM Books 
-    WHERE Title = @Title
-END
-GO
-
-CREATE PROC USP_GetReaders
-AS
-BEGIN
-    SELECT * FROM Users
-END
-GO
-CREATE PROC USP_GetReadersByFullName
-@fullName NVARCHAR(100)
-as
-BEGIN
-    SELECT * FROM Users 
-    WHERE FullName = @fullName
-END
-GO
-
-CREATE PROC USP_GetAccountsByUsername
-@username NVARCHAR(100)
-AS
-BEGIN
-    SELECT * FROM dbo.Accounts 
-    WHERE Username = @username
-END
-GO
-
-CREATE PROC USP_SearchAuthors
-@AuthorName NVARCHAR(100)
-AS
-BEGIN
-    SELECT * FROM Authors
-    WHERE AuthorName LIKE '%' + @AuthorName + '%'
-END
-GO
-CREATE PROC USP_GetBorrowRecords
-AS
-BEGIN
-     select * from BorrowRecords
-END
 GO
