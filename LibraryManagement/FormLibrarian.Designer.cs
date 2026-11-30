@@ -33,9 +33,6 @@
             ucOverdue1 = new UCOverdue();
             ucReturnRecord1 = new UCReturnRecord();
             ucBorrowRecord1 = new UCBorrowRecord();
-            ucReader1 = new UCReader();
-            ucBook1 = new UCBook();
-            ucCategory1 = new UCCategory();
             panel3 = new Panel();
             pictureBox1 = new PictureBox();
             panel1 = new Panel();
@@ -55,13 +52,10 @@
             // 
             // panel2
             // 
-            panel2.Controls.Add(ucCategory1);
-            panel2.Controls.Add(ucStatistical1);
             panel2.Controls.Add(ucOverdue1);
             panel2.Controls.Add(ucReturnRecord1);
             panel2.Controls.Add(ucBorrowRecord1);
-            panel2.Controls.Add(ucReader1);
-            panel2.Controls.Add(ucBook1);
+            panel2.Controls.Add(ucStatistical1);
             panel2.Location = new Point(181, 12);
             panel2.Name = "panel2";
             panel2.Size = new Size(607, 426);
@@ -98,30 +92,6 @@
             ucBorrowRecord1.Name = "ucBorrowRecord1";
             ucBorrowRecord1.Size = new Size(607, 426);
             ucBorrowRecord1.TabIndex = 3;
-            // 
-            // ucReader1
-            // 
-            ucReader1.Dock = DockStyle.Fill;
-            ucReader1.Location = new Point(0, 0);
-            ucReader1.Name = "ucReader1";
-            ucReader1.Size = new Size(607, 426);
-            ucReader1.TabIndex = 2;
-            // 
-            // ucBook1
-            // 
-            ucBook1.Dock = DockStyle.Fill;
-            ucBook1.Location = new Point(0, 0);
-            ucBook1.Name = "ucBook1";
-            ucBook1.Size = new Size(607, 426);
-            ucBook1.TabIndex = 1;
-            // 
-            // ucCategory1
-            // 
-            ucCategory1.Dock = DockStyle.Fill;
-            ucCategory1.Location = new Point(0, 0);
-            ucCategory1.Name = "ucCategory1";
-            ucCategory1.Size = new Size(607, 426);
-            ucCategory1.TabIndex = 0;
             // 
             // panel3
             // 
