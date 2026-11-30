@@ -222,7 +222,7 @@
             // 
             // flpCategory
             // 
-            flpCategory.Location = new Point(3, 82);
+            flpCategory.Location = new Point(6, 82);
             flpCategory.Name = "flpCategory";
             flpCategory.Size = new Size(400, 341);
             flpCategory.TabIndex = 2;
