@@ -29,13 +29,13 @@
         private void InitializeComponent()
         {
             panel2 = new Panel();
+            ucCategory1 = new UCCategory();
             ucStatistical1 = new UCStatistical();
             ucOverdue1 = new UCOverdue();
             ucReturnRecord1 = new UCReturnRecord();
             ucBorrowRecord1 = new UCBorrowRecord();
             ucReader1 = new UCReader();
             ucBook1 = new UCBook();
-            ucCategory1 = new UCCategory();
             panel3 = new Panel();
             pictureBox1 = new PictureBox();
             panel1 = new Panel();
@@ -66,6 +66,14 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(607, 426);
             panel2.TabIndex = 6;
+            // 
+            // ucCategory1
+            // 
+            ucCategory1.Dock = DockStyle.Fill;
+            ucCategory1.Location = new Point(0, 0);
+            ucCategory1.Name = "ucCategory1";
+            ucCategory1.Size = new Size(607, 426);
+            ucCategory1.TabIndex = 0;
             // 
             // ucStatistical1
             // 
@@ -105,7 +113,7 @@
             ucReader1.Location = new Point(0, 0);
             ucReader1.Name = "ucReader1";
             ucReader1.Size = new Size(607, 426);
-            ucReader1.TabIndex = 2;
+            ucReader1.TabIndex = 1;
             // 
             // ucBook1
             // 
@@ -114,14 +122,6 @@
             ucBook1.Name = "ucBook1";
             ucBook1.Size = new Size(607, 426);
             ucBook1.TabIndex = 1;
-            // 
-            // ucCategory1
-            // 
-            ucCategory1.Dock = DockStyle.Fill;
-            ucCategory1.Location = new Point(0, 0);
-            ucCategory1.Name = "ucCategory1";
-            ucCategory1.Size = new Size(607, 426);
-            ucCategory1.TabIndex = 0;
             // 
             // panel3
             // 
@@ -319,13 +319,15 @@
         private RadioButton rbtnBook;
         private RadioButton rbtnCategory;
         private Button btnLogOut;
-        private UCBook ucBook1;
-        private UCCategory ucCategory1;
+        //private UCBook ucBook1;
+        //private UCReader ucReader1;
+        private PictureBox pictureBox1;
         private UCStatistical ucStatistical1;
         private UCOverdue ucOverdue1;
         private UCReturnRecord ucReturnRecord1;
         private UCBorrowRecord ucBorrowRecord1;
         private UCReader ucReader1;
-        private PictureBox pictureBox1;
+        private UCBook ucBook1;
+        private UCCategory ucCategory1;
     }
 }

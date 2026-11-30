@@ -17,18 +17,7 @@ namespace LibraryManagement
         public UCCategory()
         {
             InitializeComponent();
-            showCategoryList();
         }
-
-
-        private void showCategoryList()
-        {
-            
-            dgvCaterory.DataSource = CategoryDAO.Instance.LoadCategoryList();
-            object[] find = { txtFindCT.Text };
-            dgvCaterory.DataSource = CategoryDAO.Instance.LoadCategoryList(find);
-
-        }   
     }
 }
     

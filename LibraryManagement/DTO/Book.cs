@@ -46,7 +46,7 @@ namespace LibraryManagement.DTO
             get { return publisherID; }
             set { publisherID = value; }
         }
-        public int? PublishYear
+        public int PublishYear
         {
             get { return publishYear; }
             set { publishYear = value; }
@@ -87,7 +87,7 @@ namespace LibraryManagement.DTO
             set { publisherName = value; }
         }
 
-        public Book(int iD, string title, int categoryID, int authorID, int publisherID, int? publishYear, int quantity, int available, string description, DateTime createdAt, string categoryName, string authorName, string publisherName)
+        public Book(int iD, string title, int categoryID, int authorID, int publisherID, int publishYear, int quantity, int available, string description, DateTime createdAt, string categoryName, string authorName, string publisherName)
         {
             this.ID = iD;
             this.Title = title;
@@ -112,7 +112,7 @@ namespace LibraryManagement.DTO
             CategoryID = (int)row["CategoryID"];
             AuthorID = (int)row["AuthorID"];
             PublisherID = (int)row["PublisherID"];
-            PublishYear = row["PublishYear"] == DBNull.Value ? (int?)null : (int)row["PublishYear"];
+            PublishYear = (int)row["PublishYear"];
             Quantity = (int)row["Quantity"];
             Available = (int)row["Available"];
             Description = row["Description"].ToString() ?? "";

@@ -75,16 +75,6 @@ namespace LibraryManagement.DAO
             int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { reader.ID, reader.FullName, reader.Email, reader.PhoneNumber, reader.Address });
             return result > 0;
         }
-
-            DataTable data = DataProvider.Instacne.ExecuteQuery(query,find);
-
-            List<Reader> readerList = new List<Reader>();
-            foreach (DataRow row in data.Rows)
-            {
-                Reader reader = new Reader(row);
-                readerList.Add(reader);
-            }
-
         //Lịch sử nạp quỹ và phạt của độc giả, mới nhất trước
         public List<WalletTransaction> LoadWalletHistory(int readerId)
         {
@@ -124,6 +114,10 @@ namespace LibraryManagement.DAO
             }
             return 0;
         }
+        
+        //Lịch sử nạp quỹ và phạt của độc giả, mới nhất trước
+        public List<WalletTransaction> LoadGetWalletHistory(int readerId)
+        {
             string query = "EXEC USP_GetWalletHistory @readerId";
             DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { readerId });
             List<WalletTransaction> transactions = new List<WalletTransaction>();

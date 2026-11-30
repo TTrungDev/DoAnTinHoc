@@ -20,7 +20,7 @@ namespace LibraryManagement.DTO
         public string Value
         {
             get { return value; }
-            set { value = value; }
+            set { this.value = value; }// Trùng tên value
         }
 
         public string Description

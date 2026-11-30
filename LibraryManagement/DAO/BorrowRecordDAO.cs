@@ -8,7 +8,7 @@ namespace LibraryManagement.DAO
     //Phiếu mượn sách
     internal class BorrowRecordDAO
     {
-        private static BorrowRecordDAO? instance;
+        private static BorrowRecordDAO instance;
 
         public static BorrowRecordDAO Instance
         {
@@ -38,7 +38,7 @@ namespace LibraryManagement.DAO
         public List<BorrowRecord> LoadBorrowRecordList()
         {
             List<BorrowRecord> records = new List<BorrowRecord>();
-            DataTable data = DataProvider.Instance.ExecuteQuery("USP_GetBorrowRecords");
+            DataTable data = DataProvider.Instance.ExecuteQuery("EXEC USP_GetBorrowRecords");
             foreach (DataRow item in data.Rows)
             {
                 BorrowRecord record = new BorrowRecord(item);
