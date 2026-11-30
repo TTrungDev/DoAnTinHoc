@@ -123,7 +123,7 @@ namespace LibraryManagement
 
         private void timerClock_Tick(object sender, EventArgs e)
         {
-            lblDate.Text = DateTime.Now.ToString("dddd, dd/MM/yyyy",new System.Globalization.CultureInfo("vi-VN"));
+            lblDate.Text = DateTime.Now.ToString("dddd, dd/MM/yyyy", new System.Globalization.CultureInfo("vi-VN"));
 
             lblTime.Text = DateTime.Now.ToString("HH:mm:ss");
         }

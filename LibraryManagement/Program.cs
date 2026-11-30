@@ -18,7 +18,11 @@ namespace LibraryManagement
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
             //Application.Run(new FormLibrarian()); 
+            Application.Run(new FormAdmin());
+            Application.Run(new FormDangKy());
+            Application.Run(new FormDangNhap());
             Application.Run(new FormLibrarian());
+            Application.Run(new FormReaders());
         }
     }
 }

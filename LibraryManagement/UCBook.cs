@@ -14,17 +14,6 @@ namespace LibraryManagement
         public UCBook()
         {
             InitializeComponent();
-            showBookList();
-        }
-
-        public void showBookList()
-        {
-            dgvBook.DataSource = BookDAO.Instance.LoadBookList();
-        }
-
-        private void btnTimB_Click(object sender, EventArgs e)
-        {
-            
         }
     }
 }
