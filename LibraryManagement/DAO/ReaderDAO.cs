@@ -75,16 +75,6 @@ namespace LibraryManagement.DAO
             int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { reader.ID, reader.FullName, reader.Email, reader.PhoneNumber, reader.Address });
             return result > 0;
         }
-
-            DataTable data = DataProvider.Instacne.ExecuteQuery(query,find);
-
-            List<Reader> readerList = new List<Reader>();
-            foreach (DataRow row in data.Rows)
-            {
-                Reader reader = new Reader(row);
-                readerList.Add(reader);
-            }
-
         //Lịch sử nạp quỹ và phạt của độc giả, mới nhất trước
         public List<WalletTransaction> LoadWalletHistory(int readerId)
         {
