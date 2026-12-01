@@ -121,3 +121,11 @@ CREATE TABLE Settings (
     Description NVARCHAR(200) NULL -- Mô tả cấu hình
 );
 GO
+CREATE Proc USP_Login
+    @username NVARCHAR(100),
+    @passwordHash VARCHAR(100)
+AS
+Begin
+    SELECT * FROM dbo.Accounts WHERE Username = @username AND PasswordHash = @passwordHash;
+End
+GO
