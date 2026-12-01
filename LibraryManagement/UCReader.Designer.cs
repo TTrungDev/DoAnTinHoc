@@ -1,398 +1,285 @@
-﻿namespace LibraryManagement
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace LibraryManagement
 {
     partial class UCReader
     {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
-
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing && components != null) components.Dispose();
             base.Dispose(disposing);
         }
-
-        #region Component Designer generated code
-
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
+        #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            dgvReader = new DataGridView();
-            button5 = new Button();
-            button3 = new Button();
-            panel2 = new Panel();
-            textBox7 = new TextBox();
-            label8 = new Label();
-            textBox6 = new TextBox();
-            button2 = new Button();
-            label7 = new Label();
-            textBox5 = new TextBox();
-            button1 = new Button();
-            label6 = new Label();
-            textBox4 = new TextBox();
-            label5 = new Label();
-            textBox2 = new TextBox();
-            label4 = new Label();
-            textBox1 = new TextBox();
-            label3 = new Label();
-            label2 = new Label();
-            button7 = new Button();
-            button6 = new Button();
-            txtFind = new TextBox();
-            label1 = new Label();
-            panel1 = new Panel();
-            groupBox1 = new GroupBox();
-            label11 = new Label();
-            label10 = new Label();
-            button4 = new Button();
-            textBox8 = new TextBox();
-            label9 = new Label();
-            ((System.ComponentModel.ISupportInitialize)dgvReader).BeginInit();
-            panel2.SuspendLayout();
-            panel1.SuspendLayout();
-            groupBox1.SuspendLayout();
+            components = new System.ComponentModel.Container();
+            lblTitle = new Label();
+            lblDemo = new Label();
+            pnlCard1 = new Panel();
+            lblCardValue1 = new Label();
+            lblCardTitle1 = new Label();
+            pnlCard2 = new Panel();
+            lblCardValue2 = new Label();
+            lblCardTitle2 = new Label();
+            pnlCard3 = new Panel();
+            lblCardValue3 = new Label();
+            lblCardTitle3 = new Label();
+            pnlReadersList = new Panel();
+            txtSearch = new TextBox();
+            btnSearch = new Button();
+            btnAdd = new Button();
+            btnEdit = new Button();
+            btnDelete = new Button();
+            dgvReaders = new DataGridView();
+            colReaderID = new DataGridViewTextBoxColumn();
+            colReaderName = new DataGridViewTextBoxColumn();
+            colPhone = new DataGridViewTextBoxColumn();
+            colEmail = new DataGridViewTextBoxColumn();
+            colStatus = new DataGridViewTextBoxColumn();
+            lblCount = new Label();
+            pnlCard1.SuspendLayout();
+            pnlCard2.SuspendLayout();
+            pnlCard3.SuspendLayout();
+            pnlReadersList.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvReaders).BeginInit();
             SuspendLayout();
-            // 
-            // dgvReader
-            // 
-            dgvReader.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvReader.Location = new Point(3, 82);
-            dgvReader.Name = "dgvReader";
-            dgvReader.RowHeadersWidth = 51;
-            dgvReader.Size = new Size(358, 249);
-            dgvReader.TabIndex = 5;
-            // 
-            // button5
-            // 
-            button5.Location = new Point(63, 308);
-            button5.Name = "button5";
-            button5.Size = new Size(59, 30);
-            button5.TabIndex = 11;
-            button5.Text = "Lưu";
-            button5.UseVisualStyleBackColor = true;
-            // 
-            // button3
-            // 
-            button3.Location = new Point(128, 266);
-            button3.Name = "button3";
-            button3.Size = new Size(59, 30);
-            button3.TabIndex = 10;
-            button3.Text = "Sửa";
-            button3.UseVisualStyleBackColor = true;
-            // 
-            // panel2
-            // 
-            panel2.Controls.Add(button5);
-            panel2.Controls.Add(textBox7);
-            panel2.Controls.Add(label8);
-            panel2.Controls.Add(button3);
-            panel2.Controls.Add(textBox6);
-            panel2.Controls.Add(button2);
-            panel2.Controls.Add(label7);
-            panel2.Controls.Add(textBox5);
-            panel2.Controls.Add(button1);
-            panel2.Controls.Add(label6);
-            panel2.Controls.Add(textBox4);
-            panel2.Controls.Add(label5);
-            panel2.Controls.Add(textBox2);
-            panel2.Controls.Add(label4);
-            panel2.Controls.Add(textBox1);
-            panel2.Controls.Add(label3);
-            panel2.Controls.Add(label2);
-            panel2.Location = new Point(367, 82);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(237, 341);
-            panel2.TabIndex = 4;
-            // 
-            // textBox7
-            // 
-            textBox7.Location = new Point(90, 215);
-            textBox7.Name = "textBox7";
-            textBox7.Size = new Size(144, 27);
-            textBox7.TabIndex = 16;
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Location = new Point(5, 222);
-            label8.Name = "label8";
-            label8.Size = new Size(46, 20);
-            label8.TabIndex = 15;
-            label8.Text = "Email";
-            // 
-            // textBox6
-            // 
-            textBox6.Location = new Point(90, 180);
-            textBox6.Name = "textBox6";
-            textBox6.Size = new Size(144, 27);
-            textBox6.TabIndex = 14;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(128, 311);
-            button2.Name = "button2";
-            button2.Size = new Size(59, 30);
-            button2.TabIndex = 9;
-            button2.Text = "Xóa";
-            button2.UseVisualStyleBackColor = true;
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(5, 187);
-            label7.Name = "label7";
-            label7.Size = new Size(36, 20);
-            label7.TabIndex = 13;
-            label7.Text = "SĐT";
-            // 
-            // textBox5
-            // 
-            textBox5.Location = new Point(90, 147);
-            textBox5.Name = "textBox5";
-            textBox5.Size = new Size(144, 27);
-            textBox5.TabIndex = 12;
-            // 
-            // button1
-            // 
-            button1.Location = new Point(63, 266);
-            button1.Name = "button1";
-            button1.Size = new Size(59, 30);
-            button1.TabIndex = 8;
-            button1.Text = "Thêm";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(5, 154);
-            label6.Name = "label6";
-            label6.Size = new Size(65, 20);
-            label6.TabIndex = 11;
-            label6.Text = "Giới tính";
-            // 
-            // textBox4
-            // 
-            textBox4.Location = new Point(90, 114);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(144, 27);
-            textBox4.TabIndex = 10;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(5, 121);
-            label5.Name = "label5";
-            label5.Size = new Size(74, 20);
-            label5.TabIndex = 9;
-            label5.Text = "Ngày sinh";
-            // 
-            // textBox2
-            // 
-            textBox2.Location = new Point(90, 81);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(144, 27);
-            textBox2.TabIndex = 8;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(5, 88);
-            label4.Name = "label4";
-            label4.Size = new Size(54, 20);
-            label4.TabIndex = 7;
-            label4.Text = "Họ tên";
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(90, 48);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(144, 27);
-            textBox1.TabIndex = 6;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(5, 55);
-            label3.Name = "label3";
-            label3.Size = new Size(30, 20);
-            label3.TabIndex = 5;
-            label3.Text = "Mã";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(15, 15);
-            label2.Name = "label2";
-            label2.Size = new Size(147, 23);
-            label2.TabIndex = 0;
-            label2.Text = "Thông tin Độc giả";
-            // 
-            // button7
-            // 
-            button7.Location = new Point(503, 31);
-            button7.Name = "button7";
-            button7.Size = new Size(81, 27);
-            button7.TabIndex = 3;
-            button7.Text = "Làm mới";
-            button7.UseVisualStyleBackColor = true;
-            // 
-            // button6
-            // 
-            button6.Location = new Point(416, 31);
-            button6.Name = "button6";
-            button6.Size = new Size(81, 27);
-            button6.TabIndex = 2;
-            button6.Text = "Tìm kiếm";
-            button6.UseVisualStyleBackColor = true;
-            // 
-            // txtFind
-            // 
-            txtFind.Location = new Point(130, 31);
-            txtFind.Name = "txtFind";
-            txtFind.Size = new Size(280, 27);
-            txtFind.TabIndex = 1;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(5, 10);
-            label1.Name = "label1";
-            label1.Size = new Size(116, 38);
-            label1.TabIndex = 0;
-            label1.Text = "Độc giả";
-            // 
-            // panel1
-            // 
-            panel1.Controls.Add(button7);
-            panel1.Controls.Add(button6);
-            panel1.Controls.Add(txtFind);
-            panel1.Controls.Add(label1);
-            panel1.Location = new Point(3, 3);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(601, 73);
-            panel1.TabIndex = 3;
-            // 
-            // groupBox1
-            // 
-            groupBox1.Controls.Add(label11);
-            groupBox1.Controls.Add(label10);
-            groupBox1.Controls.Add(button4);
-            groupBox1.Controls.Add(textBox8);
-            groupBox1.Controls.Add(label9);
-            groupBox1.Location = new Point(3, 337);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(358, 83);
-            groupBox1.TabIndex = 6;
-            groupBox1.TabStop = false;
-            groupBox1.Text = "Nạp quỹ";
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Location = new Point(292, 39);
-            label11.Name = "label11";
-            label11.Size = new Size(60, 20);
-            label11.TabIndex = 20;
-            label11.Text = "000,000";
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Location = new Point(246, 39);
-            label10.Name = "label10";
-            label10.Size = new Size(48, 20);
-            label10.TabIndex = 19;
-            label10.Text = "Số dư";
-            // 
-            // button4
-            // 
-            button4.Location = new Point(171, 29);
-            button4.Name = "button4";
-            button4.Size = new Size(69, 30);
-            button4.TabIndex = 17;
-            button4.Text = "Nạp";
-            button4.UseVisualStyleBackColor = true;
-            // 
-            // textBox8
-            // 
-            textBox8.Location = new Point(65, 32);
-            textBox8.Name = "textBox8";
-            textBox8.Size = new Size(100, 27);
-            textBox8.TabIndex = 18;
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Location = new Point(4, 39);
-            label9.Name = "label9";
-            label9.Size = new Size(55, 20);
-            label9.TabIndex = 17;
-            label9.Text = "Số tiền";
-            // 
-            // UCReader
-            // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(groupBox1);
-            Controls.Add(dgvReader);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
+            lblTitle.Text = "Quản lý độc giả";
+            lblTitle.Location = new Point(20, 20);
+            lblTitle.Size = new Size(920, 50);
+            lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
+            lblTitle.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
+            lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            lblTitle.Name = "lblTitle";
+            lblDemo.Text = "Giao diện mẫu — chưa kết nối cơ sở dữ liệu";
+            lblDemo.Location = new Point(22, 72);
+            lblDemo.Size = new Size(900, 28);
+            lblDemo.ForeColor = Color.FromArgb(73, 52, 45);
+            lblDemo.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            lblDemo.TextAlign = ContentAlignment.MiddleLeft;
+            lblDemo.Name = "lblDemo";
+            pnlCard1.Location = new Point(20, 110);
+            pnlCard1.Size = new Size(302, 92);
+            pnlCard1.BackColor = Color.FromArgb(255, 252, 250);
+            pnlCard1.Name = "pnlCard1";
+            lblCardValue1.Text = "3";
+            lblCardValue1.Location = new Point(15, 8);
+            lblCardValue1.Size = new Size(272, 42);
+            lblCardValue1.ForeColor = Color.FromArgb(235, 96, 80);
+            lblCardValue1.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            lblCardValue1.TextAlign = ContentAlignment.MiddleLeft;
+            lblCardValue1.Name = "lblCardValue1";
+            lblCardTitle1.Text = "Tổng độc giả";
+            lblCardTitle1.Location = new Point(15, 50);
+            lblCardTitle1.Size = new Size(272, 30);
+            lblCardTitle1.ForeColor = Color.FromArgb(73, 52, 45);
+            lblCardTitle1.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            lblCardTitle1.TextAlign = ContentAlignment.MiddleLeft;
+            lblCardTitle1.Name = "lblCardTitle1";
+            pnlCard2.Location = new Point(334, 110);
+            pnlCard2.Size = new Size(302, 92);
+            pnlCard2.BackColor = Color.FromArgb(255, 252, 250);
+            pnlCard2.Name = "pnlCard2";
+            lblCardValue2.Text = "2";
+            lblCardValue2.Location = new Point(15, 8);
+            lblCardValue2.Size = new Size(272, 42);
+            lblCardValue2.ForeColor = Color.FromArgb(235, 96, 80);
+            lblCardValue2.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            lblCardValue2.TextAlign = ContentAlignment.MiddleLeft;
+            lblCardValue2.Name = "lblCardValue2";
+            lblCardTitle2.Text = "Hoạt động";
+            lblCardTitle2.Location = new Point(15, 50);
+            lblCardTitle2.Size = new Size(272, 30);
+            lblCardTitle2.ForeColor = Color.FromArgb(73, 52, 45);
+            lblCardTitle2.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            lblCardTitle2.TextAlign = ContentAlignment.MiddleLeft;
+            lblCardTitle2.Name = "lblCardTitle2";
+            pnlCard3.Location = new Point(648, 110);
+            pnlCard3.Size = new Size(302, 92);
+            pnlCard3.BackColor = Color.FromArgb(255, 252, 250);
+            pnlCard3.Name = "pnlCard3";
+            lblCardValue3.Text = "1";
+            lblCardValue3.Location = new Point(15, 8);
+            lblCardValue3.Size = new Size(272, 42);
+            lblCardValue3.ForeColor = Color.FromArgb(235, 96, 80);
+            lblCardValue3.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            lblCardValue3.TextAlign = ContentAlignment.MiddleLeft;
+            lblCardValue3.Name = "lblCardValue3";
+            lblCardTitle3.Text = "Ngừng hoạt động";
+            lblCardTitle3.Location = new Point(15, 50);
+            lblCardTitle3.Size = new Size(272, 30);
+            lblCardTitle3.ForeColor = Color.FromArgb(73, 52, 45);
+            lblCardTitle3.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            lblCardTitle3.TextAlign = ContentAlignment.MiddleLeft;
+            lblCardTitle3.Name = "lblCardTitle3";
+            pnlReadersList.Location = new Point(20, 220);
+            pnlReadersList.Size = new Size(932, 405);
+            pnlReadersList.BackColor = Color.FromArgb(255, 252, 250);
+            pnlReadersList.Name = "pnlReadersList";
+            pnlReadersList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            txtSearch.Location = new Point(15, 15);
+            txtSearch.Size = new Size(340, 30);
+            txtSearch.PlaceholderText = "Tìm kiếm trong dữ liệu mẫu...";
+            txtSearch.Text = "";
+            txtSearch.BorderStyle = BorderStyle.FixedSingle;
+            txtSearch.ForeColor = Color.FromArgb(73, 52, 45);
+            txtSearch.Name = "txtSearch";
+            btnSearch.Text = "Tìm kiếm";
+            btnSearch.Location = new Point(365, 12);
+            btnSearch.Size = new Size(95, 36);
+            btnSearch.BackColor = Color.FromArgb(235, 96, 80);
+            btnSearch.ForeColor = Color.White;
+            btnSearch.FlatStyle = FlatStyle.Flat;
+            btnSearch.UseVisualStyleBackColor = false;
+            btnSearch.Enabled = true;
+            btnSearch.Name = "btnSearch";
+            btnSearch.FlatAppearance.BorderSize = 0;
+            btnAdd.Text = "Thêm";
+            btnAdd.Location = new Point(620, 12);
+            btnAdd.Size = new Size(90, 36);
+            btnAdd.BackColor = Color.FromArgb(235, 96, 80);
+            btnAdd.ForeColor = Color.White;
+            btnAdd.FlatStyle = FlatStyle.Flat;
+            btnAdd.UseVisualStyleBackColor = false;
+            btnAdd.Enabled = false;
+            btnAdd.Name = "btnAdd";
+            btnAdd.FlatAppearance.BorderSize = 0;
+            btnEdit.Text = "Sửa";
+            btnEdit.Location = new Point(720, 12);
+            btnEdit.Size = new Size(90, 36);
+            btnEdit.BackColor = Color.FromArgb(235, 96, 80);
+            btnEdit.ForeColor = Color.White;
+            btnEdit.FlatStyle = FlatStyle.Flat;
+            btnEdit.UseVisualStyleBackColor = false;
+            btnEdit.Enabled = false;
+            btnEdit.Name = "btnEdit";
+            btnEdit.FlatAppearance.BorderSize = 0;
+            btnDelete.Text = "Xóa";
+            btnDelete.Location = new Point(820, 12);
+            btnDelete.Size = new Size(90, 36);
+            btnDelete.BackColor = Color.FromArgb(235, 96, 80);
+            btnDelete.ForeColor = Color.White;
+            btnDelete.FlatStyle = FlatStyle.Flat;
+            btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Enabled = false;
+            btnDelete.Name = "btnDelete";
+            btnDelete.FlatAppearance.BorderSize = 0;
+            dgvReaders.Location = new Point(15, 65);
+            dgvReaders.Size = new Size(902, 285);
+            dgvReaders.AllowUserToAddRows = false;
+            dgvReaders.AllowUserToDeleteRows = false;
+            dgvReaders.AllowUserToResizeRows = false;
+            dgvReaders.ReadOnly = true;
+            dgvReaders.RowHeadersVisible = false;
+            dgvReaders.MultiSelect = false;
+            dgvReaders.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvReaders.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvReaders.BackgroundColor = Color.White;
+            dgvReaders.BorderStyle = BorderStyle.None;
+            dgvReaders.GridColor = Color.FromArgb(234, 217, 204);
+            dgvReaders.EnableHeadersVisualStyles = false;
+            dgvReaders.ColumnHeadersHeight = 40;
+            dgvReaders.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvReaders.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvReaders.Name = "dgvReaders";
+            dgvReaders.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(235, 96, 80);
+            dgvReaders.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvReaders.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(235, 96, 80);
+            dgvReaders.DefaultCellStyle.SelectionBackColor = Color.MistyRose;
+            dgvReaders.DefaultCellStyle.SelectionForeColor = Color.FromArgb(73, 52, 45);
+            dgvReaders.DefaultCellStyle.ForeColor = Color.FromArgb(73, 52, 45);
+            dgvReaders.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(255, 245, 238);
+            dgvReaders.RowTemplate.Height = 38;
+            colReaderID.Name = "colReaderID";
+            colReaderID.HeaderText = "Mã độc giả";
+            colReaderID.FillWeight = 75F;
+            colReaderName.Name = "colReaderName";
+            colReaderName.HeaderText = "Họ tên";
+            colReaderName.FillWeight = 145F;
+            colPhone.Name = "colPhone";
+            colPhone.HeaderText = "Điện thoại";
+            colPhone.FillWeight = 95F;
+            colEmail.Name = "colEmail";
+            colEmail.HeaderText = "Email";
+            colEmail.FillWeight = 150F;
+            colStatus.Name = "colStatus";
+            colStatus.HeaderText = "Trạng thái";
+            colStatus.FillWeight = 95F;
+            dgvReaders.Columns.AddRange(colReaderID, colReaderName, colPhone, colEmail, colStatus);
+            lblCount.Text = "";
+            lblCount.Location = new Point(15, 360);
+            lblCount.Size = new Size(880, 28);
+            lblCount.ForeColor = Color.FromArgb(73, 52, 45);
+            lblCount.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            lblCount.TextAlign = ContentAlignment.MiddleLeft;
+            lblCount.Name = "lblCount";
+            lblCount.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            txtSearch.TextChanged += txtSearch_TextChanged;
+            btnSearch.Click += btnSearch_Click;
+            Controls.Add(lblTitle);
+            Controls.Add(lblDemo);
+            Controls.Add(pnlCard1);
+            Controls.Add(pnlCard2);
+            Controls.Add(pnlCard3);
+            Controls.Add(pnlReadersList);
+            pnlCard1.Controls.Add(lblCardValue1);
+            pnlCard1.Controls.Add(lblCardTitle1);
+            pnlCard2.Controls.Add(lblCardValue2);
+            pnlCard2.Controls.Add(lblCardTitle2);
+            pnlCard3.Controls.Add(lblCardValue3);
+            pnlCard3.Controls.Add(lblCardTitle3);
+            pnlReadersList.Controls.Add(txtSearch);
+            pnlReadersList.Controls.Add(btnSearch);
+            pnlReadersList.Controls.Add(btnAdd);
+            pnlReadersList.Controls.Add(btnEdit);
+            pnlReadersList.Controls.Add(btnDelete);
+            pnlReadersList.Controls.Add(dgvReaders);
+            pnlReadersList.Controls.Add(lblCount);
+            AutoScaleDimensions = new SizeF(120F, 120F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Color.FromArgb(255, 245, 238);
+            ForeColor = Color.FromArgb(73, 52, 45);
+            Font = new Font("Segoe UI", 10F);
+            AutoScroll = true;
             Name = "UCReader";
-            Size = new Size(607, 426);
-            ((System.ComponentModel.ISupportInitialize)dgvReader).EndInit();
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            groupBox1.ResumeLayout(false);
-            groupBox1.PerformLayout();
+            Size = new Size(972, 653);
+            ((System.ComponentModel.ISupportInitialize)dgvReaders).EndInit();
+            pnlReadersList.ResumeLayout(false);
+            pnlReadersList.PerformLayout();
+            pnlCard3.ResumeLayout(false);
+            pnlCard3.PerformLayout();
+            pnlCard2.ResumeLayout(false);
+            pnlCard2.PerformLayout();
+            pnlCard1.ResumeLayout(false);
+            pnlCard1.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
-
         #endregion
-
-        private DataGridView dgvReader;
-        private Button button5;
-        private Button button3;
-        private Panel panel2;
-        private Button button2;
-        private Button button1;
-        private Label label2;
-        private Button button7;
-        private Button button6;
-        private TextBox txtFind;
-        private Label label1;
-        private Panel panel1;
-        private TextBox textBox7;
-        private Label label8;
-        private TextBox textBox6;
-        private Label label7;
-        private TextBox textBox5;
-        private Label label6;
-        private TextBox textBox4;
-        private Label label5;
-        private TextBox textBox2;
-        private Label label4;
-        private TextBox textBox1;
-        private Label label3;
-        private GroupBox groupBox1;
-        private Label label10;
-        private TextBox textBox8;
-        private Label label9;
-        private Label label11;
-        private Button button4;
+        private Label lblTitle;
+        private Label lblDemo;
+        private Panel pnlCard1;
+        private Label lblCardValue1;
+        private Label lblCardTitle1;
+        private Panel pnlCard2;
+        private Label lblCardValue2;
+        private Label lblCardTitle2;
+        private Panel pnlCard3;
+        private Label lblCardValue3;
+        private Label lblCardTitle3;
+        private Panel pnlReadersList;
+        private TextBox txtSearch;
+        private Button btnSearch;
+        private Button btnAdd;
+        private Button btnEdit;
+        private Button btnDelete;
+        private DataGridView dgvReaders;
+        private DataGridViewTextBoxColumn colReaderID;
+        private DataGridViewTextBoxColumn colReaderName;
+        private DataGridViewTextBoxColumn colPhone;
+        private DataGridViewTextBoxColumn colEmail;
+        private DataGridViewTextBoxColumn colStatus;
+        private Label lblCount;
     }
 }

@@ -1,283 +1,296 @@
-﻿namespace LibraryManagement
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace LibraryManagement
 {
     partial class UCCategory
     {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
-
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        private System.ComponentModel.IContainer? components = null;
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing) components?.Dispose();
             base.Dispose(disposing);
         }
-
-        #region Component Designer generated code
-
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
+        #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            panel1 = new Panel();
-            button7 = new Button();
-            button6 = new Button();
-            txtFindCT = new TextBox();
-            label1 = new Label();
-            panel2 = new Panel();
-            button4 = new Button();
-            button5 = new Button();
-            button3 = new Button();
-            button2 = new Button();
-            button1 = new Button();
-            richTextBox1 = new RichTextBox();
-            textBox2 = new TextBox();
-            textBox1 = new TextBox();
-            label5 = new Label();
-            label4 = new Label();
-            label3 = new Label();
-            label2 = new Label();
-            flpCategory = new FlowLayoutPanel();
-            dgvCaterory = new DataGridView();
-            panel1.SuspendLayout();
-            panel2.SuspendLayout();
-            flpCategory.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvCaterory).BeginInit();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            lblTitle = new Label();
+            lblDemo = new Label();
+            pnlList = new Panel();
+            lblListTitle = new Label();
+            txtSearch = new TextBox();
+            btnSearch = new Button();
+            btnRefresh = new Button();
+            btnAdd = new Button();
+            btnEdit = new Button();
+            btnDelete = new Button();
+            dataGridView1 = new DataGridView();
+            colCategoryID = new DataGridViewTextBoxColumn();
+            colCategoryName = new DataGridViewTextBoxColumn();
+            colDescription = new DataGridViewTextBoxColumn();
+            colTotal = new DataGridViewTextBoxColumn();
+            lblCount = new Label();
+            pnlList.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
-            // panel1
+            // lblTitle
             // 
-            panel1.Controls.Add(button7);
-            panel1.Controls.Add(button6);
-            panel1.Controls.Add(txtFindCT);
-            panel1.Controls.Add(label1);
-            panel1.Location = new Point(3, 3);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(601, 73);
-            panel1.TabIndex = 0;
+            lblTitle.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
+            lblTitle.Location = new Point(20, 16);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(920, 50);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Thể loại";
+            lblTitle.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // button7
+            // lblDemo
             // 
-            button7.Location = new Point(503, 31);
-            button7.Name = "button7";
-            button7.Size = new Size(81, 27);
-            button7.TabIndex = 3;
-            button7.Text = "Làm mới";
-            button7.UseVisualStyleBackColor = true;
+            lblDemo.Font = new Font("Segoe UI", 10F);
+            lblDemo.ForeColor = Color.FromArgb(111, 100, 95);
+            lblDemo.Location = new Point(22, 70);
+            lblDemo.Name = "lblDemo";
+            lblDemo.Size = new Size(920, 28);
+            lblDemo.TabIndex = 1;
+            lblDemo.Text = "Quản lý danh mục thể loại • Dữ liệu minh họa";
+            lblDemo.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // button6
+            // pnlList
             // 
-            button6.Location = new Point(416, 31);
-            button6.Name = "button6";
-            button6.Size = new Size(81, 27);
-            button6.TabIndex = 2;
-            button6.Text = "Tìm kiếm";
-            button6.UseVisualStyleBackColor = true;
+            pnlList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pnlList.BackColor = Color.FromArgb(255, 252, 250);
+            pnlList.Controls.Add(lblListTitle);
+            pnlList.Controls.Add(txtSearch);
+            pnlList.Controls.Add(btnSearch);
+            pnlList.Controls.Add(btnRefresh);
+            pnlList.Controls.Add(btnAdd);
+            pnlList.Controls.Add(btnEdit);
+            pnlList.Controls.Add(btnDelete);
+            pnlList.Controls.Add(dataGridView1);
+            pnlList.Controls.Add(lblCount);
+            pnlList.Location = new Point(20, 110);
+            pnlList.Name = "pnlList";
+            pnlList.Size = new Size(932, 515);
+            pnlList.TabIndex = 2;
             // 
-            // txtFindCT
+            // lblListTitle
             // 
-            txtFindCT.Location = new Point(130, 31);
-            txtFindCT.Name = "txtFindCT";
-            txtFindCT.Size = new Size(280, 27);
-            txtFindCT.TabIndex = 1;
+            lblListTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblListTitle.ForeColor = Color.FromArgb(73, 52, 45);
+            lblListTitle.Location = new Point(15, 12);
+            lblListTitle.Name = "lblListTitle";
+            lblListTitle.Size = new Size(900, 34);
+            lblListTitle.TabIndex = 0;
+            lblListTitle.Text = "Danh sách thể loại";
+            lblListTitle.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // label1
+            // txtSearch
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(5, 10);
-            label1.Name = "label1";
-            label1.Size = new Size(121, 38);
-            label1.TabIndex = 0;
-            label1.Text = "Thể loại";
+            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtSearch.BorderStyle = BorderStyle.FixedSingle;
+            txtSearch.Font = new Font("Segoe UI", 10F);
+            txtSearch.ForeColor = Color.FromArgb(73, 52, 45);
+            txtSearch.Location = new Point(15, 60);
+            txtSearch.Name = "txtSearch";
+            txtSearch.PlaceholderText = "Nhập từ khóa...";
+            txtSearch.Size = new Size(490, 30);
+            txtSearch.TabIndex = 1;
             // 
-            // panel2
+            // btnSearch
             // 
-            panel2.Controls.Add(button4);
-            panel2.Controls.Add(button5);
-            panel2.Controls.Add(button3);
-            panel2.Controls.Add(button2);
-            panel2.Controls.Add(button1);
-            panel2.Controls.Add(richTextBox1);
-            panel2.Controls.Add(textBox2);
-            panel2.Controls.Add(textBox1);
-            panel2.Controls.Add(label5);
-            panel2.Controls.Add(label4);
-            panel2.Controls.Add(label3);
-            panel2.Controls.Add(label2);
-            panel2.Location = new Point(409, 82);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(195, 341);
-            panel2.TabIndex = 1;
+            btnSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnSearch.BackColor = Color.FromArgb(235, 96, 80);
+            btnSearch.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            btnSearch.FlatAppearance.BorderSize = 0;
+            btnSearch.FlatStyle = FlatStyle.Flat;
+            btnSearch.ForeColor = Color.White;
+            btnSearch.Location = new Point(520, 58);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(115, 36);
+            btnSearch.TabIndex = 2;
+            btnSearch.Text = "Tìm kiếm";
+            btnSearch.UseVisualStyleBackColor = false;
+            btnSearch.Click += btnSearch_Click;
             // 
-            // button4
+            // btnRefresh
             // 
-            button4.Location = new Point(97, 305);
-            button4.Name = "button4";
-            button4.Size = new Size(59, 30);
-            button4.TabIndex = 12;
-            button4.Text = "Hủy";
-            button4.UseVisualStyleBackColor = true;
+            btnRefresh.BackColor = Color.FromArgb(255, 252, 250);
+            btnRefresh.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            btnRefresh.FlatStyle = FlatStyle.Flat;
+            btnRefresh.ForeColor = Color.FromArgb(73, 52, 45);
+            btnRefresh.Location = new Point(650, 58);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(120, 36);
+            btnRefresh.TabIndex = 3;
+            btnRefresh.Text = "Làm mới";
+            btnRefresh.UseVisualStyleBackColor = false;
+            btnRefresh.Click += btnRefresh_Click;
             // 
-            // button5
+            // btnAdd
             // 
-            button5.Location = new Point(32, 305);
-            button5.Name = "button5";
-            button5.Size = new Size(59, 30);
-            button5.TabIndex = 11;
-            button5.Text = "Lưu";
-            button5.UseVisualStyleBackColor = true;
+            btnAdd.BackColor = Color.FromArgb(235, 96, 80);
+            btnAdd.Enabled = false;
+            btnAdd.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            btnAdd.FlatAppearance.BorderSize = 0;
+            btnAdd.FlatStyle = FlatStyle.Flat;
+            btnAdd.ForeColor = Color.White;
+            btnAdd.Location = new Point(15, 108);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(135, 36);
+            btnAdd.TabIndex = 4;
+            btnAdd.Text = "Thêm thể loại";
+            btnAdd.UseVisualStyleBackColor = false;
             // 
-            // button3
+            // btnEdit
             // 
-            button3.Location = new Point(133, 266);
-            button3.Name = "button3";
-            button3.Size = new Size(59, 30);
-            button3.TabIndex = 10;
-            button3.Text = "Sửa";
-            button3.UseVisualStyleBackColor = true;
+            btnEdit.BackColor = Color.FromArgb(255, 252, 250);
+            btnEdit.Enabled = false;
+            btnEdit.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            btnEdit.FlatStyle = FlatStyle.Flat;
+            btnEdit.ForeColor = Color.FromArgb(73, 52, 45);
+            btnEdit.Location = new Point(160, 108);
+            btnEdit.Name = "btnEdit";
+            btnEdit.Size = new Size(135, 36);
+            btnEdit.TabIndex = 5;
+            btnEdit.Text = "Sửa";
+            btnEdit.UseVisualStyleBackColor = false;
             // 
-            // button2
+            // btnDelete
             // 
-            button2.Location = new Point(68, 266);
-            button2.Name = "button2";
-            button2.Size = new Size(59, 30);
-            button2.TabIndex = 9;
-            button2.Text = "Xóa";
-            button2.UseVisualStyleBackColor = true;
+            btnDelete.BackColor = Color.FromArgb(255, 252, 250);
+            btnDelete.Enabled = false;
+            btnDelete.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            btnDelete.FlatStyle = FlatStyle.Flat;
+            btnDelete.ForeColor = Color.FromArgb(73, 52, 45);
+            btnDelete.Location = new Point(305, 108);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(135, 36);
+            btnDelete.TabIndex = 6;
+            btnDelete.Text = "Xóa";
+            btnDelete.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // dataGridView1
             // 
-            button1.Location = new Point(3, 266);
-            button1.Name = "button1";
-            button1.Size = new Size(59, 30);
-            button1.TabIndex = 8;
-            button1.Text = "Thêm";
-            button1.UseVisualStyleBackColor = true;
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(255, 245, 238);
+            dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.BackgroundColor = Color.White;
+            dataGridView1.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridView1.ColumnHeadersHeight = 38;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { colCategoryID, colCategoryName, colDescription, colTotal });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(250, 219, 216);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridView1.EnableHeadersVisualStyles = false;
+            dataGridView1.GridColor = Color.FromArgb(234, 217, 204);
+            dataGridView1.Location = new Point(15, 160);
+            dataGridView1.MultiSelect = false;
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.ReadOnly = true;
+            dataGridView1.RowHeadersVisible = false;
+            dataGridView1.RowHeadersWidth = 51;
+            dataGridView1.RowTemplate.Height = 35;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView1.Size = new Size(902, 300);
+            dataGridView1.TabIndex = 7;
             // 
-            // richTextBox1
+            // colCategoryID
             // 
-            richTextBox1.Location = new Point(5, 153);
-            richTextBox1.Name = "richTextBox1";
-            richTextBox1.Size = new Size(187, 96);
-            richTextBox1.TabIndex = 7;
-            richTextBox1.Text = "";
+            colCategoryID.HeaderText = "Mã thể loại";
+            colCategoryID.MinimumWidth = 6;
+            colCategoryID.Name = "colCategoryID";
+            colCategoryID.ReadOnly = true;
+            colCategoryID.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
-            // textBox2
+            // colCategoryName
             // 
-            textBox2.Location = new Point(97, 90);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(89, 27);
-            textBox2.TabIndex = 5;
+            colCategoryName.HeaderText = "Tên thể loại";
+            colCategoryName.MinimumWidth = 6;
+            colCategoryName.Name = "colCategoryName";
+            colCategoryName.ReadOnly = true;
+            colCategoryName.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
-            // textBox1
+            // colDescription
             // 
-            textBox1.Location = new Point(97, 50);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(89, 27);
-            textBox1.TabIndex = 4;
+            colDescription.HeaderText = "Mô tả";
+            colDescription.MinimumWidth = 6;
+            colDescription.Name = "colDescription";
+            colDescription.ReadOnly = true;
+            colDescription.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
-            // label5
+            // colTotal
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(5, 130);
-            label5.Name = "label5";
-            label5.Size = new Size(48, 20);
-            label5.TabIndex = 3;
-            label5.Text = "Mô tả";
+            colTotal.HeaderText = "Số đầu sách";
+            colTotal.MinimumWidth = 6;
+            colTotal.Name = "colTotal";
+            colTotal.ReadOnly = true;
+            colTotal.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
-            // label4
+            // lblCount
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(5, 90);
-            label4.Name = "label4";
-            label4.Size = new Size(69, 20);
-            label4.TabIndex = 2;
-            label4.Text = "Số lượng";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(5, 50);
-            label3.Name = "label3";
-            label3.Size = new Size(86, 20);
-            label3.TabIndex = 1;
-            label3.Text = "Tên thể loại";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(15, 15);
-            label2.Name = "label2";
-            label2.Size = new Size(146, 23);
-            label2.TabIndex = 0;
-            label2.Text = "Thông tin thể loại";
-            // 
-            // flpCategory
-            // 
-            flpCategory.Location = new Point(6, 82);
-            flpCategory.Name = "flpCategory";
-            flpCategory.Size = new Size(400, 341);
-            flpCategory.TabIndex = 2;
-            // 
-            // dgvCaterory
-            // 
-            dgvCaterory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCaterory.Location = new Point(3, 3);
-            dgvCaterory.Name = "dgvCaterory";
-            dgvCaterory.RowHeadersWidth = 51;
-            dgvCaterory.Size = new Size(397, 338);
-            dgvCaterory.TabIndex = 0;
+            lblCount.Font = new Font("Segoe UI", 10F);
+            lblCount.ForeColor = Color.FromArgb(111, 100, 95);
+            lblCount.Location = new Point(15, 468);
+            lblCount.Name = "lblCount";
+            lblCount.Size = new Size(900, 32);
+            lblCount.TabIndex = 8;
+            lblCount.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // UCCategory
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(flpCategory);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
+            AutoScaleDimensions = new SizeF(120F, 120F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            AutoScroll = true;
+            BackColor = Color.FromArgb(255, 245, 238);
+            Controls.Add(lblTitle);
+            Controls.Add(lblDemo);
+            Controls.Add(pnlList);
+            Font = new Font("Segoe UI", 10F);
+            ForeColor = Color.FromArgb(73, 52, 45);
             Name = "UCCategory";
-            Size = new Size(607, 426);
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
-            flpCategory.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgvCaterory).EndInit();
+            Size = new Size(972, 653);
+            pnlList.ResumeLayout(false);
+            pnlList.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
         }
-
         #endregion
-
-        private Panel panel1;
-        private Label label1;
-        private Panel panel2;
-        private Label label2;
-        private TextBox textBox1;
-        private Label label5;
-        private Label label4;
-        private Label label3;
-        private RichTextBox richTextBox1;
-        private TextBox textBox2;
-        private Button button1;
-        private Button button3;
-        private Button button2;
-        private Button button6;
-        private TextBox txtFindCT;
-        private Button button4;
-        private Button button5;
-        private Button button7;
-        private FlowLayoutPanel flpCategory;
-        private DataGridView dgvCaterory;
+        private Label lblTitle = null!;
+        private Label lblDemo = null!;
+        private Panel pnlList = null!;
+        private Label lblListTitle = null!;
+        private TextBox txtSearch = null!;
+        private Button btnSearch = null!;
+        private Button btnRefresh = null!;
+        private Button btnAdd = null!;
+        private Button btnEdit = null!;
+        private Button btnDelete = null!;
+        private DataGridView dataGridView1 = null!;
+        private DataGridViewTextBoxColumn colCategoryID = null!;
+        private DataGridViewTextBoxColumn colCategoryName = null!;
+        private DataGridViewTextBoxColumn colDescription = null!;
+        private DataGridViewTextBoxColumn colTotal = null!;
+        private Label lblCount = null!;
     }
 }

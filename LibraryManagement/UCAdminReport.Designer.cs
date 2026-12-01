@@ -1,0 +1,161 @@
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace LibraryManagement
+{
+    partial class UCAdminReport
+    {
+        private System.ComponentModel.IContainer components = null;
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && components != null) components.Dispose();
+            base.Dispose(disposing);
+        }
+        #region Windows Form Designer generated code
+        private void InitializeComponent()
+        {
+            components = new System.ComponentModel.Container();
+            lblTitle = new Label();
+            lblDemo = new Label();
+            pnlMonthlyChart = new Panel();
+            pnlCategoryChart = new Panel();
+            lblMonthly = new Label();
+            lblCategory = new Label();
+            pnlTopBooks = new Panel();
+            lblTop = new Label();
+            dgvTopBooks = new DataGridView();
+            colRank = new DataGridViewTextBoxColumn();
+            colBook = new DataGridViewTextBoxColumn();
+            colBorrowCount = new DataGridViewTextBoxColumn();
+            pnlMonthlyChart.SuspendLayout();
+            pnlCategoryChart.SuspendLayout();
+            pnlTopBooks.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvTopBooks).BeginInit();
+            SuspendLayout();
+            lblTitle.Text = "Thống kê & Báo cáo";
+            lblTitle.Location = new Point(20, 20);
+            lblTitle.Size = new Size(920, 50);
+            lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
+            lblTitle.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
+            lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            lblTitle.Name = "lblTitle";
+            lblDemo.Text = "Giao diện mẫu — chưa kết nối cơ sở dữ liệu";
+            lblDemo.Location = new Point(22, 72);
+            lblDemo.Size = new Size(900, 28);
+            lblDemo.ForeColor = Color.FromArgb(73, 52, 45);
+            lblDemo.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            lblDemo.TextAlign = ContentAlignment.MiddleLeft;
+            lblDemo.Name = "lblDemo";
+            pnlMonthlyChart.Location = new Point(20, 115);
+            pnlMonthlyChart.Size = new Size(535, 295);
+            pnlMonthlyChart.BackColor = Color.FromArgb(255, 252, 250);
+            pnlMonthlyChart.Name = "pnlMonthlyChart";
+            pnlCategoryChart.Location = new Point(570, 115);
+            pnlCategoryChart.Size = new Size(382, 295);
+            pnlCategoryChart.BackColor = Color.FromArgb(255, 252, 250);
+            pnlCategoryChart.Name = "pnlCategoryChart";
+            lblMonthly.Text = "Lượt mượn theo tháng (mẫu)";
+            lblMonthly.Location = new Point(15, 8);
+            lblMonthly.Size = new Size(505, 35);
+            lblMonthly.ForeColor = Color.FromArgb(73, 52, 45);
+            lblMonthly.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblMonthly.TextAlign = ContentAlignment.MiddleLeft;
+            lblMonthly.Name = "lblMonthly";
+            lblCategory.Text = "Thể loại sách (mẫu)";
+            lblCategory.Location = new Point(15, 8);
+            lblCategory.Size = new Size(350, 35);
+            lblCategory.ForeColor = Color.FromArgb(73, 52, 45);
+            lblCategory.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblCategory.TextAlign = ContentAlignment.MiddleLeft;
+            lblCategory.Name = "lblCategory";
+            pnlTopBooks.Location = new Point(20, 425);
+            pnlTopBooks.Size = new Size(932, 200);
+            pnlTopBooks.BackColor = Color.FromArgb(255, 252, 250);
+            pnlTopBooks.Name = "pnlTopBooks";
+            lblTop.Text = "Sách được mượn nhiều (mẫu)";
+            lblTop.Location = new Point(15, 8);
+            lblTop.Size = new Size(900, 35);
+            lblTop.ForeColor = Color.FromArgb(73, 52, 45);
+            lblTop.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblTop.TextAlign = ContentAlignment.MiddleLeft;
+            lblTop.Name = "lblTop";
+            dgvTopBooks.Location = new Point(15, 48);
+            dgvTopBooks.Size = new Size(902, 137);
+            dgvTopBooks.AllowUserToAddRows = false;
+            dgvTopBooks.AllowUserToDeleteRows = false;
+            dgvTopBooks.AllowUserToResizeRows = false;
+            dgvTopBooks.ReadOnly = true;
+            dgvTopBooks.RowHeadersVisible = false;
+            dgvTopBooks.MultiSelect = false;
+            dgvTopBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvTopBooks.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvTopBooks.BackgroundColor = Color.White;
+            dgvTopBooks.BorderStyle = BorderStyle.None;
+            dgvTopBooks.GridColor = Color.FromArgb(234, 217, 204);
+            dgvTopBooks.EnableHeadersVisualStyles = false;
+            dgvTopBooks.ColumnHeadersHeight = 40;
+            dgvTopBooks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvTopBooks.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvTopBooks.Name = "dgvTopBooks";
+            dgvTopBooks.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(235, 96, 80);
+            dgvTopBooks.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvTopBooks.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(235, 96, 80);
+            dgvTopBooks.DefaultCellStyle.SelectionBackColor = Color.MistyRose;
+            dgvTopBooks.DefaultCellStyle.SelectionForeColor = Color.FromArgb(73, 52, 45);
+            dgvTopBooks.DefaultCellStyle.ForeColor = Color.FromArgb(73, 52, 45);
+            dgvTopBooks.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(255, 245, 238);
+            dgvTopBooks.RowTemplate.Height = 38;
+            colRank.Name = "colRank";
+            colRank.HeaderText = "STT";
+            colRank.FillWeight = 50F;
+            colBook.Name = "colBook";
+            colBook.HeaderText = "Tên sách";
+            colBook.FillWeight = 220F;
+            colBorrowCount.Name = "colBorrowCount";
+            colBorrowCount.HeaderText = "Lượt mượn";
+            colBorrowCount.FillWeight = 95F;
+            dgvTopBooks.Columns.AddRange(colRank, colBook, colBorrowCount);
+            pnlMonthlyChart.Paint += pnlMonthlyChart_Paint;
+            pnlCategoryChart.Paint += pnlCategoryChart_Paint;
+            Controls.Add(lblTitle);
+            Controls.Add(lblDemo);
+            Controls.Add(pnlMonthlyChart);
+            Controls.Add(pnlCategoryChart);
+            Controls.Add(pnlTopBooks);
+            pnlMonthlyChart.Controls.Add(lblMonthly);
+            pnlCategoryChart.Controls.Add(lblCategory);
+            pnlTopBooks.Controls.Add(lblTop);
+            pnlTopBooks.Controls.Add(dgvTopBooks);
+            AutoScaleDimensions = new SizeF(120F, 120F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Color.FromArgb(255, 245, 238);
+            ForeColor = Color.FromArgb(73, 52, 45);
+            Font = new Font("Segoe UI", 10F);
+            AutoScroll = true;
+            Name = "UCAdminReport";
+            Size = new Size(972, 653);
+            ((System.ComponentModel.ISupportInitialize)dgvTopBooks).EndInit();
+            pnlTopBooks.ResumeLayout(false);
+            pnlTopBooks.PerformLayout();
+            pnlCategoryChart.ResumeLayout(false);
+            pnlCategoryChart.PerformLayout();
+            pnlMonthlyChart.ResumeLayout(false);
+            pnlMonthlyChart.PerformLayout();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+        #endregion
+        private Label lblTitle;
+        private Label lblDemo;
+        private Panel pnlMonthlyChart;
+        private Panel pnlCategoryChart;
+        private Label lblMonthly;
+        private Label lblCategory;
+        private Panel pnlTopBooks;
+        private Label lblTop;
+        private DataGridView dgvTopBooks;
+        private DataGridViewTextBoxColumn colRank;
+        private DataGridViewTextBoxColumn colBook;
+        private DataGridViewTextBoxColumn colBorrowCount;
+    }
+}
