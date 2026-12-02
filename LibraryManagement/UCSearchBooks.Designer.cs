@@ -15,7 +15,9 @@ namespace LibraryManagement
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             lblTitle = new Label();
             lblDemo = new Label();
             panel4 = new Panel();
@@ -36,218 +38,37 @@ namespace LibraryManagement
             colQuantity = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
             lblBookCount = new Label();
-            SuspendLayout();
             panel4.SuspendLayout();
             panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBooks).BeginInit();
+            SuspendLayout();
+            // 
             // lblTitle
-            lblTitle.Location = new Point(20, 18);
-            lblTitle.Size = new Size(920, 48);
-            lblTitle.Name = "lblTitle";
-            lblTitle.TabIndex = 1;
-            lblTitle.Text = "Tra cứu sách";
+            // 
             lblTitle.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
+            lblTitle.Location = new Point(20, 18);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(920, 48);
+            lblTitle.TabIndex = 1;
+            lblTitle.Text = "Tra cứu sách";
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // lblDemo
+            // 
+            lblDemo.Font = new Font("Segoe UI", 10F);
+            lblDemo.ForeColor = Color.FromArgb(111, 100, 95);
             lblDemo.Location = new Point(22, 70);
-            lblDemo.Size = new Size(920, 30);
             lblDemo.Name = "lblDemo";
+            lblDemo.Size = new Size(920, 30);
             lblDemo.TabIndex = 2;
             lblDemo.Text = "Tìm theo tên sách, tác giả hoặc thể loại • Dữ liệu minh họa";
-            lblDemo.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblDemo.ForeColor = Color.FromArgb(111, 100, 95);
             lblDemo.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // panel4
-            panel4.Location = new Point(20, 110);
-            panel4.Size = new Size(930, 132);
-            panel4.Name = "panel4";
-            panel4.TabIndex = 3;
+            // 
+            panel4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel4.BackColor = Color.FromArgb(255, 252, 250);
-            // lblSearchTitle
-            lblSearchTitle.Location = new Point(15, 8);
-            lblSearchTitle.Size = new Size(900, 30);
-            lblSearchTitle.Name = "lblSearchTitle";
-            lblSearchTitle.TabIndex = 4;
-            lblSearchTitle.Text = "Tìm kiếm sách";
-            lblSearchTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblSearchTitle.ForeColor = Color.FromArgb(73, 52, 45);
-            lblSearchTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // rdoSearchName
-            rdoSearchName.Location = new Point(15, 43);
-            rdoSearchName.Size = new Size(125, 34);
-            rdoSearchName.Name = "rdoSearchName";
-            rdoSearchName.TabIndex = 5;
-            rdoSearchName.Text = "Tên sách";
-            rdoSearchName.Appearance = Appearance.Button;
-            rdoSearchName.AutoSize = false;
-            rdoSearchName.AutoCheck = true;
-            rdoSearchName.BackColor = Color.FromArgb(255, 252, 250);
-            rdoSearchName.ForeColor = Color.FromArgb(73, 52, 45);
-            rdoSearchName.FlatStyle = FlatStyle.Flat;
-            rdoSearchName.TextAlign = ContentAlignment.MiddleCenter;
-            rdoSearchName.UseVisualStyleBackColor = false;
-            rdoSearchName.Checked = true;
-            rdoSearchName.FlatAppearance.BorderSize = 1;
-            rdoSearchName.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
-            rdoSearchName.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
-            rdoSearchName.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
-            // rdoSearchAuthor
-            rdoSearchAuthor.Location = new Point(150, 43);
-            rdoSearchAuthor.Size = new Size(125, 34);
-            rdoSearchAuthor.Name = "rdoSearchAuthor";
-            rdoSearchAuthor.TabIndex = 6;
-            rdoSearchAuthor.Text = "Tác giả";
-            rdoSearchAuthor.Appearance = Appearance.Button;
-            rdoSearchAuthor.AutoSize = false;
-            rdoSearchAuthor.AutoCheck = true;
-            rdoSearchAuthor.BackColor = Color.FromArgb(255, 252, 250);
-            rdoSearchAuthor.ForeColor = Color.FromArgb(73, 52, 45);
-            rdoSearchAuthor.FlatStyle = FlatStyle.Flat;
-            rdoSearchAuthor.TextAlign = ContentAlignment.MiddleCenter;
-            rdoSearchAuthor.UseVisualStyleBackColor = false;
-            rdoSearchAuthor.Checked = false;
-            rdoSearchAuthor.FlatAppearance.BorderSize = 1;
-            rdoSearchAuthor.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
-            rdoSearchAuthor.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
-            rdoSearchAuthor.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
-            // rdoSearchCategory
-            rdoSearchCategory.Location = new Point(285, 43);
-            rdoSearchCategory.Size = new Size(125, 34);
-            rdoSearchCategory.Name = "rdoSearchCategory";
-            rdoSearchCategory.TabIndex = 7;
-            rdoSearchCategory.Text = "Thể loại";
-            rdoSearchCategory.Appearance = Appearance.Button;
-            rdoSearchCategory.AutoSize = false;
-            rdoSearchCategory.AutoCheck = true;
-            rdoSearchCategory.BackColor = Color.FromArgb(255, 252, 250);
-            rdoSearchCategory.ForeColor = Color.FromArgb(73, 52, 45);
-            rdoSearchCategory.FlatStyle = FlatStyle.Flat;
-            rdoSearchCategory.TextAlign = ContentAlignment.MiddleCenter;
-            rdoSearchCategory.UseVisualStyleBackColor = false;
-            rdoSearchCategory.Checked = false;
-            rdoSearchCategory.FlatAppearance.BorderSize = 1;
-            rdoSearchCategory.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
-            rdoSearchCategory.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
-            rdoSearchCategory.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
-            // txtBookSearch
-            txtBookSearch.Location = new Point(15, 85);
-            txtBookSearch.Size = new Size(635, 30);
-            txtBookSearch.Name = "txtBookSearch";
-            txtBookSearch.TabIndex = 8;
-            txtBookSearch.Text = "";
-            txtBookSearch.ReadOnly = false;
-            txtBookSearch.BackColor = Color.White;
-            txtBookSearch.ForeColor = Color.FromArgb(73, 52, 45);
-            txtBookSearch.BorderStyle = BorderStyle.FixedSingle;
-            txtBookSearch.Font = new Font("Segoe UI", 11F);
-            // btnSearchBook
-            btnSearchBook.Location = new Point(665, 82);
-            btnSearchBook.Size = new Size(120, 36);
-            btnSearchBook.Name = "btnSearchBook";
-            btnSearchBook.TabIndex = 9;
-            btnSearchBook.Text = "Tìm kiếm";
-            btnSearchBook.BackColor = Color.FromArgb(235, 96, 80);
-            btnSearchBook.ForeColor = Color.White;
-            btnSearchBook.FlatStyle = FlatStyle.Flat;
-            btnSearchBook.UseVisualStyleBackColor = false;
-            btnSearchBook.FlatAppearance.BorderSize = 0;
-            // btnResetSearch
-            btnResetSearch.Location = new Point(795, 82);
-            btnResetSearch.Size = new Size(120, 36);
-            btnResetSearch.Name = "btnResetSearch";
-            btnResetSearch.TabIndex = 10;
-            btnResetSearch.Text = "Làm mới";
-            btnResetSearch.BackColor = Color.FromArgb(235, 96, 80);
-            btnResetSearch.ForeColor = Color.White;
-            btnResetSearch.FlatStyle = FlatStyle.Flat;
-            btnResetSearch.UseVisualStyleBackColor = false;
-            btnResetSearch.FlatAppearance.BorderSize = 0;
-            // panel5
-            panel5.Location = new Point(20, 258);
-            panel5.Size = new Size(930, 365);
-            panel5.Name = "panel5";
-            panel5.TabIndex = 11;
-            panel5.BackColor = Color.FromArgb(255, 252, 250);
-            // lblListTitle
-            lblListTitle.Location = new Point(15, 8);
-            lblListTitle.Size = new Size(900, 38);
-            lblListTitle.Name = "lblListTitle";
-            lblListTitle.TabIndex = 12;
-            lblListTitle.Text = "Danh sách sách";
-            lblListTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblListTitle.ForeColor = Color.FromArgb(73, 52, 45);
-            lblListTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // dgvBooks
-            dgvBooks.Location = new Point(15, 54);
-            dgvBooks.Size = new Size(900, 267);
-            dgvBooks.Name = "dgvBooks";
-            dgvBooks.TabIndex = 13;
-            dgvBooks.BackgroundColor = Color.White;
-            dgvBooks.BorderStyle = BorderStyle.None;
-            dgvBooks.AllowUserToAddRows = false;
-            dgvBooks.AllowUserToDeleteRows = false;
-            dgvBooks.AllowUserToResizeRows = false;
-            dgvBooks.ReadOnly = true;
-            dgvBooks.RowHeadersVisible = false;
-            dgvBooks.MultiSelect = false;
-            dgvBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvBooks.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvBooks.EnableHeadersVisualStyles = false;
-            dgvBooks.ColumnHeadersHeight = 40;
-            dgvBooks.GridColor = Color.FromArgb(234, 217, 204);
-            dgvBooks.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(235, 96, 80);
-            dgvBooks.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgvBooks.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dgvBooks.DefaultCellStyle.ForeColor = Color.FromArgb(73, 52, 45);
-            dgvBooks.DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 219, 216);
-            dgvBooks.DefaultCellStyle.SelectionForeColor = Color.FromArgb(73, 52, 45);
-            dgvBooks.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(255, 245, 238);
-            dgvBooks.RowTemplate.Height = 38;
-            // colBookID
-            colBookID.Name = "colBookID";
-            colBookID.HeaderText = "Mã sách";
-            colBookID.FillWeight = 65F;
-            colBookID.ReadOnly = true;
-            // colBookName
-            colBookName.Name = "colBookName";
-            colBookName.HeaderText = "Tên sách";
-            colBookName.FillWeight = 160F;
-            colBookName.ReadOnly = true;
-            // colAuthor
-            colAuthor.Name = "colAuthor";
-            colAuthor.HeaderText = "Tác giả";
-            colAuthor.FillWeight = 115F;
-            colAuthor.ReadOnly = true;
-            // colCategory
-            colCategory.Name = "colCategory";
-            colCategory.HeaderText = "Thể loại";
-            colCategory.FillWeight = 95F;
-            colCategory.ReadOnly = true;
-            // colQuantity
-            colQuantity.Name = "colQuantity";
-            colQuantity.HeaderText = "Còn lại";
-            colQuantity.FillWeight = 65F;
-            colQuantity.ReadOnly = true;
-            // colStatus
-            colStatus.Name = "colStatus";
-            colStatus.HeaderText = "Trạng thái";
-            colStatus.FillWeight = 100F;
-            colStatus.ReadOnly = true;
-            dgvBooks.Columns.AddRange(new DataGridViewColumn[] { colBookID, colBookName, colAuthor, colCategory, colQuantity, colStatus });
-            // lblBookCount
-            lblBookCount.Location = new Point(15, 327);
-            lblBookCount.Size = new Size(900, 28);
-            lblBookCount.Name = "lblBookCount";
-            lblBookCount.TabIndex = 20;
-            lblBookCount.Text = "";
-            lblBookCount.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblBookCount.ForeColor = Color.FromArgb(111, 100, 95);
-            lblBookCount.TextAlign = ContentAlignment.MiddleLeft;
-            this.Controls.Add(lblTitle);
-            this.Controls.Add(lblDemo);
-            this.Controls.Add(panel4);
-            this.Controls.Add(panel5);
             panel4.Controls.Add(lblSearchTitle);
             panel4.Controls.Add(rdoSearchName);
             panel4.Controls.Add(rdoSearchAuthor);
@@ -255,32 +76,264 @@ namespace LibraryManagement
             panel4.Controls.Add(txtBookSearch);
             panel4.Controls.Add(btnSearchBook);
             panel4.Controls.Add(btnResetSearch);
+            panel4.Location = new Point(20, 110);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(930, 132);
+            panel4.TabIndex = 3;
+            // 
+            // lblSearchTitle
+            // 
+            lblSearchTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblSearchTitle.ForeColor = Color.FromArgb(73, 52, 45);
+            lblSearchTitle.Location = new Point(15, 8);
+            lblSearchTitle.Name = "lblSearchTitle";
+            lblSearchTitle.Size = new Size(900, 30);
+            lblSearchTitle.TabIndex = 4;
+            lblSearchTitle.Text = "Tìm kiếm sách";
+            lblSearchTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // rdoSearchName
+            // 
+            rdoSearchName.Appearance = Appearance.Button;
+            rdoSearchName.BackColor = Color.FromArgb(255, 252, 250);
+            rdoSearchName.Checked = true;
+            rdoSearchName.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            rdoSearchName.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
+            rdoSearchName.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
+            rdoSearchName.FlatStyle = FlatStyle.Flat;
+            rdoSearchName.ForeColor = Color.FromArgb(73, 52, 45);
+            rdoSearchName.Location = new Point(15, 43);
+            rdoSearchName.Name = "rdoSearchName";
+            rdoSearchName.Size = new Size(125, 34);
+            rdoSearchName.TabIndex = 5;
+            rdoSearchName.TabStop = true;
+            rdoSearchName.Text = "Tên sách";
+            rdoSearchName.TextAlign = ContentAlignment.MiddleCenter;
+            rdoSearchName.UseVisualStyleBackColor = false;
+            rdoSearchName.CheckedChanged += SearchMode_CheckedChanged;
+            // 
+            // rdoSearchAuthor
+            // 
+            rdoSearchAuthor.Appearance = Appearance.Button;
+            rdoSearchAuthor.BackColor = Color.FromArgb(255, 252, 250);
+            rdoSearchAuthor.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            rdoSearchAuthor.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
+            rdoSearchAuthor.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
+            rdoSearchAuthor.FlatStyle = FlatStyle.Flat;
+            rdoSearchAuthor.ForeColor = Color.FromArgb(73, 52, 45);
+            rdoSearchAuthor.Location = new Point(150, 43);
+            rdoSearchAuthor.Name = "rdoSearchAuthor";
+            rdoSearchAuthor.Size = new Size(125, 34);
+            rdoSearchAuthor.TabIndex = 6;
+            rdoSearchAuthor.Text = "Tác giả";
+            rdoSearchAuthor.TextAlign = ContentAlignment.MiddleCenter;
+            rdoSearchAuthor.UseVisualStyleBackColor = false;
+            rdoSearchAuthor.CheckedChanged += SearchMode_CheckedChanged;
+            // 
+            // rdoSearchCategory
+            // 
+            rdoSearchCategory.Appearance = Appearance.Button;
+            rdoSearchCategory.BackColor = Color.FromArgb(255, 252, 250);
+            rdoSearchCategory.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            rdoSearchCategory.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
+            rdoSearchCategory.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
+            rdoSearchCategory.FlatStyle = FlatStyle.Flat;
+            rdoSearchCategory.ForeColor = Color.FromArgb(73, 52, 45);
+            rdoSearchCategory.Location = new Point(285, 43);
+            rdoSearchCategory.Name = "rdoSearchCategory";
+            rdoSearchCategory.Size = new Size(125, 34);
+            rdoSearchCategory.TabIndex = 7;
+            rdoSearchCategory.Text = "Thể loại";
+            rdoSearchCategory.TextAlign = ContentAlignment.MiddleCenter;
+            rdoSearchCategory.UseVisualStyleBackColor = false;
+            rdoSearchCategory.CheckedChanged += SearchMode_CheckedChanged;
+            // 
+            // txtBookSearch
+            // 
+            txtBookSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtBookSearch.BackColor = Color.White;
+            txtBookSearch.BorderStyle = BorderStyle.FixedSingle;
+            txtBookSearch.Font = new Font("Segoe UI", 11F);
+            txtBookSearch.ForeColor = Color.FromArgb(73, 52, 45);
+            txtBookSearch.Location = new Point(15, 85);
+            txtBookSearch.Name = "txtBookSearch";
+            txtBookSearch.Size = new Size(635, 32);
+            txtBookSearch.TabIndex = 8;
+            txtBookSearch.KeyDown += txtBookSearch_KeyDown;
+            // 
+            // btnSearchBook
+            // 
+            btnSearchBook.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnSearchBook.BackColor = Color.FromArgb(235, 96, 80);
+            btnSearchBook.FlatAppearance.BorderSize = 0;
+            btnSearchBook.FlatStyle = FlatStyle.Flat;
+            btnSearchBook.ForeColor = Color.White;
+            btnSearchBook.Location = new Point(665, 82);
+            btnSearchBook.Name = "btnSearchBook";
+            btnSearchBook.Size = new Size(120, 36);
+            btnSearchBook.TabIndex = 9;
+            btnSearchBook.Text = "Tìm kiếm";
+            btnSearchBook.UseVisualStyleBackColor = false;
+            btnSearchBook.Click += btnSearchBook_Click;
+            // 
+            // btnResetSearch
+            // 
+            btnResetSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnResetSearch.BackColor = Color.FromArgb(235, 96, 80);
+            btnResetSearch.FlatAppearance.BorderSize = 0;
+            btnResetSearch.FlatStyle = FlatStyle.Flat;
+            btnResetSearch.ForeColor = Color.White;
+            btnResetSearch.Location = new Point(795, 82);
+            btnResetSearch.Name = "btnResetSearch";
+            btnResetSearch.Size = new Size(120, 36);
+            btnResetSearch.TabIndex = 10;
+            btnResetSearch.Text = "Làm mới";
+            btnResetSearch.UseVisualStyleBackColor = false;
+            btnResetSearch.Click += btnResetSearch_Click;
+            // 
+            // panel5
+            // 
+            panel5.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            panel5.BackColor = Color.FromArgb(255, 252, 250);
             panel5.Controls.Add(lblListTitle);
             panel5.Controls.Add(dgvBooks);
             panel5.Controls.Add(lblBookCount);
+            panel5.Location = new Point(20, 258);
+            panel5.Name = "panel5";
+            panel5.Size = new Size(930, 365);
+            panel5.TabIndex = 11;
+            // 
+            // lblListTitle
+            // 
+            lblListTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblListTitle.ForeColor = Color.FromArgb(73, 52, 45);
+            lblListTitle.Location = new Point(15, 8);
+            lblListTitle.Name = "lblListTitle";
+            lblListTitle.Size = new Size(900, 38);
+            lblListTitle.TabIndex = 12;
+            lblListTitle.Text = "Danh sách sách";
+            lblListTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // dgvBooks
+            // 
+            dgvBooks.AllowUserToAddRows = false;
+            dgvBooks.AllowUserToDeleteRows = false;
+            dgvBooks.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(255, 245, 238);
+            dgvBooks.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dgvBooks.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvBooks.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvBooks.BackgroundColor = Color.White;
+            dgvBooks.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvBooks.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvBooks.ColumnHeadersHeight = 40;
+            dgvBooks.Columns.AddRange(new DataGridViewColumn[] { colBookID, colBookName, colAuthor, colCategory, colQuantity, colStatus });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(250, 219, 216);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvBooks.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvBooks.EnableHeadersVisualStyles = false;
+            dgvBooks.GridColor = Color.FromArgb(234, 217, 204);
+            dgvBooks.Location = new Point(15, 54);
+            dgvBooks.MultiSelect = false;
+            dgvBooks.Name = "dgvBooks";
+            dgvBooks.ReadOnly = true;
+            dgvBooks.RowHeadersVisible = false;
+            dgvBooks.RowHeadersWidth = 51;
+            dgvBooks.RowTemplate.Height = 38;
+            dgvBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvBooks.Size = new Size(900, 267);
+            dgvBooks.TabIndex = 13;
+            dgvBooks.CellFormatting += dgvBooks_CellFormatting;
+            // 
+            // colBookID
+            // 
+            colBookID.FillWeight = 65F;
+            colBookID.HeaderText = "Mã sách";
+            colBookID.MinimumWidth = 6;
+            colBookID.Name = "colBookID";
+            colBookID.ReadOnly = true;
+            // 
+            // colBookName
+            // 
+            colBookName.FillWeight = 160F;
+            colBookName.HeaderText = "Tên sách";
+            colBookName.MinimumWidth = 6;
+            colBookName.Name = "colBookName";
+            colBookName.ReadOnly = true;
+            // 
+            // colAuthor
+            // 
+            colAuthor.FillWeight = 115F;
+            colAuthor.HeaderText = "Tác giả";
+            colAuthor.MinimumWidth = 6;
+            colAuthor.Name = "colAuthor";
+            colAuthor.ReadOnly = true;
+            // 
+            // colCategory
+            // 
+            colCategory.FillWeight = 95F;
+            colCategory.HeaderText = "Thể loại";
+            colCategory.MinimumWidth = 6;
+            colCategory.Name = "colCategory";
+            colCategory.ReadOnly = true;
+            // 
+            // colQuantity
+            // 
+            colQuantity.FillWeight = 65F;
+            colQuantity.HeaderText = "Còn lại";
+            colQuantity.MinimumWidth = 6;
+            colQuantity.Name = "colQuantity";
+            colQuantity.ReadOnly = true;
+            // 
+            // colStatus
+            // 
+            colStatus.HeaderText = "Trạng thái";
+            colStatus.MinimumWidth = 6;
+            colStatus.Name = "colStatus";
+            colStatus.ReadOnly = true;
+            // 
+            // lblBookCount
+            // 
+            lblBookCount.Font = new Font("Segoe UI", 10F);
+            lblBookCount.ForeColor = Color.FromArgb(111, 100, 95);
+            lblBookCount.Location = new Point(15, 327);
+            lblBookCount.Name = "lblBookCount";
+            lblBookCount.Size = new Size(900, 28);
+            lblBookCount.TabIndex = 20;
+            lblBookCount.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // UCSearchBooks
+            // 
             AutoScaleDimensions = new SizeF(120F, 120F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(255, 245, 238);
-            ForeColor = Color.FromArgb(73, 52, 45);
-            Font = new Font("Segoe UI", 10F);
-            Name = "UCSearchBooks";
-            Size = new Size(972, 653);
             AutoScroll = true;
             AutoScrollMinSize = new Size(950, 630);
-            rdoSearchName.CheckedChanged += SearchMode_CheckedChanged;
-            rdoSearchAuthor.CheckedChanged += SearchMode_CheckedChanged;
-            rdoSearchCategory.CheckedChanged += SearchMode_CheckedChanged;
-            txtBookSearch.KeyDown += txtBookSearch_KeyDown;
-            btnSearchBook.Click += btnSearchBook_Click;
-            btnResetSearch.Click += btnResetSearch_Click;
-            dgvBooks.CellFormatting += dgvBooks_CellFormatting;
-            ((System.ComponentModel.ISupportInitialize)dgvBooks).EndInit();
-            panel5.ResumeLayout(false);
+            BackColor = Color.FromArgb(255, 245, 238);
+            Controls.Add(lblTitle);
+            Controls.Add(lblDemo);
+            Controls.Add(panel4);
+            Controls.Add(panel5);
+            Font = new Font("Segoe UI", 10F);
+            ForeColor = Color.FromArgb(73, 52, 45);
+            Name = "UCSearchBooks";
+            Size = new Size(972, 653);
             panel4.ResumeLayout(false);
             panel4.PerformLayout();
-            panel5.PerformLayout();
+            panel5.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvBooks).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
         #endregion
 

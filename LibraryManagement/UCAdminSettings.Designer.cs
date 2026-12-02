@@ -14,11 +14,9 @@ namespace LibraryManagement
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
             lblTitle = new Label();
             lblDemo = new Label();
             pnlLibraryInfo = new Panel();
-            pnlBorrowSettings = new Panel();
             lblLibraryInfo = new Label();
             lblInfo0 = new Label();
             txtLibraryName = new TextBox();
@@ -28,6 +26,7 @@ namespace LibraryManagement
             txtPhone = new TextBox();
             lblInfo3 = new Label();
             txtAddress = new TextBox();
+            pnlBorrowSettings = new Panel();
             lblBorrowSettings = new Label();
             lblRule0 = new Label();
             nudMaxBooks = new NumericUpDown();
@@ -49,248 +48,40 @@ namespace LibraryManagement
             btnSaveSettings = new Button();
             pnlLibraryInfo.SuspendLayout();
             pnlBorrowSettings.SuspendLayout();
-            pnlDatabaseSettings.SuspendLayout();
-            pnlSecuritySettings.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudMaxBooks).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudBorrowDays).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudFinePerDay).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudMaxRenew).BeginInit();
+            pnlDatabaseSettings.SuspendLayout();
+            pnlSecuritySettings.SuspendLayout();
             SuspendLayout();
-            lblTitle.Text = "Cài đặt hệ thống";
-            lblTitle.Location = new Point(20, 20);
-            lblTitle.Size = new Size(920, 50);
-            lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
+            // 
+            // lblTitle
+            // 
             lblTitle.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
-            lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
+            lblTitle.Location = new Point(20, 20);
             lblTitle.Name = "lblTitle";
-            lblDemo.Text = "Giao diện mẫu — chưa kết nối cơ sở dữ liệu";
-            lblDemo.Location = new Point(22, 72);
-            lblDemo.Size = new Size(900, 28);
+            lblTitle.Size = new Size(920, 50);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Cài đặt hệ thống";
+            lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblDemo
+            // 
+            lblDemo.Font = new Font("Segoe UI", 10F);
             lblDemo.ForeColor = Color.FromArgb(73, 52, 45);
-            lblDemo.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblDemo.TextAlign = ContentAlignment.MiddleLeft;
+            lblDemo.Location = new Point(22, 72);
             lblDemo.Name = "lblDemo";
-            pnlLibraryInfo.Location = new Point(20, 110);
-            pnlLibraryInfo.Size = new Size(450, 290);
+            lblDemo.Size = new Size(900, 28);
+            lblDemo.TabIndex = 1;
+            lblDemo.Text = "Giao diện mẫu — chưa kết nối cơ sở dữ liệu";
+            lblDemo.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlLibraryInfo
+            // 
+            pnlLibraryInfo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlLibraryInfo.BackColor = Color.FromArgb(255, 252, 250);
-            pnlLibraryInfo.Name = "pnlLibraryInfo";
-            pnlBorrowSettings.Location = new Point(485, 110);
-            pnlBorrowSettings.Size = new Size(467, 290);
-            pnlBorrowSettings.BackColor = Color.FromArgb(255, 252, 250);
-            pnlBorrowSettings.Name = "pnlBorrowSettings";
-            lblLibraryInfo.Text = "Thông tin thư viện";
-            lblLibraryInfo.Location = new Point(15, 8);
-            lblLibraryInfo.Size = new Size(420, 40);
-            lblLibraryInfo.ForeColor = Color.FromArgb(73, 52, 45);
-            lblLibraryInfo.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblLibraryInfo.TextAlign = ContentAlignment.MiddleLeft;
-            lblLibraryInfo.Name = "lblLibraryInfo";
-            lblInfo0.Text = "Tên thư viện";
-            lblInfo0.Location = new Point(15, 58);
-            lblInfo0.Size = new Size(130, 30);
-            lblInfo0.ForeColor = Color.FromArgb(73, 52, 45);
-            lblInfo0.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblInfo0.TextAlign = ContentAlignment.MiddleLeft;
-            lblInfo0.Name = "lblInfo0";
-            txtLibraryName.Location = new Point(145, 58);
-            txtLibraryName.Size = new Size(285, 30);
-            txtLibraryName.PlaceholderText = "";
-            txtLibraryName.Text = "Thư viện";
-            txtLibraryName.BorderStyle = BorderStyle.FixedSingle;
-            txtLibraryName.ForeColor = Color.FromArgb(73, 52, 45);
-            txtLibraryName.Name = "txtLibraryName";
-            lblInfo1.Text = "Email";
-            lblInfo1.Location = new Point(15, 112);
-            lblInfo1.Size = new Size(130, 30);
-            lblInfo1.ForeColor = Color.FromArgb(73, 52, 45);
-            lblInfo1.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblInfo1.TextAlign = ContentAlignment.MiddleLeft;
-            lblInfo1.Name = "lblInfo1";
-            txtEmail.Location = new Point(145, 112);
-            txtEmail.Size = new Size(285, 30);
-            txtEmail.PlaceholderText = "";
-            txtEmail.Text = "";
-            txtEmail.BorderStyle = BorderStyle.FixedSingle;
-            txtEmail.ForeColor = Color.FromArgb(73, 52, 45);
-            txtEmail.Name = "txtEmail";
-            lblInfo2.Text = "Số điện thoại";
-            lblInfo2.Location = new Point(15, 166);
-            lblInfo2.Size = new Size(130, 30);
-            lblInfo2.ForeColor = Color.FromArgb(73, 52, 45);
-            lblInfo2.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblInfo2.TextAlign = ContentAlignment.MiddleLeft;
-            lblInfo2.Name = "lblInfo2";
-            txtPhone.Location = new Point(145, 166);
-            txtPhone.Size = new Size(285, 30);
-            txtPhone.PlaceholderText = "";
-            txtPhone.Text = "";
-            txtPhone.BorderStyle = BorderStyle.FixedSingle;
-            txtPhone.ForeColor = Color.FromArgb(73, 52, 45);
-            txtPhone.Name = "txtPhone";
-            lblInfo3.Text = "Địa chỉ";
-            lblInfo3.Location = new Point(15, 220);
-            lblInfo3.Size = new Size(130, 30);
-            lblInfo3.ForeColor = Color.FromArgb(73, 52, 45);
-            lblInfo3.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblInfo3.TextAlign = ContentAlignment.MiddleLeft;
-            lblInfo3.Name = "lblInfo3";
-            txtAddress.Location = new Point(145, 220);
-            txtAddress.Size = new Size(285, 30);
-            txtAddress.PlaceholderText = "";
-            txtAddress.Text = "";
-            txtAddress.BorderStyle = BorderStyle.FixedSingle;
-            txtAddress.ForeColor = Color.FromArgb(73, 52, 45);
-            txtAddress.Name = "txtAddress";
-            lblBorrowSettings.Text = "Quy định mượn trả";
-            lblBorrowSettings.Location = new Point(15, 8);
-            lblBorrowSettings.Size = new Size(430, 40);
-            lblBorrowSettings.ForeColor = Color.FromArgb(73, 52, 45);
-            lblBorrowSettings.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblBorrowSettings.TextAlign = ContentAlignment.MiddleLeft;
-            lblBorrowSettings.Name = "lblBorrowSettings";
-            lblRule0.Text = "Số sách tối đa";
-            lblRule0.Location = new Point(15, 58);
-            lblRule0.Size = new Size(235, 30);
-            lblRule0.ForeColor = Color.FromArgb(73, 52, 45);
-            lblRule0.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblRule0.TextAlign = ContentAlignment.MiddleLeft;
-            lblRule0.Name = "lblRule0";
-            nudMaxBooks.Location = new Point(260, 58);
-            nudMaxBooks.Size = new Size(185, 30);
-            nudMaxBooks.Maximum = 100M;
-            nudMaxBooks.Value = 5M;
-            nudMaxBooks.ThousandsSeparator = true;
-            nudMaxBooks.Name = "nudMaxBooks";
-            lblRule1.Text = "Số ngày mượn";
-            lblRule1.Location = new Point(15, 112);
-            lblRule1.Size = new Size(235, 30);
-            lblRule1.ForeColor = Color.FromArgb(73, 52, 45);
-            lblRule1.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblRule1.TextAlign = ContentAlignment.MiddleLeft;
-            lblRule1.Name = "lblRule1";
-            nudBorrowDays.Location = new Point(260, 112);
-            nudBorrowDays.Size = new Size(185, 30);
-            nudBorrowDays.Maximum = 365M;
-            nudBorrowDays.Value = 14M;
-            nudBorrowDays.ThousandsSeparator = true;
-            nudBorrowDays.Name = "nudBorrowDays";
-            lblRule2.Text = "Tiền phạt / ngày";
-            lblRule2.Location = new Point(15, 166);
-            lblRule2.Size = new Size(235, 30);
-            lblRule2.ForeColor = Color.FromArgb(73, 52, 45);
-            lblRule2.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblRule2.TextAlign = ContentAlignment.MiddleLeft;
-            lblRule2.Name = "lblRule2";
-            nudFinePerDay.Location = new Point(260, 166);
-            nudFinePerDay.Size = new Size(185, 30);
-            nudFinePerDay.Maximum = 10000000M;
-            nudFinePerDay.Value = 5000M;
-            nudFinePerDay.ThousandsSeparator = true;
-            nudFinePerDay.Name = "nudFinePerDay";
-            lblRule3.Text = "Số lần gia hạn";
-            lblRule3.Location = new Point(15, 220);
-            lblRule3.Size = new Size(235, 30);
-            lblRule3.ForeColor = Color.FromArgb(73, 52, 45);
-            lblRule3.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblRule3.TextAlign = ContentAlignment.MiddleLeft;
-            lblRule3.Name = "lblRule3";
-            nudMaxRenew.Location = new Point(260, 220);
-            nudMaxRenew.Size = new Size(185, 30);
-            nudMaxRenew.Maximum = 100M;
-            nudMaxRenew.Value = 2M;
-            nudMaxRenew.ThousandsSeparator = true;
-            nudMaxRenew.Name = "nudMaxRenew";
-            pnlDatabaseSettings.Location = new Point(20, 415);
-            pnlDatabaseSettings.Size = new Size(450, 130);
-            pnlDatabaseSettings.BackColor = Color.FromArgb(255, 252, 250);
-            pnlDatabaseSettings.Name = "pnlDatabaseSettings";
-            lblDatabase.Text = "Cơ sở dữ liệu";
-            lblDatabase.Location = new Point(15, 8);
-            lblDatabase.Size = new Size(420, 40);
-            lblDatabase.ForeColor = Color.FromArgb(73, 52, 45);
-            lblDatabase.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblDatabase.TextAlign = ContentAlignment.MiddleLeft;
-            lblDatabase.Name = "lblDatabase";
-            btnBackup.Text = "Sao lưu";
-            btnBackup.Location = new Point(15, 60);
-            btnBackup.Size = new Size(195, 40);
-            btnBackup.BackColor = Color.FromArgb(235, 96, 80);
-            btnBackup.ForeColor = Color.White;
-            btnBackup.FlatStyle = FlatStyle.Flat;
-            btnBackup.UseVisualStyleBackColor = false;
-            btnBackup.Enabled = false;
-            btnBackup.Name = "btnBackup";
-            btnBackup.FlatAppearance.BorderSize = 0;
-            btnRestore.Text = "Khôi phục";
-            btnRestore.Location = new Point(225, 60);
-            btnRestore.Size = new Size(195, 40);
-            btnRestore.BackColor = Color.FromArgb(235, 96, 80);
-            btnRestore.ForeColor = Color.White;
-            btnRestore.FlatStyle = FlatStyle.Flat;
-            btnRestore.UseVisualStyleBackColor = false;
-            btnRestore.Enabled = false;
-            btnRestore.Name = "btnRestore";
-            btnRestore.FlatAppearance.BorderSize = 0;
-            pnlSecuritySettings.Location = new Point(485, 415);
-            pnlSecuritySettings.Size = new Size(467, 130);
-            pnlSecuritySettings.BackColor = Color.FromArgb(255, 252, 250);
-            pnlSecuritySettings.Name = "pnlSecuritySettings";
-            lblSecurity.Text = "Bảo mật tài khoản";
-            lblSecurity.Location = new Point(15, 8);
-            lblSecurity.Size = new Size(435, 40);
-            lblSecurity.ForeColor = Color.FromArgb(73, 52, 45);
-            lblSecurity.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblSecurity.TextAlign = ContentAlignment.MiddleLeft;
-            lblSecurity.Name = "lblSecurity";
-            btnChangePassword.Text = "Đổi mật khẩu";
-            btnChangePassword.Location = new Point(15, 60);
-            btnChangePassword.Size = new Size(200, 40);
-            btnChangePassword.BackColor = Color.FromArgb(235, 96, 80);
-            btnChangePassword.ForeColor = Color.White;
-            btnChangePassword.FlatStyle = FlatStyle.Flat;
-            btnChangePassword.UseVisualStyleBackColor = false;
-            btnChangePassword.Enabled = false;
-            btnChangePassword.Name = "btnChangePassword";
-            btnChangePassword.FlatAppearance.BorderSize = 0;
-            btnManageAccounts.Text = "Quản lý tài khoản";
-            btnManageAccounts.Location = new Point(230, 60);
-            btnManageAccounts.Size = new Size(215, 40);
-            btnManageAccounts.BackColor = Color.FromArgb(235, 96, 80);
-            btnManageAccounts.ForeColor = Color.White;
-            btnManageAccounts.FlatStyle = FlatStyle.Flat;
-            btnManageAccounts.UseVisualStyleBackColor = false;
-            btnManageAccounts.Enabled = false;
-            btnManageAccounts.Name = "btnManageAccounts";
-            btnManageAccounts.FlatAppearance.BorderSize = 0;
-            btnResetSettings.Text = "Giá trị mặc định";
-            btnResetSettings.Location = new Point(585, 565);
-            btnResetSettings.Size = new Size(170, 45);
-            btnResetSettings.BackColor = Color.FromArgb(235, 96, 80);
-            btnResetSettings.ForeColor = Color.White;
-            btnResetSettings.FlatStyle = FlatStyle.Flat;
-            btnResetSettings.UseVisualStyleBackColor = false;
-            btnResetSettings.Enabled = true;
-            btnResetSettings.Name = "btnResetSettings";
-            btnResetSettings.FlatAppearance.BorderSize = 0;
-            btnSaveSettings.Text = "Lưu cài đặt";
-            btnSaveSettings.Location = new Point(770, 565);
-            btnSaveSettings.Size = new Size(182, 45);
-            btnSaveSettings.BackColor = Color.FromArgb(235, 96, 80);
-            btnSaveSettings.ForeColor = Color.White;
-            btnSaveSettings.FlatStyle = FlatStyle.Flat;
-            btnSaveSettings.UseVisualStyleBackColor = false;
-            btnSaveSettings.Enabled = false;
-            btnSaveSettings.Name = "btnSaveSettings";
-            btnSaveSettings.FlatAppearance.BorderSize = 0;
-            btnResetSettings.Click += btnResetSettings_Click;
-            Controls.Add(lblTitle);
-            Controls.Add(lblDemo);
-            Controls.Add(pnlLibraryInfo);
-            Controls.Add(pnlBorrowSettings);
-            Controls.Add(pnlDatabaseSettings);
-            Controls.Add(pnlSecuritySettings);
-            Controls.Add(btnResetSettings);
-            Controls.Add(btnSaveSettings);
             pnlLibraryInfo.Controls.Add(lblLibraryInfo);
             pnlLibraryInfo.Controls.Add(lblInfo0);
             pnlLibraryInfo.Controls.Add(txtLibraryName);
@@ -300,6 +91,111 @@ namespace LibraryManagement
             pnlLibraryInfo.Controls.Add(txtPhone);
             pnlLibraryInfo.Controls.Add(lblInfo3);
             pnlLibraryInfo.Controls.Add(txtAddress);
+            pnlLibraryInfo.Location = new Point(20, 110);
+            pnlLibraryInfo.Name = "pnlLibraryInfo";
+            pnlLibraryInfo.Size = new Size(450, 290);
+            pnlLibraryInfo.TabIndex = 2;
+            // 
+            // lblLibraryInfo
+            // 
+            lblLibraryInfo.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblLibraryInfo.ForeColor = Color.FromArgb(73, 52, 45);
+            lblLibraryInfo.Location = new Point(15, 8);
+            lblLibraryInfo.Name = "lblLibraryInfo";
+            lblLibraryInfo.Size = new Size(420, 40);
+            lblLibraryInfo.TabIndex = 0;
+            lblLibraryInfo.Text = "Thông tin thư viện";
+            lblLibraryInfo.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblInfo0
+            // 
+            lblInfo0.Font = new Font("Segoe UI", 10F);
+            lblInfo0.ForeColor = Color.FromArgb(73, 52, 45);
+            lblInfo0.Location = new Point(15, 58);
+            lblInfo0.Name = "lblInfo0";
+            lblInfo0.Size = new Size(130, 30);
+            lblInfo0.TabIndex = 1;
+            lblInfo0.Text = "Tên thư viện";
+            lblInfo0.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // txtLibraryName
+            // 
+            txtLibraryName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtLibraryName.BorderStyle = BorderStyle.FixedSingle;
+            txtLibraryName.ForeColor = Color.FromArgb(73, 52, 45);
+            txtLibraryName.Location = new Point(145, 58);
+            txtLibraryName.Name = "txtLibraryName";
+            txtLibraryName.Size = new Size(285, 30);
+            txtLibraryName.TabIndex = 2;
+            txtLibraryName.Text = "Thư viện";
+            // 
+            // lblInfo1
+            // 
+            lblInfo1.Font = new Font("Segoe UI", 10F);
+            lblInfo1.ForeColor = Color.FromArgb(73, 52, 45);
+            lblInfo1.Location = new Point(15, 112);
+            lblInfo1.Name = "lblInfo1";
+            lblInfo1.Size = new Size(130, 30);
+            lblInfo1.TabIndex = 3;
+            lblInfo1.Text = "Email";
+            lblInfo1.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // txtEmail
+            // 
+            txtEmail.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtEmail.BorderStyle = BorderStyle.FixedSingle;
+            txtEmail.ForeColor = Color.FromArgb(73, 52, 45);
+            txtEmail.Location = new Point(145, 112);
+            txtEmail.Name = "txtEmail";
+            txtEmail.Size = new Size(285, 30);
+            txtEmail.TabIndex = 4;
+            // 
+            // lblInfo2
+            // 
+            lblInfo2.Font = new Font("Segoe UI", 10F);
+            lblInfo2.ForeColor = Color.FromArgb(73, 52, 45);
+            lblInfo2.Location = new Point(15, 166);
+            lblInfo2.Name = "lblInfo2";
+            lblInfo2.Size = new Size(130, 30);
+            lblInfo2.TabIndex = 5;
+            lblInfo2.Text = "Số điện thoại";
+            lblInfo2.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // txtPhone
+            // 
+            txtPhone.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtPhone.BorderStyle = BorderStyle.FixedSingle;
+            txtPhone.ForeColor = Color.FromArgb(73, 52, 45);
+            txtPhone.Location = new Point(145, 166);
+            txtPhone.Name = "txtPhone";
+            txtPhone.Size = new Size(285, 30);
+            txtPhone.TabIndex = 6;
+            // 
+            // lblInfo3
+            // 
+            lblInfo3.Font = new Font("Segoe UI", 10F);
+            lblInfo3.ForeColor = Color.FromArgb(73, 52, 45);
+            lblInfo3.Location = new Point(15, 220);
+            lblInfo3.Name = "lblInfo3";
+            lblInfo3.Size = new Size(130, 30);
+            lblInfo3.TabIndex = 7;
+            lblInfo3.Text = "Địa chỉ";
+            lblInfo3.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // txtAddress
+            // 
+            txtAddress.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtAddress.BorderStyle = BorderStyle.FixedSingle;
+            txtAddress.ForeColor = Color.FromArgb(73, 52, 45);
+            txtAddress.Location = new Point(145, 220);
+            txtAddress.Name = "txtAddress";
+            txtAddress.Size = new Size(285, 30);
+            txtAddress.TabIndex = 8;
+            // 
+            // pnlBorrowSettings
+            // 
+            pnlBorrowSettings.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pnlBorrowSettings.BackColor = Color.FromArgb(255, 252, 250);
             pnlBorrowSettings.Controls.Add(lblBorrowSettings);
             pnlBorrowSettings.Controls.Add(lblRule0);
             pnlBorrowSettings.Controls.Add(nudMaxBooks);
@@ -309,34 +205,270 @@ namespace LibraryManagement
             pnlBorrowSettings.Controls.Add(nudFinePerDay);
             pnlBorrowSettings.Controls.Add(lblRule3);
             pnlBorrowSettings.Controls.Add(nudMaxRenew);
+            pnlBorrowSettings.Location = new Point(485, 110);
+            pnlBorrowSettings.Name = "pnlBorrowSettings";
+            pnlBorrowSettings.Size = new Size(467, 290);
+            pnlBorrowSettings.TabIndex = 3;
+            // 
+            // lblBorrowSettings
+            // 
+            lblBorrowSettings.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblBorrowSettings.ForeColor = Color.FromArgb(73, 52, 45);
+            lblBorrowSettings.Location = new Point(15, 8);
+            lblBorrowSettings.Name = "lblBorrowSettings";
+            lblBorrowSettings.Size = new Size(430, 40);
+            lblBorrowSettings.TabIndex = 0;
+            lblBorrowSettings.Text = "Quy định mượn trả";
+            lblBorrowSettings.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblRule0
+            // 
+            lblRule0.Font = new Font("Segoe UI", 10F);
+            lblRule0.ForeColor = Color.FromArgb(73, 52, 45);
+            lblRule0.Location = new Point(15, 58);
+            lblRule0.Name = "lblRule0";
+            lblRule0.Size = new Size(235, 30);
+            lblRule0.TabIndex = 1;
+            lblRule0.Text = "Số sách tối đa";
+            lblRule0.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // nudMaxBooks
+            // 
+            nudMaxBooks.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            nudMaxBooks.Location = new Point(260, 58);
+            nudMaxBooks.Name = "nudMaxBooks";
+            nudMaxBooks.Size = new Size(185, 30);
+            nudMaxBooks.TabIndex = 2;
+            nudMaxBooks.ThousandsSeparator = true;
+            nudMaxBooks.Value = new decimal(new int[] { 5, 0, 0, 0 });
+            // 
+            // lblRule1
+            // 
+            lblRule1.Font = new Font("Segoe UI", 10F);
+            lblRule1.ForeColor = Color.FromArgb(73, 52, 45);
+            lblRule1.Location = new Point(15, 112);
+            lblRule1.Name = "lblRule1";
+            lblRule1.Size = new Size(235, 30);
+            lblRule1.TabIndex = 3;
+            lblRule1.Text = "Số ngày mượn";
+            lblRule1.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // nudBorrowDays
+            // 
+            nudBorrowDays.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            nudBorrowDays.Location = new Point(260, 112);
+            nudBorrowDays.Maximum = new decimal(new int[] { 365, 0, 0, 0 });
+            nudBorrowDays.Name = "nudBorrowDays";
+            nudBorrowDays.Size = new Size(185, 30);
+            nudBorrowDays.TabIndex = 4;
+            nudBorrowDays.ThousandsSeparator = true;
+            nudBorrowDays.Value = new decimal(new int[] { 14, 0, 0, 0 });
+            // 
+            // lblRule2
+            // 
+            lblRule2.Font = new Font("Segoe UI", 10F);
+            lblRule2.ForeColor = Color.FromArgb(73, 52, 45);
+            lblRule2.Location = new Point(15, 166);
+            lblRule2.Name = "lblRule2";
+            lblRule2.Size = new Size(235, 30);
+            lblRule2.TabIndex = 5;
+            lblRule2.Text = "Tiền phạt / ngày";
+            lblRule2.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // nudFinePerDay
+            // 
+            nudFinePerDay.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            nudFinePerDay.Location = new Point(260, 166);
+            nudFinePerDay.Maximum = new decimal(new int[] { 10000000, 0, 0, 0 });
+            nudFinePerDay.Name = "nudFinePerDay";
+            nudFinePerDay.Size = new Size(185, 30);
+            nudFinePerDay.TabIndex = 6;
+            nudFinePerDay.ThousandsSeparator = true;
+            nudFinePerDay.Value = new decimal(new int[] { 5000, 0, 0, 0 });
+            // 
+            // lblRule3
+            // 
+            lblRule3.Font = new Font("Segoe UI", 10F);
+            lblRule3.ForeColor = Color.FromArgb(73, 52, 45);
+            lblRule3.Location = new Point(15, 220);
+            lblRule3.Name = "lblRule3";
+            lblRule3.Size = new Size(235, 30);
+            lblRule3.TabIndex = 7;
+            lblRule3.Text = "Số lần gia hạn";
+            lblRule3.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // nudMaxRenew
+            // 
+            nudMaxRenew.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            nudMaxRenew.Location = new Point(260, 220);
+            nudMaxRenew.Name = "nudMaxRenew";
+            nudMaxRenew.Size = new Size(185, 30);
+            nudMaxRenew.TabIndex = 8;
+            nudMaxRenew.ThousandsSeparator = true;
+            nudMaxRenew.Value = new decimal(new int[] { 2, 0, 0, 0 });
+            // 
+            // pnlDatabaseSettings
+            // 
+            pnlDatabaseSettings.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pnlDatabaseSettings.BackColor = Color.FromArgb(255, 252, 250);
             pnlDatabaseSettings.Controls.Add(lblDatabase);
             pnlDatabaseSettings.Controls.Add(btnBackup);
             pnlDatabaseSettings.Controls.Add(btnRestore);
+            pnlDatabaseSettings.Location = new Point(20, 415);
+            pnlDatabaseSettings.Name = "pnlDatabaseSettings";
+            pnlDatabaseSettings.Size = new Size(450, 130);
+            pnlDatabaseSettings.TabIndex = 4;
+            // 
+            // lblDatabase
+            // 
+            lblDatabase.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblDatabase.ForeColor = Color.FromArgb(73, 52, 45);
+            lblDatabase.Location = new Point(15, 8);
+            lblDatabase.Name = "lblDatabase";
+            lblDatabase.Size = new Size(420, 40);
+            lblDatabase.TabIndex = 0;
+            lblDatabase.Text = "Cơ sở dữ liệu";
+            lblDatabase.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // btnBackup
+            // 
+            btnBackup.BackColor = Color.FromArgb(235, 96, 80);
+            btnBackup.Enabled = false;
+            btnBackup.FlatAppearance.BorderSize = 0;
+            btnBackup.FlatStyle = FlatStyle.Flat;
+            btnBackup.ForeColor = Color.White;
+            btnBackup.Location = new Point(15, 60);
+            btnBackup.Name = "btnBackup";
+            btnBackup.Size = new Size(195, 40);
+            btnBackup.TabIndex = 1;
+            btnBackup.Text = "Sao lưu";
+            btnBackup.UseVisualStyleBackColor = false;
+            // 
+            // btnRestore
+            // 
+            btnRestore.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnRestore.BackColor = Color.FromArgb(235, 96, 80);
+            btnRestore.Enabled = false;
+            btnRestore.FlatAppearance.BorderSize = 0;
+            btnRestore.FlatStyle = FlatStyle.Flat;
+            btnRestore.ForeColor = Color.White;
+            btnRestore.Location = new Point(225, 60);
+            btnRestore.Name = "btnRestore";
+            btnRestore.Size = new Size(195, 40);
+            btnRestore.TabIndex = 2;
+            btnRestore.Text = "Khôi phục";
+            btnRestore.UseVisualStyleBackColor = false;
+            // 
+            // pnlSecuritySettings
+            // 
+            pnlSecuritySettings.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pnlSecuritySettings.BackColor = Color.FromArgb(255, 252, 250);
             pnlSecuritySettings.Controls.Add(lblSecurity);
             pnlSecuritySettings.Controls.Add(btnChangePassword);
             pnlSecuritySettings.Controls.Add(btnManageAccounts);
+            pnlSecuritySettings.Location = new Point(485, 415);
+            pnlSecuritySettings.Name = "pnlSecuritySettings";
+            pnlSecuritySettings.Size = new Size(467, 130);
+            pnlSecuritySettings.TabIndex = 5;
+            // 
+            // lblSecurity
+            // 
+            lblSecurity.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblSecurity.ForeColor = Color.FromArgb(73, 52, 45);
+            lblSecurity.Location = new Point(15, 8);
+            lblSecurity.Name = "lblSecurity";
+            lblSecurity.Size = new Size(435, 40);
+            lblSecurity.TabIndex = 0;
+            lblSecurity.Text = "Bảo mật tài khoản";
+            lblSecurity.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // btnChangePassword
+            // 
+            btnChangePassword.BackColor = Color.FromArgb(235, 96, 80);
+            btnChangePassword.Enabled = false;
+            btnChangePassword.FlatAppearance.BorderSize = 0;
+            btnChangePassword.FlatStyle = FlatStyle.Flat;
+            btnChangePassword.ForeColor = Color.White;
+            btnChangePassword.Location = new Point(15, 60);
+            btnChangePassword.Name = "btnChangePassword";
+            btnChangePassword.Size = new Size(200, 40);
+            btnChangePassword.TabIndex = 1;
+            btnChangePassword.Text = "Đổi mật khẩu";
+            btnChangePassword.UseVisualStyleBackColor = false;
+            // 
+            // btnManageAccounts
+            // 
+            btnManageAccounts.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnManageAccounts.BackColor = Color.FromArgb(235, 96, 80);
+            btnManageAccounts.Enabled = false;
+            btnManageAccounts.FlatAppearance.BorderSize = 0;
+            btnManageAccounts.FlatStyle = FlatStyle.Flat;
+            btnManageAccounts.ForeColor = Color.White;
+            btnManageAccounts.Location = new Point(230, 60);
+            btnManageAccounts.Name = "btnManageAccounts";
+            btnManageAccounts.Size = new Size(215, 40);
+            btnManageAccounts.TabIndex = 2;
+            btnManageAccounts.Text = "Quản lý tài khoản";
+            btnManageAccounts.UseVisualStyleBackColor = false;
+            // 
+            // btnResetSettings
+            // 
+            btnResetSettings.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnResetSettings.BackColor = Color.FromArgb(235, 96, 80);
+            btnResetSettings.FlatAppearance.BorderSize = 0;
+            btnResetSettings.FlatStyle = FlatStyle.Flat;
+            btnResetSettings.ForeColor = Color.White;
+            btnResetSettings.Location = new Point(585, 565);
+            btnResetSettings.Name = "btnResetSettings";
+            btnResetSettings.Size = new Size(170, 45);
+            btnResetSettings.TabIndex = 6;
+            btnResetSettings.Text = "Giá trị mặc định";
+            btnResetSettings.UseVisualStyleBackColor = false;
+            btnResetSettings.Click += btnResetSettings_Click;
+            // 
+            // btnSaveSettings
+            // 
+            btnSaveSettings.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnSaveSettings.BackColor = Color.FromArgb(235, 96, 80);
+            btnSaveSettings.Enabled = false;
+            btnSaveSettings.FlatAppearance.BorderSize = 0;
+            btnSaveSettings.FlatStyle = FlatStyle.Flat;
+            btnSaveSettings.ForeColor = Color.White;
+            btnSaveSettings.Location = new Point(770, 565);
+            btnSaveSettings.Name = "btnSaveSettings";
+            btnSaveSettings.Size = new Size(182, 45);
+            btnSaveSettings.TabIndex = 7;
+            btnSaveSettings.Text = "Lưu cài đặt";
+            btnSaveSettings.UseVisualStyleBackColor = false;
+            // 
+            // UCAdminSettings
+            // 
             AutoScaleDimensions = new SizeF(120F, 120F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(255, 245, 238);
-            ForeColor = Color.FromArgb(73, 52, 45);
-            Font = new Font("Segoe UI", 10F);
             AutoScroll = true;
+            BackColor = Color.FromArgb(255, 245, 238);
+            Controls.Add(lblTitle);
+            Controls.Add(lblDemo);
+            Controls.Add(pnlLibraryInfo);
+            Controls.Add(pnlBorrowSettings);
+            Controls.Add(pnlDatabaseSettings);
+            Controls.Add(pnlSecuritySettings);
+            Controls.Add(btnResetSettings);
+            Controls.Add(btnSaveSettings);
+            Font = new Font("Segoe UI", 10F);
+            ForeColor = Color.FromArgb(73, 52, 45);
             Name = "UCAdminSettings";
             Size = new Size(972, 653);
+            pnlLibraryInfo.ResumeLayout(false);
+            pnlLibraryInfo.PerformLayout();
+            pnlBorrowSettings.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)nudMaxBooks).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudBorrowDays).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudFinePerDay).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudMaxRenew).EndInit();
-            pnlSecuritySettings.ResumeLayout(false);
-            pnlSecuritySettings.PerformLayout();
             pnlDatabaseSettings.ResumeLayout(false);
-            pnlDatabaseSettings.PerformLayout();
-            pnlBorrowSettings.ResumeLayout(false);
-            pnlBorrowSettings.PerformLayout();
-            pnlLibraryInfo.ResumeLayout(false);
-            pnlLibraryInfo.PerformLayout();
+            pnlSecuritySettings.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
         }
         #endregion
         private Label lblTitle;

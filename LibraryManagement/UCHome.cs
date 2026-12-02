@@ -20,7 +20,7 @@ namespace LibraryManagement
 
             int[] data = { 5, 12, 8, 16, 10, 13, 11 };
 
-            string[] days = 
+            string[] days =
             {
                 "T2", "T3", "T4", "T5", "T6", "T7", "CN"
             };
@@ -110,6 +110,11 @@ namespace LibraryManagement
             lblDate.Text = DateTime.Now.ToString("dddd, dd/MM/yyyy", new System.Globalization.CultureInfo("vi-VN"));
 
             lblTime.Text = DateTime.Now.ToString("HH:mm:ss");
+        }
+
+        private void pnlChart_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

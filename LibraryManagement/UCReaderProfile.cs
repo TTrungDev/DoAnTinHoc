@@ -20,7 +20,17 @@ namespace LibraryManagement
 
         private void btnDeposit_Click(object? sender, EventArgs e)
         {
-            
+
+        }
+
+        private void lblPersonalTitle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

@@ -14,12 +14,14 @@ namespace LibraryManagement
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             lblTitle = new Label();
             lblDemo = new Label();
             pnlMonthlyChart = new Panel();
-            pnlCategoryChart = new Panel();
             lblMonthly = new Label();
+            pnlCategoryChart = new Panel();
             lblCategory = new Label();
             pnlTopBooks = new Panel();
             lblTop = new Label();
@@ -32,117 +34,182 @@ namespace LibraryManagement
             pnlTopBooks.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTopBooks).BeginInit();
             SuspendLayout();
-            lblTitle.Text = "Thống kê & Báo cáo";
-            lblTitle.Location = new Point(20, 20);
-            lblTitle.Size = new Size(920, 50);
-            lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
+            // 
+            // lblTitle
+            // 
             lblTitle.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
-            lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
+            lblTitle.Location = new Point(20, 20);
             lblTitle.Name = "lblTitle";
-            lblDemo.Text = "Giao diện mẫu — chưa kết nối cơ sở dữ liệu";
-            lblDemo.Location = new Point(22, 72);
-            lblDemo.Size = new Size(900, 28);
+            lblTitle.Size = new Size(920, 50);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Thống kê & Báo cáo";
+            lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblDemo
+            // 
+            lblDemo.Font = new Font("Segoe UI", 10F);
             lblDemo.ForeColor = Color.FromArgb(73, 52, 45);
-            lblDemo.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblDemo.TextAlign = ContentAlignment.MiddleLeft;
+            lblDemo.Location = new Point(22, 72);
             lblDemo.Name = "lblDemo";
-            pnlMonthlyChart.Location = new Point(20, 115);
-            pnlMonthlyChart.Size = new Size(535, 295);
+            lblDemo.Size = new Size(900, 28);
+            lblDemo.TabIndex = 1;
+            lblDemo.Text = "Giao diện mẫu — chưa kết nối cơ sở dữ liệu";
+            lblDemo.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlMonthlyChart
+            // 
+            pnlMonthlyChart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlMonthlyChart.BackColor = Color.FromArgb(255, 252, 250);
+            pnlMonthlyChart.Controls.Add(lblMonthly);
+            pnlMonthlyChart.Location = new Point(20, 115);
             pnlMonthlyChart.Name = "pnlMonthlyChart";
-            pnlCategoryChart.Location = new Point(570, 115);
-            pnlCategoryChart.Size = new Size(382, 295);
-            pnlCategoryChart.BackColor = Color.FromArgb(255, 252, 250);
-            pnlCategoryChart.Name = "pnlCategoryChart";
-            lblMonthly.Text = "Lượt mượn theo tháng (mẫu)";
-            lblMonthly.Location = new Point(15, 8);
-            lblMonthly.Size = new Size(505, 35);
-            lblMonthly.ForeColor = Color.FromArgb(73, 52, 45);
+            pnlMonthlyChart.Size = new Size(535, 295);
+            pnlMonthlyChart.TabIndex = 2;
+            pnlMonthlyChart.Paint += pnlMonthlyChart_Paint;
+            // 
+            // lblMonthly
+            // 
             lblMonthly.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblMonthly.TextAlign = ContentAlignment.MiddleLeft;
+            lblMonthly.ForeColor = Color.FromArgb(73, 52, 45);
+            lblMonthly.Location = new Point(15, 8);
             lblMonthly.Name = "lblMonthly";
-            lblCategory.Text = "Thể loại sách (mẫu)";
-            lblCategory.Location = new Point(15, 8);
-            lblCategory.Size = new Size(350, 35);
-            lblCategory.ForeColor = Color.FromArgb(73, 52, 45);
+            lblMonthly.Size = new Size(505, 35);
+            lblMonthly.TabIndex = 0;
+            lblMonthly.Text = "Lượt mượn theo tháng (mẫu)";
+            lblMonthly.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlCategoryChart
+            // 
+            pnlCategoryChart.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pnlCategoryChart.BackColor = Color.FromArgb(255, 252, 250);
+            pnlCategoryChart.Controls.Add(lblCategory);
+            pnlCategoryChart.Location = new Point(570, 115);
+            pnlCategoryChart.Name = "pnlCategoryChart";
+            pnlCategoryChart.Size = new Size(382, 295);
+            pnlCategoryChart.TabIndex = 3;
+            pnlCategoryChart.Paint += pnlCategoryChart_Paint;
+            // 
+            // lblCategory
+            // 
             lblCategory.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblCategory.TextAlign = ContentAlignment.MiddleLeft;
+            lblCategory.ForeColor = Color.FromArgb(73, 52, 45);
+            lblCategory.Location = new Point(15, 8);
             lblCategory.Name = "lblCategory";
-            pnlTopBooks.Location = new Point(20, 425);
-            pnlTopBooks.Size = new Size(932, 200);
+            lblCategory.Size = new Size(350, 35);
+            lblCategory.TabIndex = 0;
+            lblCategory.Text = "Thể loại sách (mẫu)";
+            lblCategory.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlTopBooks
+            // 
+            pnlTopBooks.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlTopBooks.BackColor = Color.FromArgb(255, 252, 250);
+            pnlTopBooks.Controls.Add(lblTop);
+            pnlTopBooks.Controls.Add(dgvTopBooks);
+            pnlTopBooks.Location = new Point(20, 425);
             pnlTopBooks.Name = "pnlTopBooks";
-            lblTop.Text = "Sách được mượn nhiều (mẫu)";
-            lblTop.Location = new Point(15, 8);
-            lblTop.Size = new Size(900, 35);
-            lblTop.ForeColor = Color.FromArgb(73, 52, 45);
+            pnlTopBooks.Size = new Size(932, 200);
+            pnlTopBooks.TabIndex = 4;
+            // 
+            // lblTop
+            // 
             lblTop.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblTop.TextAlign = ContentAlignment.MiddleLeft;
+            lblTop.ForeColor = Color.FromArgb(73, 52, 45);
+            lblTop.Location = new Point(15, 8);
             lblTop.Name = "lblTop";
-            dgvTopBooks.Location = new Point(15, 48);
-            dgvTopBooks.Size = new Size(902, 137);
+            lblTop.Size = new Size(900, 35);
+            lblTop.TabIndex = 0;
+            lblTop.Text = "Sách được mượn nhiều (mẫu)";
+            lblTop.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // dgvTopBooks
+            // 
             dgvTopBooks.AllowUserToAddRows = false;
             dgvTopBooks.AllowUserToDeleteRows = false;
             dgvTopBooks.AllowUserToResizeRows = false;
-            dgvTopBooks.ReadOnly = true;
-            dgvTopBooks.RowHeadersVisible = false;
-            dgvTopBooks.MultiSelect = false;
-            dgvTopBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(255, 245, 238);
+            dgvTopBooks.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dgvTopBooks.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvTopBooks.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTopBooks.BackgroundColor = Color.White;
             dgvTopBooks.BorderStyle = BorderStyle.None;
-            dgvTopBooks.GridColor = Color.FromArgb(234, 217, 204);
-            dgvTopBooks.EnableHeadersVisualStyles = false;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvTopBooks.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvTopBooks.ColumnHeadersHeight = 40;
             dgvTopBooks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvTopBooks.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvTopBooks.Columns.AddRange(new DataGridViewColumn[] { colRank, colBook, colBorrowCount });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.SelectionBackColor = Color.MistyRose;
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvTopBooks.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvTopBooks.EnableHeadersVisualStyles = false;
+            dgvTopBooks.GridColor = Color.FromArgb(234, 217, 204);
+            dgvTopBooks.Location = new Point(15, 48);
+            dgvTopBooks.MultiSelect = false;
             dgvTopBooks.Name = "dgvTopBooks";
-            dgvTopBooks.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(235, 96, 80);
-            dgvTopBooks.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgvTopBooks.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(235, 96, 80);
-            dgvTopBooks.DefaultCellStyle.SelectionBackColor = Color.MistyRose;
-            dgvTopBooks.DefaultCellStyle.SelectionForeColor = Color.FromArgb(73, 52, 45);
-            dgvTopBooks.DefaultCellStyle.ForeColor = Color.FromArgb(73, 52, 45);
-            dgvTopBooks.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(255, 245, 238);
+            dgvTopBooks.ReadOnly = true;
+            dgvTopBooks.RowHeadersVisible = false;
+            dgvTopBooks.RowHeadersWidth = 51;
             dgvTopBooks.RowTemplate.Height = 38;
-            colRank.Name = "colRank";
-            colRank.HeaderText = "STT";
+            dgvTopBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvTopBooks.Size = new Size(902, 137);
+            dgvTopBooks.TabIndex = 1;
+            // 
+            // colRank
+            // 
             colRank.FillWeight = 50F;
-            colBook.Name = "colBook";
-            colBook.HeaderText = "Tên sách";
+            colRank.HeaderText = "STT";
+            colRank.MinimumWidth = 6;
+            colRank.Name = "colRank";
+            colRank.ReadOnly = true;
+            // 
+            // colBook
+            // 
             colBook.FillWeight = 220F;
-            colBorrowCount.Name = "colBorrowCount";
-            colBorrowCount.HeaderText = "Lượt mượn";
+            colBook.HeaderText = "Tên sách";
+            colBook.MinimumWidth = 6;
+            colBook.Name = "colBook";
+            colBook.ReadOnly = true;
+            // 
+            // colBorrowCount
+            // 
             colBorrowCount.FillWeight = 95F;
-            dgvTopBooks.Columns.AddRange(colRank, colBook, colBorrowCount);
-            pnlMonthlyChart.Paint += pnlMonthlyChart_Paint;
-            pnlCategoryChart.Paint += pnlCategoryChart_Paint;
+            colBorrowCount.HeaderText = "Lượt mượn";
+            colBorrowCount.MinimumWidth = 6;
+            colBorrowCount.Name = "colBorrowCount";
+            colBorrowCount.ReadOnly = true;
+            // 
+            // UCAdminReport
+            // 
+            AutoScaleDimensions = new SizeF(120F, 120F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            AutoScroll = true;
+            BackColor = Color.FromArgb(255, 245, 238);
             Controls.Add(lblTitle);
             Controls.Add(lblDemo);
             Controls.Add(pnlMonthlyChart);
             Controls.Add(pnlCategoryChart);
             Controls.Add(pnlTopBooks);
-            pnlMonthlyChart.Controls.Add(lblMonthly);
-            pnlCategoryChart.Controls.Add(lblCategory);
-            pnlTopBooks.Controls.Add(lblTop);
-            pnlTopBooks.Controls.Add(dgvTopBooks);
-            AutoScaleDimensions = new SizeF(120F, 120F);
-            AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(255, 245, 238);
-            ForeColor = Color.FromArgb(73, 52, 45);
             Font = new Font("Segoe UI", 10F);
-            AutoScroll = true;
+            ForeColor = Color.FromArgb(73, 52, 45);
             Name = "UCAdminReport";
             Size = new Size(972, 653);
-            ((System.ComponentModel.ISupportInitialize)dgvTopBooks).EndInit();
-            pnlTopBooks.ResumeLayout(false);
-            pnlTopBooks.PerformLayout();
-            pnlCategoryChart.ResumeLayout(false);
-            pnlCategoryChart.PerformLayout();
             pnlMonthlyChart.ResumeLayout(false);
-            pnlMonthlyChart.PerformLayout();
+            pnlCategoryChart.ResumeLayout(false);
+            pnlTopBooks.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvTopBooks).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
         #endregion
         private Label lblTitle;

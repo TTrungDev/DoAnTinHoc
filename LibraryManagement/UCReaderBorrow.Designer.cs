@@ -15,7 +15,9 @@ namespace LibraryManagement
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             lblTitle = new Label();
             lblDemo = new Label();
             pnlBorrowing = new Panel();
@@ -41,308 +43,358 @@ namespace LibraryManagement
             colBorrowDueDate = new DataGridViewTextBoxColumn();
             colBorrowStatus = new DataGridViewTextBoxColumn();
             lblBorrowCount = new Label();
-            SuspendLayout();
             pnlBorrowing.SuspendLayout();
             pnlReturned.SuspendLayout();
             pnlOverdue.SuspendLayout();
             pnlBorrowList.SuspendLayout();
             pnlBorrowFilter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBorrow).BeginInit();
+            SuspendLayout();
+            // 
             // lblTitle
-            lblTitle.Location = new Point(20, 18);
-            lblTitle.Size = new Size(920, 48);
-            lblTitle.Name = "lblTitle";
-            lblTitle.TabIndex = 1;
-            lblTitle.Text = "Phiếu mượn trả";
+            // 
             lblTitle.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
+            lblTitle.Location = new Point(20, 18);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(920, 48);
+            lblTitle.TabIndex = 1;
+            lblTitle.Text = "Phiếu mượn trả";
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // lblDemo
+            // 
+            lblDemo.Font = new Font("Segoe UI", 10F);
+            lblDemo.ForeColor = Color.FromArgb(111, 100, 95);
             lblDemo.Location = new Point(22, 70);
-            lblDemo.Size = new Size(920, 30);
             lblDemo.Name = "lblDemo";
+            lblDemo.Size = new Size(920, 30);
             lblDemo.TabIndex = 2;
             lblDemo.Text = "Theo dõi sách đang mượn, đã trả và quá hạn • Dữ liệu minh họa";
-            lblDemo.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblDemo.ForeColor = Color.FromArgb(111, 100, 95);
             lblDemo.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // pnlBorrowing
-            pnlBorrowing.Location = new Point(20, 110);
-            pnlBorrowing.Size = new Size(300, 105);
-            pnlBorrowing.Name = "pnlBorrowing";
-            pnlBorrowing.TabIndex = 3;
+            // 
             pnlBorrowing.BackColor = Color.FromArgb(255, 252, 250);
-            // lblBorrowingCount
-            lblBorrowingCount.Location = new Point(18, 8);
-            lblBorrowingCount.Size = new Size(264, 56);
-            lblBorrowingCount.Name = "lblBorrowingCount";
-            lblBorrowingCount.TabIndex = 4;
-            lblBorrowingCount.Text = "0";
-            lblBorrowingCount.Font = new Font("Segoe UI", 27F, FontStyle.Bold);
-            lblBorrowingCount.ForeColor = Color.FromArgb(235, 96, 80);
-            lblBorrowingCount.TextAlign = ContentAlignment.MiddleLeft;
-            // lblBorrowingCountTitle
-            lblBorrowingCountTitle.Location = new Point(18, 65);
-            lblBorrowingCountTitle.Size = new Size(264, 30);
-            lblBorrowingCountTitle.Name = "lblBorrowingCountTitle";
-            lblBorrowingCountTitle.TabIndex = 5;
-            lblBorrowingCountTitle.Text = "Đang mượn";
-            lblBorrowingCountTitle.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
-            lblBorrowingCountTitle.ForeColor = Color.FromArgb(73, 52, 45);
-            lblBorrowingCountTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // pnlReturned
-            pnlReturned.Location = new Point(335, 110);
-            pnlReturned.Size = new Size(300, 105);
-            pnlReturned.Name = "pnlReturned";
-            pnlReturned.TabIndex = 6;
-            pnlReturned.BackColor = Color.FromArgb(255, 252, 250);
-            // lblReturnedCount
-            lblReturnedCount.Location = new Point(18, 8);
-            lblReturnedCount.Size = new Size(264, 56);
-            lblReturnedCount.Name = "lblReturnedCount";
-            lblReturnedCount.TabIndex = 7;
-            lblReturnedCount.Text = "0";
-            lblReturnedCount.Font = new Font("Segoe UI", 27F, FontStyle.Bold);
-            lblReturnedCount.ForeColor = Color.FromArgb(45, 120, 75);
-            lblReturnedCount.TextAlign = ContentAlignment.MiddleLeft;
-            // lblReturnedCountTitle
-            lblReturnedCountTitle.Location = new Point(18, 65);
-            lblReturnedCountTitle.Size = new Size(264, 30);
-            lblReturnedCountTitle.Name = "lblReturnedCountTitle";
-            lblReturnedCountTitle.TabIndex = 8;
-            lblReturnedCountTitle.Text = "Đã trả";
-            lblReturnedCountTitle.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
-            lblReturnedCountTitle.ForeColor = Color.FromArgb(73, 52, 45);
-            lblReturnedCountTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // pnlOverdue
-            pnlOverdue.Location = new Point(650, 110);
-            pnlOverdue.Size = new Size(300, 105);
-            pnlOverdue.Name = "pnlOverdue";
-            pnlOverdue.TabIndex = 9;
-            pnlOverdue.BackColor = Color.FromArgb(255, 252, 250);
-            // lblOverdueCount
-            lblOverdueCount.Location = new Point(18, 8);
-            lblOverdueCount.Size = new Size(264, 56);
-            lblOverdueCount.Name = "lblOverdueCount";
-            lblOverdueCount.TabIndex = 10;
-            lblOverdueCount.Text = "0";
-            lblOverdueCount.Font = new Font("Segoe UI", 27F, FontStyle.Bold);
-            lblOverdueCount.ForeColor = Color.FromArgb(201, 74, 68);
-            lblOverdueCount.TextAlign = ContentAlignment.MiddleLeft;
-            // lblOverdueCountTitle
-            lblOverdueCountTitle.Location = new Point(18, 65);
-            lblOverdueCountTitle.Size = new Size(264, 30);
-            lblOverdueCountTitle.Name = "lblOverdueCountTitle";
-            lblOverdueCountTitle.TabIndex = 11;
-            lblOverdueCountTitle.Text = "Quá hạn";
-            lblOverdueCountTitle.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
-            lblOverdueCountTitle.ForeColor = Color.FromArgb(73, 52, 45);
-            lblOverdueCountTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // pnlBorrowList
-            pnlBorrowList.Location = new Point(20, 232);
-            pnlBorrowList.Size = new Size(930, 391);
-            pnlBorrowList.Name = "pnlBorrowList";
-            pnlBorrowList.TabIndex = 12;
-            pnlBorrowList.BackColor = Color.FromArgb(255, 252, 250);
-            // lblListTitle
-            lblListTitle.Location = new Point(15, 8);
-            lblListTitle.Size = new Size(900, 34);
-            lblListTitle.Name = "lblListTitle";
-            lblListTitle.TabIndex = 13;
-            lblListTitle.Text = "Danh sách phiếu mượn";
-            lblListTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblListTitle.ForeColor = Color.FromArgb(73, 52, 45);
-            lblListTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // pnlBorrowFilter
-            pnlBorrowFilter.Location = new Point(15, 48);
-            pnlBorrowFilter.Size = new Size(900, 40);
-            pnlBorrowFilter.Name = "pnlBorrowFilter";
-            pnlBorrowFilter.TabIndex = 14;
-            pnlBorrowFilter.BackColor = Color.FromArgb(255, 252, 250);
-            // rdoAll
-            rdoAll.Location = new Point(0, 2);
-            rdoAll.Size = new Size(115, 34);
-            rdoAll.Name = "rdoAll";
-            rdoAll.TabIndex = 15;
-            rdoAll.Text = "Tất cả";
-            rdoAll.Appearance = Appearance.Button;
-            rdoAll.AutoSize = false;
-            rdoAll.AutoCheck = true;
-            rdoAll.BackColor = Color.FromArgb(255, 252, 250);
-            rdoAll.ForeColor = Color.FromArgb(73, 52, 45);
-            rdoAll.FlatStyle = FlatStyle.Flat;
-            rdoAll.TextAlign = ContentAlignment.MiddleCenter;
-            rdoAll.UseVisualStyleBackColor = false;
-            rdoAll.Checked = true;
-            rdoAll.FlatAppearance.BorderSize = 1;
-            rdoAll.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
-            rdoAll.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
-            rdoAll.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
-            // rdoBorrowing
-            rdoBorrowing.Location = new Point(125, 2);
-            rdoBorrowing.Size = new Size(115, 34);
-            rdoBorrowing.Name = "rdoBorrowing";
-            rdoBorrowing.TabIndex = 16;
-            rdoBorrowing.Text = "Đang mượn";
-            rdoBorrowing.Appearance = Appearance.Button;
-            rdoBorrowing.AutoSize = false;
-            rdoBorrowing.AutoCheck = true;
-            rdoBorrowing.BackColor = Color.FromArgb(255, 252, 250);
-            rdoBorrowing.ForeColor = Color.FromArgb(73, 52, 45);
-            rdoBorrowing.FlatStyle = FlatStyle.Flat;
-            rdoBorrowing.TextAlign = ContentAlignment.MiddleCenter;
-            rdoBorrowing.UseVisualStyleBackColor = false;
-            rdoBorrowing.Checked = false;
-            rdoBorrowing.FlatAppearance.BorderSize = 1;
-            rdoBorrowing.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
-            rdoBorrowing.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
-            rdoBorrowing.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
-            // rdoReturned
-            rdoReturned.Location = new Point(250, 2);
-            rdoReturned.Size = new Size(115, 34);
-            rdoReturned.Name = "rdoReturned";
-            rdoReturned.TabIndex = 17;
-            rdoReturned.Text = "Đã trả";
-            rdoReturned.Appearance = Appearance.Button;
-            rdoReturned.AutoSize = false;
-            rdoReturned.AutoCheck = true;
-            rdoReturned.BackColor = Color.FromArgb(255, 252, 250);
-            rdoReturned.ForeColor = Color.FromArgb(73, 52, 45);
-            rdoReturned.FlatStyle = FlatStyle.Flat;
-            rdoReturned.TextAlign = ContentAlignment.MiddleCenter;
-            rdoReturned.UseVisualStyleBackColor = false;
-            rdoReturned.Checked = false;
-            rdoReturned.FlatAppearance.BorderSize = 1;
-            rdoReturned.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
-            rdoReturned.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
-            rdoReturned.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
-            // rdoOverdue
-            rdoOverdue.Location = new Point(375, 2);
-            rdoOverdue.Size = new Size(115, 34);
-            rdoOverdue.Name = "rdoOverdue";
-            rdoOverdue.TabIndex = 18;
-            rdoOverdue.Text = "Quá hạn";
-            rdoOverdue.Appearance = Appearance.Button;
-            rdoOverdue.AutoSize = false;
-            rdoOverdue.AutoCheck = true;
-            rdoOverdue.BackColor = Color.FromArgb(255, 252, 250);
-            rdoOverdue.ForeColor = Color.FromArgb(73, 52, 45);
-            rdoOverdue.FlatStyle = FlatStyle.Flat;
-            rdoOverdue.TextAlign = ContentAlignment.MiddleCenter;
-            rdoOverdue.UseVisualStyleBackColor = false;
-            rdoOverdue.Checked = false;
-            rdoOverdue.FlatAppearance.BorderSize = 1;
-            rdoOverdue.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
-            rdoOverdue.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
-            rdoOverdue.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
-            // dgvBorrow
-            dgvBorrow.Location = new Point(15, 100);
-            dgvBorrow.Size = new Size(900, 245);
-            dgvBorrow.Name = "dgvBorrow";
-            dgvBorrow.TabIndex = 19;
-            dgvBorrow.BackgroundColor = Color.White;
-            dgvBorrow.BorderStyle = BorderStyle.None;
-            dgvBorrow.AllowUserToAddRows = false;
-            dgvBorrow.AllowUserToDeleteRows = false;
-            dgvBorrow.AllowUserToResizeRows = false;
-            dgvBorrow.ReadOnly = true;
-            dgvBorrow.RowHeadersVisible = false;
-            dgvBorrow.MultiSelect = false;
-            dgvBorrow.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvBorrow.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvBorrow.EnableHeadersVisualStyles = false;
-            dgvBorrow.ColumnHeadersHeight = 40;
-            dgvBorrow.GridColor = Color.FromArgb(234, 217, 204);
-            dgvBorrow.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(235, 96, 80);
-            dgvBorrow.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgvBorrow.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dgvBorrow.DefaultCellStyle.ForeColor = Color.FromArgb(73, 52, 45);
-            dgvBorrow.DefaultCellStyle.SelectionBackColor = Color.FromArgb(250, 219, 216);
-            dgvBorrow.DefaultCellStyle.SelectionForeColor = Color.FromArgb(73, 52, 45);
-            dgvBorrow.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(255, 245, 238);
-            dgvBorrow.RowTemplate.Height = 38;
-            // colBorrowID
-            colBorrowID.Name = "colBorrowID";
-            colBorrowID.HeaderText = "Mã phiếu";
-            colBorrowID.FillWeight = 70F;
-            colBorrowID.ReadOnly = true;
-            // colBorrowBook
-            colBorrowBook.Name = "colBorrowBook";
-            colBorrowBook.HeaderText = "Tên sách";
-            colBorrowBook.FillWeight = 160F;
-            colBorrowBook.ReadOnly = true;
-            // colBorrowDate
-            colBorrowDate.Name = "colBorrowDate";
-            colBorrowDate.HeaderText = "Ngày mượn";
-            colBorrowDate.FillWeight = 90F;
-            colBorrowDate.ReadOnly = true;
-            // colBorrowDueDate
-            colBorrowDueDate.Name = "colBorrowDueDate";
-            colBorrowDueDate.HeaderText = "Hạn trả";
-            colBorrowDueDate.FillWeight = 90F;
-            colBorrowDueDate.ReadOnly = true;
-            // colBorrowStatus
-            colBorrowStatus.Name = "colBorrowStatus";
-            colBorrowStatus.HeaderText = "Trạng thái";
-            colBorrowStatus.FillWeight = 100F;
-            colBorrowStatus.ReadOnly = true;
-            dgvBorrow.Columns.AddRange(new DataGridViewColumn[] { colBorrowID, colBorrowBook, colBorrowDate, colBorrowDueDate, colBorrowStatus });
-            // lblBorrowCount
-            lblBorrowCount.Location = new Point(15, 350);
-            lblBorrowCount.Size = new Size(900, 30);
-            lblBorrowCount.Name = "lblBorrowCount";
-            lblBorrowCount.TabIndex = 25;
-            lblBorrowCount.Text = "";
-            lblBorrowCount.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblBorrowCount.ForeColor = Color.FromArgb(111, 100, 95);
-            lblBorrowCount.TextAlign = ContentAlignment.MiddleLeft;
-            this.Controls.Add(lblTitle);
-            this.Controls.Add(lblDemo);
-            this.Controls.Add(pnlBorrowing);
-            this.Controls.Add(pnlReturned);
-            this.Controls.Add(pnlOverdue);
-            this.Controls.Add(pnlBorrowList);
             pnlBorrowing.Controls.Add(lblBorrowingCount);
             pnlBorrowing.Controls.Add(lblBorrowingCountTitle);
+            pnlBorrowing.Location = new Point(20, 110);
+            pnlBorrowing.Name = "pnlBorrowing";
+            pnlBorrowing.Size = new Size(300, 105);
+            pnlBorrowing.TabIndex = 3;
+            // 
+            // lblBorrowingCount
+            // 
+            lblBorrowingCount.Font = new Font("Segoe UI", 27F, FontStyle.Bold);
+            lblBorrowingCount.ForeColor = Color.FromArgb(235, 96, 80);
+            lblBorrowingCount.Location = new Point(18, 8);
+            lblBorrowingCount.Name = "lblBorrowingCount";
+            lblBorrowingCount.Size = new Size(264, 56);
+            lblBorrowingCount.TabIndex = 4;
+            lblBorrowingCount.Text = "0";
+            lblBorrowingCount.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblBorrowingCountTitle
+            // 
+            lblBorrowingCountTitle.Font = new Font("Segoe UI", 11F);
+            lblBorrowingCountTitle.ForeColor = Color.FromArgb(73, 52, 45);
+            lblBorrowingCountTitle.Location = new Point(18, 65);
+            lblBorrowingCountTitle.Name = "lblBorrowingCountTitle";
+            lblBorrowingCountTitle.Size = new Size(264, 30);
+            lblBorrowingCountTitle.TabIndex = 5;
+            lblBorrowingCountTitle.Text = "Đang mượn";
+            lblBorrowingCountTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlReturned
+            // 
+            pnlReturned.BackColor = Color.FromArgb(255, 252, 250);
             pnlReturned.Controls.Add(lblReturnedCount);
             pnlReturned.Controls.Add(lblReturnedCountTitle);
+            pnlReturned.Location = new Point(335, 110);
+            pnlReturned.Name = "pnlReturned";
+            pnlReturned.Size = new Size(300, 105);
+            pnlReturned.TabIndex = 6;
+            // 
+            // lblReturnedCount
+            // 
+            lblReturnedCount.Font = new Font("Segoe UI", 27F, FontStyle.Bold);
+            lblReturnedCount.ForeColor = Color.FromArgb(45, 120, 75);
+            lblReturnedCount.Location = new Point(18, 8);
+            lblReturnedCount.Name = "lblReturnedCount";
+            lblReturnedCount.Size = new Size(264, 56);
+            lblReturnedCount.TabIndex = 7;
+            lblReturnedCount.Text = "0";
+            lblReturnedCount.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblReturnedCountTitle
+            // 
+            lblReturnedCountTitle.Font = new Font("Segoe UI", 11F);
+            lblReturnedCountTitle.ForeColor = Color.FromArgb(73, 52, 45);
+            lblReturnedCountTitle.Location = new Point(18, 65);
+            lblReturnedCountTitle.Name = "lblReturnedCountTitle";
+            lblReturnedCountTitle.Size = new Size(264, 30);
+            lblReturnedCountTitle.TabIndex = 8;
+            lblReturnedCountTitle.Text = "Đã trả";
+            lblReturnedCountTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlOverdue
+            // 
+            pnlOverdue.BackColor = Color.FromArgb(255, 252, 250);
             pnlOverdue.Controls.Add(lblOverdueCount);
             pnlOverdue.Controls.Add(lblOverdueCountTitle);
+            pnlOverdue.Location = new Point(650, 110);
+            pnlOverdue.Name = "pnlOverdue";
+            pnlOverdue.Size = new Size(300, 105);
+            pnlOverdue.TabIndex = 9;
+            // 
+            // lblOverdueCount
+            // 
+            lblOverdueCount.Font = new Font("Segoe UI", 27F, FontStyle.Bold);
+            lblOverdueCount.ForeColor = Color.FromArgb(201, 74, 68);
+            lblOverdueCount.Location = new Point(18, 8);
+            lblOverdueCount.Name = "lblOverdueCount";
+            lblOverdueCount.Size = new Size(264, 56);
+            lblOverdueCount.TabIndex = 10;
+            lblOverdueCount.Text = "0";
+            lblOverdueCount.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblOverdueCountTitle
+            // 
+            lblOverdueCountTitle.Font = new Font("Segoe UI", 11F);
+            lblOverdueCountTitle.ForeColor = Color.FromArgb(73, 52, 45);
+            lblOverdueCountTitle.Location = new Point(18, 65);
+            lblOverdueCountTitle.Name = "lblOverdueCountTitle";
+            lblOverdueCountTitle.Size = new Size(264, 30);
+            lblOverdueCountTitle.TabIndex = 11;
+            lblOverdueCountTitle.Text = "Quá hạn";
+            lblOverdueCountTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlBorrowList
+            // 
+            pnlBorrowList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pnlBorrowList.BackColor = Color.FromArgb(255, 252, 250);
             pnlBorrowList.Controls.Add(lblListTitle);
             pnlBorrowList.Controls.Add(pnlBorrowFilter);
             pnlBorrowList.Controls.Add(dgvBorrow);
             pnlBorrowList.Controls.Add(lblBorrowCount);
+            pnlBorrowList.Location = new Point(20, 232);
+            pnlBorrowList.Name = "pnlBorrowList";
+            pnlBorrowList.Size = new Size(930, 391);
+            pnlBorrowList.TabIndex = 12;
+            // 
+            // lblListTitle
+            // 
+            lblListTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblListTitle.ForeColor = Color.FromArgb(73, 52, 45);
+            lblListTitle.Location = new Point(15, 8);
+            lblListTitle.Name = "lblListTitle";
+            lblListTitle.Size = new Size(900, 34);
+            lblListTitle.TabIndex = 13;
+            lblListTitle.Text = "Danh sách phiếu mượn";
+            lblListTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlBorrowFilter
+            // 
+            pnlBorrowFilter.BackColor = Color.FromArgb(255, 252, 250);
             pnlBorrowFilter.Controls.Add(rdoAll);
             pnlBorrowFilter.Controls.Add(rdoBorrowing);
             pnlBorrowFilter.Controls.Add(rdoReturned);
             pnlBorrowFilter.Controls.Add(rdoOverdue);
+            pnlBorrowFilter.Location = new Point(15, 48);
+            pnlBorrowFilter.Name = "pnlBorrowFilter";
+            pnlBorrowFilter.Size = new Size(900, 40);
+            pnlBorrowFilter.TabIndex = 14;
+            // 
+            // rdoAll
+            // 
+            rdoAll.Appearance = Appearance.Button;
+            rdoAll.BackColor = Color.FromArgb(255, 252, 250);
+            rdoAll.Checked = true;
+            rdoAll.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            rdoAll.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
+            rdoAll.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
+            rdoAll.FlatStyle = FlatStyle.Flat;
+            rdoAll.ForeColor = Color.FromArgb(73, 52, 45);
+            rdoAll.Location = new Point(0, 2);
+            rdoAll.Name = "rdoAll";
+            rdoAll.Size = new Size(115, 34);
+            rdoAll.TabIndex = 15;
+            rdoAll.TabStop = true;
+            rdoAll.Text = "Tất cả";
+            rdoAll.TextAlign = ContentAlignment.MiddleCenter;
+            rdoAll.UseVisualStyleBackColor = false;
+            rdoAll.CheckedChanged += BorrowFilter_CheckedChanged;
+            // 
+            // rdoBorrowing
+            // 
+            rdoBorrowing.Appearance = Appearance.Button;
+            rdoBorrowing.BackColor = Color.FromArgb(255, 252, 250);
+            rdoBorrowing.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            rdoBorrowing.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
+            rdoBorrowing.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
+            rdoBorrowing.FlatStyle = FlatStyle.Flat;
+            rdoBorrowing.ForeColor = Color.FromArgb(73, 52, 45);
+            rdoBorrowing.Location = new Point(125, 2);
+            rdoBorrowing.Name = "rdoBorrowing";
+            rdoBorrowing.Size = new Size(115, 34);
+            rdoBorrowing.TabIndex = 16;
+            rdoBorrowing.Text = "Đang mượn";
+            rdoBorrowing.TextAlign = ContentAlignment.MiddleCenter;
+            rdoBorrowing.UseVisualStyleBackColor = false;
+            rdoBorrowing.CheckedChanged += BorrowFilter_CheckedChanged;
+            // 
+            // rdoReturned
+            // 
+            rdoReturned.Appearance = Appearance.Button;
+            rdoReturned.BackColor = Color.FromArgb(255, 252, 250);
+            rdoReturned.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            rdoReturned.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
+            rdoReturned.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
+            rdoReturned.FlatStyle = FlatStyle.Flat;
+            rdoReturned.ForeColor = Color.FromArgb(73, 52, 45);
+            rdoReturned.Location = new Point(250, 2);
+            rdoReturned.Name = "rdoReturned";
+            rdoReturned.Size = new Size(115, 34);
+            rdoReturned.TabIndex = 17;
+            rdoReturned.Text = "Đã trả";
+            rdoReturned.TextAlign = ContentAlignment.MiddleCenter;
+            rdoReturned.UseVisualStyleBackColor = false;
+            rdoReturned.CheckedChanged += BorrowFilter_CheckedChanged;
+            // 
+            // rdoOverdue
+            // 
+            rdoOverdue.Appearance = Appearance.Button;
+            rdoOverdue.BackColor = Color.FromArgb(255, 252, 250);
+            rdoOverdue.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            rdoOverdue.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
+            rdoOverdue.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
+            rdoOverdue.FlatStyle = FlatStyle.Flat;
+            rdoOverdue.ForeColor = Color.FromArgb(73, 52, 45);
+            rdoOverdue.Location = new Point(375, 2);
+            rdoOverdue.Name = "rdoOverdue";
+            rdoOverdue.Size = new Size(115, 34);
+            rdoOverdue.TabIndex = 18;
+            rdoOverdue.Text = "Quá hạn";
+            rdoOverdue.TextAlign = ContentAlignment.MiddleCenter;
+            rdoOverdue.UseVisualStyleBackColor = false;
+            rdoOverdue.CheckedChanged += BorrowFilter_CheckedChanged;
+            // 
+            // dgvBorrow
+            // 
+            dgvBorrow.AllowUserToAddRows = false;
+            dgvBorrow.AllowUserToDeleteRows = false;
+            dgvBorrow.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(255, 245, 238);
+            dgvBorrow.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dgvBorrow.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvBorrow.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvBorrow.BackgroundColor = Color.White;
+            dgvBorrow.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvBorrow.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvBorrow.ColumnHeadersHeight = 40;
+            dgvBorrow.Columns.AddRange(new DataGridViewColumn[] { colBorrowID, colBorrowBook, colBorrowDate, colBorrowDueDate, colBorrowStatus });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(250, 219, 216);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvBorrow.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvBorrow.EnableHeadersVisualStyles = false;
+            dgvBorrow.GridColor = Color.FromArgb(234, 217, 204);
+            dgvBorrow.Location = new Point(15, 100);
+            dgvBorrow.MultiSelect = false;
+            dgvBorrow.Name = "dgvBorrow";
+            dgvBorrow.ReadOnly = true;
+            dgvBorrow.RowHeadersVisible = false;
+            dgvBorrow.RowHeadersWidth = 51;
+            dgvBorrow.RowTemplate.Height = 38;
+            dgvBorrow.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvBorrow.Size = new Size(900, 245);
+            dgvBorrow.TabIndex = 19;
+            dgvBorrow.CellFormatting += dgvBorrow_CellFormatting;
+            // 
+            // colBorrowID
+            // 
+            colBorrowID.FillWeight = 70F;
+            colBorrowID.HeaderText = "Mã phiếu";
+            colBorrowID.MinimumWidth = 6;
+            colBorrowID.Name = "colBorrowID";
+            colBorrowID.ReadOnly = true;
+            // 
+            // colBorrowBook
+            // 
+            colBorrowBook.FillWeight = 160F;
+            colBorrowBook.HeaderText = "Tên sách";
+            colBorrowBook.MinimumWidth = 6;
+            colBorrowBook.Name = "colBorrowBook";
+            colBorrowBook.ReadOnly = true;
+            // 
+            // colBorrowDate
+            // 
+            colBorrowDate.FillWeight = 90F;
+            colBorrowDate.HeaderText = "Ngày mượn";
+            colBorrowDate.MinimumWidth = 6;
+            colBorrowDate.Name = "colBorrowDate";
+            colBorrowDate.ReadOnly = true;
+            // 
+            // colBorrowDueDate
+            // 
+            colBorrowDueDate.FillWeight = 90F;
+            colBorrowDueDate.HeaderText = "Hạn trả";
+            colBorrowDueDate.MinimumWidth = 6;
+            colBorrowDueDate.Name = "colBorrowDueDate";
+            colBorrowDueDate.ReadOnly = true;
+            // 
+            // colBorrowStatus
+            // 
+            colBorrowStatus.HeaderText = "Trạng thái";
+            colBorrowStatus.MinimumWidth = 6;
+            colBorrowStatus.Name = "colBorrowStatus";
+            colBorrowStatus.ReadOnly = true;
+            // 
+            // lblBorrowCount
+            // 
+            lblBorrowCount.Font = new Font("Segoe UI", 10F);
+            lblBorrowCount.ForeColor = Color.FromArgb(111, 100, 95);
+            lblBorrowCount.Location = new Point(15, 350);
+            lblBorrowCount.Name = "lblBorrowCount";
+            lblBorrowCount.Size = new Size(900, 30);
+            lblBorrowCount.TabIndex = 25;
+            lblBorrowCount.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // UCReaderBorrow
+            // 
             AutoScaleDimensions = new SizeF(120F, 120F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(255, 245, 238);
-            ForeColor = Color.FromArgb(73, 52, 45);
-            Font = new Font("Segoe UI", 10F);
-            Name = "UCReaderBorrow";
-            Size = new Size(972, 653);
             AutoScroll = true;
             AutoScrollMinSize = new Size(950, 630);
-            rdoAll.CheckedChanged += BorrowFilter_CheckedChanged;
-            rdoBorrowing.CheckedChanged += BorrowFilter_CheckedChanged;
-            rdoReturned.CheckedChanged += BorrowFilter_CheckedChanged;
-            rdoOverdue.CheckedChanged += BorrowFilter_CheckedChanged;
-            dgvBorrow.CellFormatting += dgvBorrow_CellFormatting;
-            ((System.ComponentModel.ISupportInitialize)dgvBorrow).EndInit();
-            pnlBorrowFilter.ResumeLayout(false);
-            pnlBorrowList.ResumeLayout(false);
-            pnlOverdue.ResumeLayout(false);
-            pnlReturned.ResumeLayout(false);
+            BackColor = Color.FromArgb(255, 245, 238);
+            Controls.Add(lblTitle);
+            Controls.Add(lblDemo);
+            Controls.Add(pnlBorrowing);
+            Controls.Add(pnlReturned);
+            Controls.Add(pnlOverdue);
+            Controls.Add(pnlBorrowList);
+            Font = new Font("Segoe UI", 10F);
+            ForeColor = Color.FromArgb(73, 52, 45);
+            Name = "UCReaderBorrow";
+            Size = new Size(972, 653);
             pnlBorrowing.ResumeLayout(false);
-            pnlBorrowing.PerformLayout();
-            pnlReturned.PerformLayout();
-            pnlOverdue.PerformLayout();
-            pnlBorrowList.PerformLayout();
-            pnlBorrowFilter.PerformLayout();
+            pnlReturned.ResumeLayout(false);
+            pnlOverdue.ResumeLayout(false);
+            pnlBorrowList.ResumeLayout(false);
+            pnlBorrowFilter.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvBorrow).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
         #endregion
 

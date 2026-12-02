@@ -24,6 +24,10 @@ namespace LibraryManagement
             lblNotice1 = new Label();
             lblNotification = new Label();
             picBell = new PictureBox();
+            pnlLowStock = new Panel();
+            label5 = new Label();
+            label6 = new Label();
+            pictureBox3 = new PictureBox();
             pnlChart = new Panel();
             pnlChartArea = new Panel();
             rdoYear = new RadioButton();
@@ -31,10 +35,6 @@ namespace LibraryManagement
             rdo7Days = new RadioButton();
             picChart = new PictureBox();
             lblChartTitle = new Label();
-            pnlLowStock = new Panel();
-            label5 = new Label();
-            label6 = new Label();
-            pictureBox3 = new PictureBox();
             pnlTotalBorrow = new Panel();
             label3 = new Label();
             label4 = new Label();
@@ -56,22 +56,25 @@ namespace LibraryManagement
             timerClock = new System.Windows.Forms.Timer(components);
             pnlHome.SuspendLayout();
             pnlNotification.SuspendLayout();
-            pnlChart.SuspendLayout();
-            pnlChartArea.SuspendLayout();
-            pnlLowStock.SuspendLayout();
-            pnlTotalBorrow.SuspendLayout();
-            pnlTotalReaders.SuspendLayout();
-            pnlTotalBooks.SuspendLayout();
-            pnlDateTime.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picBell).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picChart).BeginInit();
+            pnlLowStock.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+            pnlChart.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picChart).BeginInit();
+            pnlTotalBorrow.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            pnlTotalReaders.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            pnlTotalBooks.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picTotalBooks).BeginInit();
+            pnlDateTime.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picAdmin).BeginInit();
             SuspendLayout();
+            // 
             // pnlHome
+            // 
+            pnlHome.AutoScroll = true;
+            pnlHome.BackColor = Color.FromArgb(255, 245, 238);
             pnlHome.Controls.Add(pnlNotification);
             pnlHome.Controls.Add(pnlLowStock);
             pnlHome.Controls.Add(pnlChart);
@@ -87,7 +90,10 @@ namespace LibraryManagement
             pnlHome.Name = "pnlHome";
             pnlHome.Size = new Size(972, 653);
             pnlHome.TabIndex = 0;
+            // 
             // pnlNotification
+            // 
+            pnlNotification.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             pnlNotification.BackColor = Color.FromArgb(255, 252, 250);
             pnlNotification.Controls.Add(lblNotice4);
             pnlNotification.Controls.Add(lblNotice3);
@@ -99,35 +105,45 @@ namespace LibraryManagement
             pnlNotification.Name = "pnlNotification";
             pnlNotification.Size = new Size(310, 320);
             pnlNotification.TabIndex = 8;
+            // 
             // lblNotice4
+            // 
             lblNotice4.Font = new Font("Segoe UI", 9F);
             lblNotice4.Location = new Point(25, 230);
             lblNotice4.Name = "lblNotice4";
             lblNotice4.Size = new Size(190, 45);
             lblNotice4.TabIndex = 5;
             lblNotice4.Text = "Có thể nối lại DAO sau";
+            // 
             // lblNotice3
+            // 
             lblNotice3.Font = new Font("Segoe UI", 9F);
             lblNotice3.Location = new Point(25, 175);
             lblNotice3.Name = "lblNotice3";
             lblNotice3.Size = new Size(190, 45);
             lblNotice3.TabIndex = 4;
             lblNotice3.Text = "Số liệu biểu đồ minh họa";
+            // 
             // lblNotice2
+            // 
             lblNotice2.Font = new Font("Segoe UI", 9F);
             lblNotice2.Location = new Point(25, 120);
             lblNotice2.Name = "lblNotice2";
             lblNotice2.Size = new Size(190, 45);
             lblNotice2.TabIndex = 3;
             lblNotice2.Text = "Chưa kết nối dữ liệu SQL";
+            // 
             // lblNotice1
+            // 
             lblNotice1.Font = new Font("Segoe UI", 9F);
             lblNotice1.Location = new Point(25, 65);
             lblNotice1.Name = "lblNotice1";
             lblNotice1.Size = new Size(190, 45);
             lblNotice1.TabIndex = 2;
             lblNotice1.Text = "Dữ liệu thông báo mẫu";
+            // 
             // lblNotification
+            // 
             lblNotification.AutoSize = true;
             lblNotification.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblNotification.Location = new Point(50, 15);
@@ -135,7 +151,9 @@ namespace LibraryManagement
             lblNotification.Size = new Size(130, 31);
             lblNotification.TabIndex = 1;
             lblNotification.Text = "Thông Báo";
+            // 
             // picBell
+            // 
             picBell.Image = (Image)resources.GetObject("picBell.Image");
             picBell.Location = new Point(15, 15);
             picBell.Name = "picBell";
@@ -143,7 +161,52 @@ namespace LibraryManagement
             picBell.SizeMode = PictureBoxSizeMode.Zoom;
             picBell.TabIndex = 0;
             picBell.TabStop = false;
+            // 
+            // pnlLowStock
+            // 
+            pnlLowStock.BackColor = Color.FromArgb(255, 252, 250);
+            pnlLowStock.Controls.Add(label5);
+            pnlLowStock.Controls.Add(label6);
+            pnlLowStock.Controls.Add(pictureBox3);
+            pnlLowStock.Location = new Point(725, 130);
+            pnlLowStock.Name = "pnlLowStock";
+            pnlLowStock.Size = new Size(220, 110);
+            pnlLowStock.TabIndex = 5;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.ForeColor = Color.FromArgb(73, 52, 45);
+            label5.Location = new Point(90, 65);
+            label5.Name = "label5";
+            label5.Size = new Size(111, 23);
+            label5.TabIndex = 2;
+            label5.Text = "Sách Sắp Hết";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label6.ForeColor = Color.FromArgb(58, 36, 30);
+            label6.Location = new Point(90, 15);
+            label6.Name = "label6";
+            label6.Size = new Size(69, 54);
+            label6.TabIndex = 1;
+            label6.Text = "12";
+            // 
+            // pictureBox3
+            // 
+            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
+            pictureBox3.Location = new Point(15, 25);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new Size(60, 60);
+            pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox3.TabIndex = 0;
+            pictureBox3.TabStop = false;
+            // 
             // pnlChart
+            // 
+            pnlChart.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlChart.BackColor = Color.FromArgb(255, 252, 250);
             pnlChart.Controls.Add(pnlChartArea);
             pnlChart.Controls.Add(rdoYear);
@@ -155,14 +218,20 @@ namespace LibraryManagement
             pnlChart.Name = "pnlChart";
             pnlChart.Size = new Size(600, 320);
             pnlChart.TabIndex = 7;
+            pnlChart.Paint += pnlChart_Paint;
+            // 
             // pnlChartArea
+            // 
             pnlChartArea.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlChartArea.Location = new Point(15, 60);
             pnlChartArea.Name = "pnlChartArea";
             pnlChartArea.Size = new Size(570, 245);
             pnlChartArea.TabIndex = 5;
             pnlChartArea.Paint += pnlChartArea_Paint;
+            // 
             // rdoYear
+            // 
+            rdoYear.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             rdoYear.Appearance = Appearance.Button;
             rdoYear.AutoSize = true;
             rdoYear.FlatAppearance.BorderColor = Color.SeaShell;
@@ -177,7 +246,10 @@ namespace LibraryManagement
             rdoYear.Text = "Năm";
             rdoYear.TextAlign = ContentAlignment.MiddleCenter;
             rdoYear.UseVisualStyleBackColor = true;
+            // 
             // rdo30Days
+            // 
+            rdo30Days.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             rdo30Days.Appearance = Appearance.Button;
             rdo30Days.AutoSize = true;
             rdo30Days.FlatAppearance.BorderColor = Color.SeaShell;
@@ -192,7 +264,10 @@ namespace LibraryManagement
             rdo30Days.Text = "30 Ngày";
             rdo30Days.TextAlign = ContentAlignment.MiddleCenter;
             rdo30Days.UseVisualStyleBackColor = true;
+            // 
             // rdo7Days
+            // 
+            rdo7Days.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             rdo7Days.Appearance = Appearance.Button;
             rdo7Days.AutoSize = true;
             rdo7Days.Checked = true;
@@ -209,7 +284,9 @@ namespace LibraryManagement
             rdo7Days.Text = "7 Ngày";
             rdo7Days.TextAlign = ContentAlignment.MiddleCenter;
             rdo7Days.UseVisualStyleBackColor = true;
+            // 
             // picChart
+            // 
             picChart.Image = (Image)resources.GetObject("picChart.Image");
             picChart.Location = new Point(12, 15);
             picChart.Name = "picChart";
@@ -217,7 +294,9 @@ namespace LibraryManagement
             picChart.SizeMode = PictureBoxSizeMode.Zoom;
             picChart.TabIndex = 1;
             picChart.TabStop = false;
+            // 
             // lblChartTitle
+            // 
             lblChartTitle.AutoSize = true;
             lblChartTitle.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblChartTitle.ForeColor = Color.FromArgb(58, 36, 30);
@@ -226,41 +305,9 @@ namespace LibraryManagement
             lblChartTitle.Size = new Size(243, 31);
             lblChartTitle.TabIndex = 0;
             lblChartTitle.Text = "Thống Kê Mượn Sách";
-            // pnlLowStock
-            pnlLowStock.BackColor = Color.FromArgb(255, 252, 250);
-            pnlLowStock.Controls.Add(label5);
-            pnlLowStock.Controls.Add(label6);
-            pnlLowStock.Controls.Add(pictureBox3);
-            pnlLowStock.Location = new Point(725, 130);
-            pnlLowStock.Name = "pnlLowStock";
-            pnlLowStock.Size = new Size(220, 110);
-            pnlLowStock.TabIndex = 5;
-            // label5
-            label5.AutoSize = true;
-            label5.ForeColor = Color.FromArgb(73, 52, 45);
-            label5.Location = new Point(90, 65);
-            label5.Name = "label5";
-            label5.Size = new Size(111, 23);
-            label5.TabIndex = 2;
-            label5.Text = "Sách Sắp Hết";
-            // label6
-            label6.AutoSize = true;
-            label6.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.ForeColor = Color.FromArgb(58, 36, 30);
-            label6.Location = new Point(90, 15);
-            label6.Name = "label6";
-            label6.Size = new Size(69, 54);
-            label6.TabIndex = 1;
-            label6.Text = "12";
-            // pictureBox3
-            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
-            pictureBox3.Location = new Point(15, 25);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(60, 60);
-            pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox3.TabIndex = 0;
-            pictureBox3.TabStop = false;
+            // 
             // pnlTotalBorrow
+            // 
             pnlTotalBorrow.BackColor = Color.FromArgb(255, 252, 250);
             pnlTotalBorrow.Controls.Add(label3);
             pnlTotalBorrow.Controls.Add(label4);
@@ -269,7 +316,9 @@ namespace LibraryManagement
             pnlTotalBorrow.Name = "pnlTotalBorrow";
             pnlTotalBorrow.Size = new Size(220, 110);
             pnlTotalBorrow.TabIndex = 6;
+            // 
             // label3
+            // 
             label3.AutoSize = true;
             label3.ForeColor = Color.FromArgb(73, 52, 45);
             label3.Location = new Point(90, 69);
@@ -277,7 +326,9 @@ namespace LibraryManagement
             label3.Size = new Size(94, 23);
             label3.TabIndex = 2;
             label3.Text = "Lượt Mượn";
+            // 
             // label4
+            // 
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.FromArgb(58, 36, 30);
@@ -286,7 +337,9 @@ namespace LibraryManagement
             label4.Size = new Size(69, 54);
             label4.TabIndex = 1;
             label4.Text = "32";
+            // 
             // pictureBox2
+            // 
             pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
             pictureBox2.Location = new Point(15, 25);
             pictureBox2.Name = "pictureBox2";
@@ -294,7 +347,9 @@ namespace LibraryManagement
             pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox2.TabIndex = 0;
             pictureBox2.TabStop = false;
+            // 
             // pnlTotalReaders
+            // 
             pnlTotalReaders.BackColor = Color.FromArgb(255, 252, 250);
             pnlTotalReaders.Controls.Add(label1);
             pnlTotalReaders.Controls.Add(label2);
@@ -303,7 +358,9 @@ namespace LibraryManagement
             pnlTotalReaders.Name = "pnlTotalReaders";
             pnlTotalReaders.Size = new Size(220, 110);
             pnlTotalReaders.TabIndex = 5;
+            // 
             // label1
+            // 
             label1.AutoSize = true;
             label1.ForeColor = Color.FromArgb(73, 52, 45);
             label1.Location = new Point(90, 65);
@@ -311,7 +368,9 @@ namespace LibraryManagement
             label1.Size = new Size(70, 23);
             label1.TabIndex = 2;
             label1.Text = "Độc Giả";
+            // 
             // label2
+            // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(58, 36, 30);
@@ -320,7 +379,9 @@ namespace LibraryManagement
             label2.Size = new Size(69, 54);
             label2.TabIndex = 1;
             label2.Text = "48";
+            // 
             // pictureBox1
+            // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
             pictureBox1.Location = new Point(15, 25);
             pictureBox1.Name = "pictureBox1";
@@ -328,7 +389,9 @@ namespace LibraryManagement
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
+            // 
             // pnlTotalBooks
+            // 
             pnlTotalBooks.BackColor = Color.FromArgb(255, 252, 250);
             pnlTotalBooks.Controls.Add(lblBooksTitle);
             pnlTotalBooks.Controls.Add(lblTotalBooks);
@@ -337,7 +400,9 @@ namespace LibraryManagement
             pnlTotalBooks.Name = "pnlTotalBooks";
             pnlTotalBooks.Size = new Size(220, 110);
             pnlTotalBooks.TabIndex = 4;
+            // 
             // lblBooksTitle
+            // 
             lblBooksTitle.AutoSize = true;
             lblBooksTitle.ForeColor = Color.FromArgb(73, 52, 45);
             lblBooksTitle.Location = new Point(90, 65);
@@ -345,7 +410,9 @@ namespace LibraryManagement
             lblBooksTitle.Size = new Size(90, 23);
             lblBooksTitle.TabIndex = 2;
             lblBooksTitle.Text = "Tổng Sách";
+            // 
             // lblTotalBooks
+            // 
             lblTotalBooks.AutoSize = true;
             lblTotalBooks.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTotalBooks.ForeColor = Color.FromArgb(58, 36, 30);
@@ -354,7 +421,9 @@ namespace LibraryManagement
             lblTotalBooks.Size = new Size(92, 54);
             lblTotalBooks.TabIndex = 1;
             lblTotalBooks.Text = "125";
+            // 
             // picTotalBooks
+            // 
             picTotalBooks.Image = (Image)resources.GetObject("picTotalBooks.Image");
             picTotalBooks.Location = new Point(15, 25);
             picTotalBooks.Name = "picTotalBooks";
@@ -362,7 +431,9 @@ namespace LibraryManagement
             picTotalBooks.SizeMode = PictureBoxSizeMode.Zoom;
             picTotalBooks.TabIndex = 0;
             picTotalBooks.TabStop = false;
+            // 
             // pnlDateTime
+            // 
             pnlDateTime.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pnlDateTime.BackColor = Color.FromArgb(251, 209, 203);
             pnlDateTime.Controls.Add(lblTime);
@@ -371,7 +442,9 @@ namespace LibraryManagement
             pnlDateTime.Name = "pnlDateTime";
             pnlDateTime.Size = new Size(195, 80);
             pnlDateTime.TabIndex = 3;
+            // 
             // lblTime
+            // 
             lblTime.AutoSize = true;
             lblTime.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTime.ForeColor = Color.FromArgb(73, 52, 45);
@@ -380,7 +453,9 @@ namespace LibraryManagement
             lblTime.Size = new Size(80, 25);
             lblTime.TabIndex = 1;
             lblTime.Text = "21:30:45";
+            // 
             // lblDate
+            // 
             lblDate.AutoSize = true;
             lblDate.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblDate.ForeColor = Color.FromArgb(73, 52, 45);
@@ -389,15 +464,19 @@ namespace LibraryManagement
             lblDate.Size = new Size(160, 25);
             lblDate.TabIndex = 0;
             lblDate.Text = "Thứ 4, 25/11/2026";
+            // 
             // lblWelcome
+            // 
             lblWelcome.AutoSize = true;
             lblWelcome.ForeColor = Color.FromArgb(73, 52, 45);
             lblWelcome.Location = new Point(105, 75);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Size = new Size(403, 23);
+            lblWelcome.Size = new Size(283, 23);
             lblWelcome.TabIndex = 2;
-            lblWelcome.Text = "\tChào mừng bạn đến với hệ thống quản lý thư viện!";
+            lblWelcome.Text = "Chào mừng bạn! (Số liệu minh họa)";
+            // 
             // lblAdminTitle
+            // 
             lblAdminTitle.AutoSize = true;
             lblAdminTitle.BackColor = Color.Transparent;
             lblAdminTitle.Font = new Font("Segoe UI", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -407,7 +486,9 @@ namespace LibraryManagement
             lblAdminTitle.Size = new Size(333, 60);
             lblAdminTitle.TabIndex = 1;
             lblAdminTitle.Text = "Trang Quản Trị";
+            // 
             // picAdmin
+            // 
             picAdmin.BackColor = Color.Transparent;
             picAdmin.Image = (Image)resources.GetObject("picAdmin.Image");
             picAdmin.Location = new Point(25, 25);
@@ -416,49 +497,47 @@ namespace LibraryManagement
             picAdmin.SizeMode = PictureBoxSizeMode.Zoom;
             picAdmin.TabIndex = 0;
             picAdmin.TabStop = false;
+            // 
             // timerClock
+            // 
             timerClock.Enabled = true;
             timerClock.Interval = 1000;
             timerClock.Tick += timerClock_Tick;
+            // 
             // UCHome
+            // 
             AutoScaleDimensions = new SizeF(120F, 120F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(255, 245, 238);
-            ForeColor = Color.FromArgb(73, 52, 45);
-            Font = new Font("Segoe UI", 10F);
             Controls.Add(pnlHome);
+            Font = new Font("Segoe UI", 10F);
+            ForeColor = Color.FromArgb(73, 52, 45);
             Name = "UCHome";
             Size = new Size(972, 653);
-            pnlHome.AutoScroll = true;
-            pnlHome.BackColor = Color.FromArgb(255, 245, 238);
-            lblWelcome.Text = "Chào mừng bạn! (Số liệu minh họa)";
-            ((System.ComponentModel.ISupportInitialize)picBell).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picChart).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picTotalBooks).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picAdmin).EndInit();
-            pnlDateTime.ResumeLayout(false);
-            pnlDateTime.PerformLayout();
-            pnlTotalBooks.ResumeLayout(false);
-            pnlTotalBooks.PerformLayout();
-            pnlTotalReaders.ResumeLayout(false);
-            pnlTotalReaders.PerformLayout();
-            pnlTotalBorrow.ResumeLayout(false);
-            pnlTotalBorrow.PerformLayout();
-            pnlLowStock.ResumeLayout(false);
-            pnlLowStock.PerformLayout();
-            pnlChartArea.ResumeLayout(false);
-            pnlChartArea.PerformLayout();
-            pnlChart.ResumeLayout(false);
-            pnlChart.PerformLayout();
-            pnlNotification.ResumeLayout(false);
-            pnlNotification.PerformLayout();
             pnlHome.ResumeLayout(false);
             pnlHome.PerformLayout();
+            pnlNotification.ResumeLayout(false);
+            pnlNotification.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picBell).EndInit();
+            pnlLowStock.ResumeLayout(false);
+            pnlLowStock.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+            pnlChart.ResumeLayout(false);
+            pnlChart.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picChart).EndInit();
+            pnlTotalBorrow.ResumeLayout(false);
+            pnlTotalBorrow.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            pnlTotalReaders.ResumeLayout(false);
+            pnlTotalReaders.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            pnlTotalBooks.ResumeLayout(false);
+            pnlTotalBooks.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picTotalBooks).EndInit();
+            pnlDateTime.ResumeLayout(false);
+            pnlDateTime.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picAdmin).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
         #endregion
         private Panel pnlHome;
