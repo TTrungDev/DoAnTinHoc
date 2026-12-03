@@ -4,7 +4,7 @@ using System.Windows.Forms;
 namespace LibraryManagement
 {
     public partial class FormAdmin : Form
-    {
+    {   
         public FormAdmin()
         {
             InitializeComponent();
