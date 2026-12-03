@@ -19,10 +19,6 @@ namespace LibraryManagement
             ApplicationConfiguration.Initialize();
             //Application.Run(new FormLibrarian()); 
             Application.Run(new FormDangNhap());
-            Application.Run(new FormAdmin());
-            Application.Run(new FormDangKy());
-            Application.Run(new FormLibrarian());
-            Application.Run(new FormReaders());
         }
     }
 }

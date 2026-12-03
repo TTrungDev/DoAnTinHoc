@@ -26,16 +26,14 @@ namespace LibraryManagement
         {
             if (string.IsNullOrWhiteSpace(txtusername.Text))
             {
-                MessageBox.Show("Vui lòng nhập tên đăng nhập!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Vui lòng nhập tên đăng nhập!", "Thông báo",MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtusername.Focus();
                 return false;
             }
 
             if (string.IsNullOrWhiteSpace(txtpassword.Text))
             {
-                MessageBox.Show("Vui lòng nhập mật khẩu!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Vui lòng nhập mật khẩu!", "Thông báo",MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtpassword.Focus();
                 return false;
             }
@@ -48,21 +46,48 @@ namespace LibraryManagement
         {
             string username = txtusername.Text.Trim();
             string password = txtpassword.Text;
-            if(string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+            if(!KiemTraHopLe())
             {
-                MessageBox.Show("Vui lòng nhập đầy đủ thông tin đăng nhập!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
-            if(AccountDAO.Instance.Login(username,password))
-            {
-                this.Hide();
-                FormAdmin f = new FormAdmin();
-                f.ShowDialog();
+             Account acc = AccountDAO.Instance.Login(username, password);
+             if(acc != null)
+             {
+                UserSession.Start(acc);
+                string role = acc.Role;
+                txtusername.Clear();
                 txtpassword.Clear();
-                this.Show();
-            }
+                switch (acc.Role)
+                {
+                    case "Admin":
+                        this.Hide();
+                        using (FormAdmin f = new FormAdmin())
+                        {
+                            f.ShowDialog();
+                        }
+                        // Chuyển đến FormAdmin
+                        break;
+                    case "Librarian":
+                        this.Hide();
+                        using(FormLibrarian f = new FormLibrarian())
+                        {
+                            f.ShowDialog();
+                        }
+                        // Chuyển đến FormLibrarian
+                        break;
+                    case "Reader":
+                        this.Hide();
+                        using(FormReaders f = new FormReaders())
+                        {
+                            f.ShowDialog();
+                        }
+                        // Chuyển đến FormReaders
+                        break;
+                    default:
+                        break;
+                }
+                UserSession.End();
+             }
             else
             {
                 // Đăng nhập thất bại

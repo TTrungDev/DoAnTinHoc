@@ -10,16 +10,16 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Drawing;
+using LibraryManagement.DTO;
 
 namespace LibraryManagement
 {
     public partial class FormAdmin : Form
-    {
+    {   
         public FormAdmin()
         {
             InitializeComponent();
             timerClock_Tick(null, EventArgs.Empty);
-
         }
         private void FormAdmin_Load(object sender, EventArgs e)
         {
@@ -37,10 +37,7 @@ namespace LibraryManagement
 
             int[] data = { 5, 12, 8, 16, 10, 13, 11 };
 
-            string[] days = {
-        "T2", "T3", "T4", "T5", "T6", "T7", "CN"
-    };
-
+            string[] days = {"T2", "T3", "T4", "T5", "T6", "T7", "CN" };
             int left = 35;
             int top = 15;
             int right = pnlChartArea.Width - 20;

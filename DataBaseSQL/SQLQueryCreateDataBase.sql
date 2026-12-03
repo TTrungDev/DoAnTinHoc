@@ -19,7 +19,7 @@ CREATE TABLE Users (
 GO
 
 -- Accounts: Thông tin đăng nhập của người dùng, mỗi người dùng chỉ có 1 tài khoản
-CREATE OR ALTER TABLE Accounts (
+CREATE TABLE Accounts (
     AccountID INT IDENTITY(1,1) PRIMARY KEY,
     UserID INT NOT NULL UNIQUE REFERENCES Users(UserID), -- Quan hệ 1-1 với bảng Users
     Username NVARCHAR(50) NOT NULL UNIQUE,
@@ -120,12 +120,4 @@ CREATE TABLE Settings (
     SettingValue NVARCHAR(100) NOT NULL, -- Giá trị cấu hình
     Description NVARCHAR(200) NULL -- Mô tả cấu hình
 );
-GO
-CREATE Proc USP_Login
-    @username NVARCHAR(100),
-    @passwordHash VARCHAR(100)
-AS
-Begin
-    SELECT * FROM dbo.Accounts WHERE Username = @username AND PasswordHash = @passwordHash;
-End
 GO
