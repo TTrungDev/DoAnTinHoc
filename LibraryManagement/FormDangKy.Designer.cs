@@ -45,6 +45,18 @@ namespace LibraryManagement
             textBox2 = new TextBox();
             txtRegUsername = new TextBox();
             label1 = new Label();
+            label7 = new Label();
+            label8 = new Label();
+            label9 = new Label();
+            label10 = new Label();
+            textBox1 = new TextBox();
+            textBox3 = new TextBox();
+            textBox4 = new TextBox();
+            textBox5 = new TextBox();
+            groupBox1 = new GroupBox();
+            radioButton1 = new RadioButton();
+            radioButton2 = new RadioButton();
+            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // btnCancel
@@ -97,9 +109,9 @@ namespace LibraryManagement
             checkBox1.Location = new Point(77, 366);
             checkBox1.Margin = new Padding(3, 4, 3, 4);
             checkBox1.Name = "checkBox1";
-            checkBox1.Size = new Size(276, 24);
+            checkBox1.Size = new Size(267, 24);
             checkBox1.TabIndex = 26;
-            checkBox1.Text = "tôi đồng ý với tất cả các điều khoảng";
+            checkBox1.Text = "tôi đồng ý với tất cả các điều khoản";
             checkBox1.UseVisualStyleBackColor = true;
             // 
             // label6
@@ -180,12 +192,128 @@ namespace LibraryManagement
             label1.TextAlign = ContentAlignment.MiddleCenter;
             label1.Click += label1_Click;
             // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Arial", 10.2F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label7.Location = new Point(480, 295);
+            label7.Name = "label7";
+            label7.Size = new Size(61, 20);
+            label7.TabIndex = 38;
+            label7.Text = "Địa chỉ";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Arial", 10.2F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label8.Location = new Point(480, 227);
+            label8.Name = "label8";
+            label8.Size = new Size(88, 20);
+            label8.TabIndex = 37;
+            label8.Text = "Ngày sinh:";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Font = new Font("Arial", 10.2F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label9.Location = new Point(480, 159);
+            label9.Name = "label9";
+            label9.Size = new Size(111, 20);
+            label9.TabIndex = 36;
+            label9.Text = "Số điện thoại:";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Arial", 10.2F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label10.Location = new Point(480, 95);
+            label10.Name = "label10";
+            label10.Size = new Size(97, 20);
+            label10.TabIndex = 35;
+            label10.Text = "Tên đầy đủ:";
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(480, 319);
+            textBox1.Margin = new Padding(3, 4, 3, 4);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(325, 27);
+            textBox1.TabIndex = 34;
+            textBox1.UseSystemPasswordChar = true;
+            // 
+            // textBox3
+            // 
+            textBox3.Location = new Point(480, 251);
+            textBox3.Margin = new Padding(3, 4, 3, 4);
+            textBox3.Name = "textBox3";
+            textBox3.Size = new Size(325, 27);
+            textBox3.TabIndex = 33;
+            textBox3.UseSystemPasswordChar = true;
+            // 
+            // textBox4
+            // 
+            textBox4.Location = new Point(480, 183);
+            textBox4.Margin = new Padding(3, 4, 3, 4);
+            textBox4.Name = "textBox4";
+            textBox4.Size = new Size(325, 27);
+            textBox4.TabIndex = 32;
+            // 
+            // textBox5
+            // 
+            textBox5.Location = new Point(480, 119);
+            textBox5.Margin = new Padding(3, 4, 3, 4);
+            textBox5.Name = "textBox5";
+            textBox5.Size = new Size(325, 27);
+            textBox5.TabIndex = 31;
+            // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(radioButton2);
+            groupBox1.Controls.Add(radioButton1);
+            groupBox1.Location = new Point(488, 384);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(291, 85);
+            groupBox1.TabIndex = 39;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Giới tính";
+            // 
+            // radioButton1
+            // 
+            radioButton1.AutoSize = true;
+            radioButton1.Location = new Point(22, 32);
+            radioButton1.Name = "radioButton1";
+            radioButton1.Size = new Size(62, 24);
+            radioButton1.TabIndex = 0;
+            radioButton1.TabStop = true;
+            radioButton1.Text = "Nam";
+            radioButton1.UseVisualStyleBackColor = true;
+            // 
+            // radioButton2
+            // 
+            radioButton2.AutoSize = true;
+            radioButton2.Location = new Point(155, 32);
+            radioButton2.Name = "radioButton2";
+            radioButton2.Size = new Size(50, 24);
+            radioButton2.TabIndex = 1;
+            radioButton2.TabStop = true;
+            radioButton2.Text = "Nữ";
+            radioButton2.UseVisualStyleBackColor = true;
+            // 
             // FormDangKy
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Linen;
-            ClientSize = new Size(456, 562);
+            ClientSize = new Size(886, 562);
+            Controls.Add(groupBox1);
+            Controls.Add(label7);
+            Controls.Add(label8);
+            Controls.Add(label9);
+            Controls.Add(label10);
+            Controls.Add(textBox1);
+            Controls.Add(textBox3);
+            Controls.Add(textBox4);
+            Controls.Add(textBox5);
             Controls.Add(btnCancel);
             Controls.Add(label5);
             Controls.Add(label4);
@@ -203,6 +331,8 @@ namespace LibraryManagement
             Name = "FormDangKy";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FormDangKy";
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
 
@@ -223,8 +353,16 @@ namespace LibraryManagement
         private System.Windows.Forms.TextBox textBox2;
         private System.Windows.Forms.TextBox txtRegUsername;
         private System.Windows.Forms.Label label1;
-
-
-
+        private Label label7;
+        private Label label8;
+        private Label label9;
+        private Label label10;
+        private TextBox textBox1;
+        private TextBox textBox3;
+        private TextBox textBox4;
+        private TextBox textBox5;
+        private GroupBox groupBox1;
+        private RadioButton radioButton1;
+        private RadioButton radioButton2;
     }
 }

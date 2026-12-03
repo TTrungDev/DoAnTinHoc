@@ -19,7 +19,7 @@ CREATE TABLE Users (
 GO
 
 -- Accounts: Thông tin đăng nhập của người dùng, mỗi người dùng chỉ có 1 tài khoản
-CREATE OR ALTER TABLE Accounts (
+CREATE TABLE Accounts (
     AccountID INT IDENTITY(1,1) PRIMARY KEY,
     UserID INT NOT NULL UNIQUE REFERENCES Users(UserID), -- Quan hệ 1-1 với bảng Users
     Username NVARCHAR(50) NOT NULL UNIQUE,
