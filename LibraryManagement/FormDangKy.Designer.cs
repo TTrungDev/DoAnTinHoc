@@ -199,7 +199,9 @@ namespace LibraryManagement
             Controls.Add(textBox2);
             Controls.Add(txtRegUsername);
             Controls.Add(label1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(3, 4, 3, 4);
+            MaximizeBox = false;
             Name = "FormDangKy";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FormDangKy";
