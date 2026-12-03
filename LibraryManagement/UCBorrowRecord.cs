@@ -1,11 +1,5 @@
-﻿using LibraryManagement.DAO;
-using LibraryManagement.DTO;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+﻿using System;
 using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace LibraryManagement
@@ -15,11 +9,21 @@ namespace LibraryManagement
         public UCBorrowRecord()
         {
             InitializeComponent();
-            showBorrowRecordList();
+            ResetDraft();
         }
-        public void showBorrowRecordList()
+        private void ResetDraft()
         {
-            //dgvBorrowRecord.DataSource = BorrowRecordDAO.Instance.LoadBorrowRecordList();
+        }
+        private void button7_Click(object? sender, EventArgs e) => ResetDraft();
+        private void button6_Click(object? sender, EventArgs e)
+        {
+        }
+        private void button1_Click(object? sender, EventArgs e)
+        {
+        }
+        private void button4_Click(object? sender, EventArgs e)
+        {
+            
         }
     }
 }

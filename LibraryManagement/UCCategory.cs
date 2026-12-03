@@ -1,23 +1,27 @@
-﻿using LibraryManagement.DAO;
-using LibraryManagement.DTO;
-using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using Microsoft.Data.SqlClient;
+﻿using System;
 using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace LibraryManagement
 {
     public partial class UCCategory : UserControl
     {
+        private readonly string[][] sampleRows = new string[][]
+        {
+        };
         public UCCategory()
         {
             InitializeComponent();
+            RefreshRows();
+        }
+        private void btnSearch_Click(object? sender, EventArgs e) => RefreshRows();
+        private void btnRefresh_Click(object? sender, EventArgs e)
+        {
+            txtSearch.Clear();
+            RefreshRows();
+        }
+        private void RefreshRows()
+        {
         }
     }
 }
-    

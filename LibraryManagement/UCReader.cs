@@ -1,28 +1,23 @@
-﻿using LibraryManagement.DAO;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+﻿using System;
 using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace LibraryManagement
 {
     public partial class UCReader : UserControl
     {
+        private readonly string[][] sampleRows = new string[][]
+        {
+         };
         public UCReader()
         {
             InitializeComponent();
-            ShowReaderList();
+            RefreshRows();
         }
-        
-        private void ShowReaderList()
+        private void txtSearch_TextChanged(object? sender, EventArgs e) => RefreshRows();
+        private void btnSearch_Click(object? sender, EventArgs e) => RefreshRows();
+        private void RefreshRows()
         {
-
-            dgvReader.DataSource = ReaderDAO.Instance.LoadReaderList();
-            object[] find = { txtFind.Text };
-            dgvReader.DataSource = ReaderDAO.Instance.LoadReaderList(find);
         }
     }
 }
