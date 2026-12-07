@@ -1,4 +1,6 @@
-﻿using System;
+﻿using LibraryManagement.DAO;
+using LibraryManagement.DTO;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -17,19 +19,39 @@ namespace LibraryManagement
             InitializeComponent();
         }
 
-        private void label2_Click(object sender, EventArgs e)
+        private void btnRegister_Click(object sender, EventArgs e)
         {
+            string userName = txtUserName.Text;
+            string email = txtEmail.Text;
+            string password = txtPassword.Text;
+            string confirmPassword = txtConfirmPassword.Text;
+            string fullName = txtFullName.Text;
+            string phoneNumber = txtPhoneNumber.Text;
+            DateTime birthDate = dtpBirthDate.Value;
+            string address = txtAddress.Text;
+            string gender = rbtnMale.Checked ? "Nam" : "Nữ";
+            Reader reader = new Reader(fullName, birthDate, gender, phoneNumber, email, address, 0, DateTime.Now);
 
+            if (AccountDAO.Instance.IsUsernameExists(userName))
+            {
+                MessageBox.Show("Tên đăng nhập đã có người sử dụng, vui lòng sử dụng tên đăng nhập khác!");
+            }
+            else
+            {
+                if (AccountDAO.Instance.Register(reader, userName, password))
+                {
+                    MessageBox.Show("Đăng ký thành công!");
+                }
+                else
+                {
+                    MessageBox.Show("Đăng ký thất bại!");
+                }
+            }
         }
 
-        private void textBox2_TextChanged(object sender, EventArgs e)
+        private void btnCancel_Click(object sender, EventArgs e)
         {
-
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
+            this.Close();
         }
     }
 }
