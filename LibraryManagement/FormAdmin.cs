@@ -20,25 +20,25 @@ namespace LibraryManagement
         private void rdoNavReaders_CheckedChanged(object? sender, EventArgs e)
         {
             if (rdoNavReaders.Checked)
-                ucAdminReader1.BringToFront();
+                ucReader1.BringToFront();
         }
 
         private void rdoNavBooks_CheckedChanged(object? sender, EventArgs e)
         {
             if (rdoNavBooks.Checked)
-                ucAdminBook1.BringToFront();
+                ucBook1.BringToFront();
         }
 
         private void rdoNavBorrow_CheckedChanged(object? sender, EventArgs e)
         {
             if (rdoNavBorrow.Checked)
-                ucAdminBorrow1.BringToFront();
+                ucBorrowRecord1.BringToFront();
         }
 
-        private void rdoNavReports_CheckedChanged(object? sender, EventArgs e)
+        private void rdoNavStatistical_CheckedChanged(object? sender, EventArgs e)
         {
-            if (rdoNavReports.Checked)
-                ucAdminReport1.BringToFront();
+            if (rdoNavStatistical.Checked)
+                ucStatistical1.BringToFront();
         }
 
         private void rdoNavSettings_CheckedChanged(object? sender, EventArgs e)

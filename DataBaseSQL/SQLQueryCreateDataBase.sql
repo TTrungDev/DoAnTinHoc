@@ -121,3 +121,9 @@ CREATE TABLE Settings (
     Description NVARCHAR(200) NULL -- Mô tả cấu hình
 );
 GO
+
+
+-
+-
+-
+=
