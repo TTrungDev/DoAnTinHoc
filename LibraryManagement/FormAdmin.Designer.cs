@@ -27,12 +27,12 @@ namespace LibraryManagement
             rdoNavSettings = new RadioButton();
             btnLogout = new Button();
             pnlMain = new Panel();
-            ucHome1 = new UCHome();
-            ucReader1 = new UCReader();
-            ucBook1 = new UCBook();
-            ucBorrowRecord1 = new UCBorrowRecord();
-            ucStatistical1 = new UCStatistical();
             ucAdminSettings1 = new UCAdminSettings();
+            ucStatistical1 = new UCStatistical();
+            ucBorrowRecord1 = new UCBorrowRecord();
+            ucBook1 = new UCBook();
+            ucReader1 = new UCReader();
+            ucHome1 = new UCHome();
             pnlSidebar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             pnlMain.SuspendLayout();
@@ -221,64 +221,29 @@ namespace LibraryManagement
             // pnlMain
             // 
             pnlMain.BackColor = Color.FromArgb(255, 245, 238);
-            pnlMain.Controls.Add(ucHome1);
-            pnlMain.Controls.Add(ucReader1);
-            pnlMain.Controls.Add(ucBook1);
-            pnlMain.Controls.Add(ucBorrowRecord1);
-            pnlMain.Controls.Add(ucStatistical1);
             pnlMain.Controls.Add(ucAdminSettings1);
+            pnlMain.Controls.Add(ucStatistical1);
+            pnlMain.Controls.Add(ucBorrowRecord1);
+            pnlMain.Controls.Add(ucBook1);
+            pnlMain.Controls.Add(ucReader1);
+            pnlMain.Controls.Add(ucHome1);
             pnlMain.Dock = DockStyle.Fill;
             pnlMain.Location = new Point(190, 0);
             pnlMain.Name = "pnlMain";
             pnlMain.Size = new Size(972, 653);
             pnlMain.TabIndex = 14;
             // 
-            // ucHome1
+            // ucAdminSettings1
             // 
-            ucHome1.BackColor = Color.FromArgb(255, 245, 238);
-            ucHome1.Dock = DockStyle.Fill;
-            ucHome1.Font = new Font("Segoe UI", 10F);
-            ucHome1.ForeColor = Color.FromArgb(73, 52, 45);
-            ucHome1.Location = new Point(0, 0);
-            ucHome1.Name = "ucHome1";
-            ucHome1.Size = new Size(972, 653);
-            ucHome1.TabIndex = 0;
-            // 
-            // ucReader1
-            // 
-            ucReader1.AutoScroll = true;
-            ucReader1.BackColor = Color.FromArgb(255, 245, 238);
-            ucReader1.Dock = DockStyle.Fill;
-            ucReader1.Font = new Font("Segoe UI", 10F);
-            ucReader1.ForeColor = Color.FromArgb(73, 52, 45);
-            ucReader1.Location = new Point(0, 0);
-            ucReader1.Name = "ucReader1";
-            ucReader1.Size = new Size(972, 653);
-            ucReader1.TabIndex = 1;
-            // 
-            // ucBook1
-            // 
-            ucBook1.AutoScroll = true;
-            ucBook1.BackColor = Color.FromArgb(255, 245, 238);
-            ucBook1.Dock = DockStyle.Fill;
-            ucBook1.Font = new Font("Segoe UI", 10F);
-            ucBook1.ForeColor = Color.FromArgb(73, 52, 45);
-            ucBook1.Location = new Point(0, 0);
-            ucBook1.Name = "ucBook1";
-            ucBook1.Size = new Size(972, 653);
-            ucBook1.TabIndex = 2;
-            // 
-            // ucBorrowRecord1
-            // 
-            ucBorrowRecord1.AutoScroll = true;
-            ucBorrowRecord1.BackColor = Color.FromArgb(255, 245, 238);
-            ucBorrowRecord1.Dock = DockStyle.Fill;
-            ucBorrowRecord1.Font = new Font("Segoe UI", 10F);
-            ucBorrowRecord1.ForeColor = Color.FromArgb(73, 52, 45);
-            ucBorrowRecord1.Location = new Point(0, 0);
-            ucBorrowRecord1.Name = "ucBorrowRecord1";
-            ucBorrowRecord1.Size = new Size(972, 653);
-            ucBorrowRecord1.TabIndex = 3;
+            ucAdminSettings1.AutoScroll = true;
+            ucAdminSettings1.BackColor = Color.FromArgb(255, 245, 238);
+            ucAdminSettings1.Dock = DockStyle.Fill;
+            ucAdminSettings1.Font = new Font("Segoe UI", 10F);
+            ucAdminSettings1.ForeColor = Color.FromArgb(73, 52, 45);
+            ucAdminSettings1.Location = new Point(0, 0);
+            ucAdminSettings1.Name = "ucAdminSettings1";
+            ucAdminSettings1.Size = new Size(972, 653);
+            ucAdminSettings1.TabIndex = 5;
             // 
             // ucStatistical1
             // 
@@ -292,17 +257,52 @@ namespace LibraryManagement
             ucStatistical1.Size = new Size(972, 653);
             ucStatistical1.TabIndex = 4;
             // 
-            // ucAdminSettings1
+            // ucBorrowRecord1
             // 
-            ucAdminSettings1.AutoScroll = true;
-            ucAdminSettings1.BackColor = Color.FromArgb(255, 245, 238);
-            ucAdminSettings1.Dock = DockStyle.Fill;
-            ucAdminSettings1.Font = new Font("Segoe UI", 10F);
-            ucAdminSettings1.ForeColor = Color.FromArgb(73, 52, 45);
-            ucAdminSettings1.Location = new Point(0, 0);
-            ucAdminSettings1.Name = "ucAdminSettings1";
-            ucAdminSettings1.Size = new Size(972, 653);
-            ucAdminSettings1.TabIndex = 5;
+            ucBorrowRecord1.AutoScroll = true;
+            ucBorrowRecord1.BackColor = Color.FromArgb(255, 245, 238);
+            ucBorrowRecord1.Dock = DockStyle.Fill;
+            ucBorrowRecord1.Font = new Font("Segoe UI", 10F);
+            ucBorrowRecord1.ForeColor = Color.FromArgb(73, 52, 45);
+            ucBorrowRecord1.Location = new Point(0, 0);
+            ucBorrowRecord1.Name = "ucBorrowRecord1";
+            ucBorrowRecord1.Size = new Size(972, 653);
+            ucBorrowRecord1.TabIndex = 3;
+            // 
+            // ucBook1
+            // 
+            ucBook1.AutoScroll = true;
+            ucBook1.BackColor = Color.FromArgb(255, 245, 238);
+            ucBook1.Dock = DockStyle.Fill;
+            ucBook1.Font = new Font("Segoe UI", 10F);
+            ucBook1.ForeColor = Color.FromArgb(73, 52, 45);
+            ucBook1.Location = new Point(0, 0);
+            ucBook1.Name = "ucBook1";
+            ucBook1.Size = new Size(972, 653);
+            ucBook1.TabIndex = 2;
+            // 
+            // ucReader1
+            // 
+            ucReader1.AutoScroll = true;
+            ucReader1.BackColor = Color.FromArgb(255, 245, 238);
+            ucReader1.Dock = DockStyle.Fill;
+            ucReader1.Font = new Font("Segoe UI", 10F);
+            ucReader1.ForeColor = Color.FromArgb(73, 52, 45);
+            ucReader1.Location = new Point(0, 0);
+            ucReader1.Name = "ucReader1";
+            ucReader1.Size = new Size(972, 653);
+            ucReader1.TabIndex = 1;
+            // 
+            // ucHome1
+            // 
+            ucHome1.BackColor = Color.FromArgb(255, 245, 238);
+            ucHome1.Dock = DockStyle.Fill;
+            ucHome1.Font = new Font("Segoe UI", 10F);
+            ucHome1.ForeColor = Color.FromArgb(73, 52, 45);
+            ucHome1.Location = new Point(0, 0);
+            ucHome1.Name = "ucHome1";
+            ucHome1.Size = new Size(972, 653);
+            ucHome1.TabIndex = 0;
             // 
             // FormAdmin
             // 

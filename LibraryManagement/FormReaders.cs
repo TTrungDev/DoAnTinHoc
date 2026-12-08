@@ -13,7 +13,7 @@ namespace LibraryManagement
             rdoNavSearch.Checked = true;
             ucSearchBooks1.BringToFront();
         }
-        private bool isloggedout = false;
+
         private void rdoNavSearch_CheckedChanged(object? sender, EventArgs e)
         {
             if (rdoNavSearch.Checked) ucSearchBooks1.BringToFront();
@@ -32,18 +32,7 @@ namespace LibraryManagement
         private void btnLogout_Click(object? sender, EventArgs e)
         {
             if (MessageBox.Show("Bạn muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-            {       
-                  isloggedout = true;
-                  this.Close(); 
-            }
-        }
-        protected override void OnFormClosed(FormClosedEventArgs e)
-        {
-            base.OnFormClosed(e);
-            if (!isloggedout)
-            {
-                Application.Exit();
-            }
+                Close();
         }
     }
 }

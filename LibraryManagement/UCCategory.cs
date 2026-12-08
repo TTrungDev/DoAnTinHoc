@@ -1,5 +1,4 @@
-﻿using LibraryManagement.DAO;
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -13,36 +12,21 @@ namespace LibraryManagement
         public UCCategory()
         {
             InitializeComponent();
-            loadcategory();
+            RefreshRows();
         }
-        private void loadcategory()
-        {
-            dgvCategory.DataSource = CategoryDAO.Instance.LoadCategoryList();
-        }
-        private void btnSearch_Click(object? sender, EventArgs e)
-        {
-            string searchText = txtSearch.Text.Trim();
-            if (string.IsNullOrEmpty(searchText))
-            {
-                loadcategory();
-                return;
-            }
-            try
-            {
-                dgvCategory.DataSource = CategoryDAO.Instance.SearchCategories(searchText);
-            }
-            catch (Exception ex)
-            {
-
-                MessageBox.Show("Lỗi tìm kiếm:" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
+        private void btnSearch_Click(object? sender, EventArgs e) => RefreshRows();
         private void btnRefresh_Click(object? sender, EventArgs e)
         {
             txtSearch.Clear();
-            txtSearch.Focus();
-            loadcategory();
+            RefreshRows();
+        }
+        private void RefreshRows()
+        {
         }
 
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
