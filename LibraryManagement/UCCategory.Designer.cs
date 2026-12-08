@@ -32,6 +32,9 @@ namespace LibraryManagement
             label2 = new Label();
             txtCategoryName = new TextBox();
             txtDescription = new TextBox();
+            colCategoryID = new DataGridViewTextBoxColumn();
+            colCategoryName = new DataGridViewTextBoxColumn();
+            colDescription = new DataGridViewTextBoxColumn();
             pnlList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCategory).BeginInit();
             SuspendLayout();
@@ -184,8 +187,10 @@ namespace LibraryManagement
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvCategory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvCategory.AutoGenerateColumns = false;
             dgvCategory.ColumnHeadersHeight = 38;
             dgvCategory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvCategory.Columns.AddRange(new DataGridViewColumn[] { colCategoryID, colCategoryName, colDescription });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -193,22 +198,23 @@ namespace LibraryManagement
             dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(250, 219, 216);
             dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(73, 52, 45);
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.GridColor = Color.FromArgb(234, 217, 204);
-            dataGridView1.Location = new Point(15, 198);
-            dataGridView1.MultiSelect = false;
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.RowTemplate.Height = 35;
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(902, 262);
-            dataGridView1.TabIndex = 7;
+            dgvCategory.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvCategory.EnableHeadersVisualStyles = false;
+            dgvCategory.GridColor = Color.FromArgb(234, 217, 204);
+            dgvCategory.Location = new Point(15, 198);
+            dgvCategory.MultiSelect = false;
+            dgvCategory.Name = "dgvCategory";
+            dgvCategory.ReadOnly = true;
+            dgvCategory.RowHeadersVisible = false;
+            dgvCategory.RowHeadersWidth = 51;
+            dgvCategory.RowTemplate.Height = 35;
+            dgvCategory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvCategory.Size = new Size(902, 262);
+            dgvCategory.TabIndex = 7;
             // 
             // colCategoryID
             // 
+            colCategoryID.DataPropertyName = "ID";
             colCategoryID.HeaderText = "Mã thể loại";
             colCategoryID.MinimumWidth = 6;
             colCategoryID.Name = "colCategoryID";
@@ -217,6 +223,7 @@ namespace LibraryManagement
             // 
             // colCategoryName
             // 
+            colCategoryName.DataPropertyName = "Name";
             colCategoryName.HeaderText = "Tên thể loại";
             colCategoryName.MinimumWidth = 6;
             colCategoryName.Name = "colCategoryName";
@@ -225,19 +232,12 @@ namespace LibraryManagement
             // 
             // colDescription
             // 
+            colDescription.DataPropertyName = "Description";
             colDescription.HeaderText = "Mô tả";
             colDescription.MinimumWidth = 6;
             colDescription.Name = "colDescription";
             colDescription.ReadOnly = true;
             colDescription.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colTotal
-            // 
-            colTotal.HeaderText = "Số đầu sách";
-            colTotal.MinimumWidth = 6;
-            colTotal.Name = "colTotal";
-            colTotal.ReadOnly = true;
-            colTotal.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // lblCount
             // 
@@ -322,6 +322,9 @@ namespace LibraryManagement
         private Label lblCount = null!;
         private Label label1;
         private Label label2;
+        private DataGridViewTextBoxColumn colCategoryID = null!;
+        private DataGridViewTextBoxColumn colCategoryName = null!;
+        private DataGridViewTextBoxColumn colDescription = null!;
         private TextBox txtCategoryName;
         private TextBox txtDescription;
     }

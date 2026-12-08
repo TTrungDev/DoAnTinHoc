@@ -40,8 +40,13 @@ namespace LibraryManagement
             btnEdit = new Button();
             btnDelete = new Button();
             dgvBooks = new DataGridView();
+            colBookID = new DataGridViewTextBoxColumn();
+            colBookName = new DataGridViewTextBoxColumn();
+            colAuthor = new DataGridViewTextBoxColumn();
+            colCategory = new DataGridViewTextBoxColumn();
+            colQuantity = new DataGridViewTextBoxColumn();
+            colStatus = new DataGridViewTextBoxColumn();
             lblCount = new Label();
-            btnRefresh = new Button();
             pnlCard1.SuspendLayout();
             pnlBooksList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBooks).BeginInit();
@@ -57,17 +62,6 @@ namespace LibraryManagement
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Quản lý sách";
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblDemo
-            // 
-            lblDemo.Font = new Font("Segoe UI", 10F);
-            lblDemo.ForeColor = Color.FromArgb(73, 52, 45);
-            lblDemo.Location = new Point(22, 72);
-            lblDemo.Name = "lblDemo";
-            lblDemo.Size = new Size(900, 28);
-            lblDemo.TabIndex = 1;
-            lblDemo.Text = "Giao diện mẫu — chưa kết nối cơ sở dữ liệu";
-            lblDemo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlCard1
             // 
@@ -254,7 +248,6 @@ namespace LibraryManagement
             txtSearch.PlaceholderText = "Tìm kiếm trong dữ liệu mẫu...";
             txtSearch.Size = new Size(340, 30);
             txtSearch.TabIndex = 0;
-            txtSearch.TextChanged += txtSearch_TextChanged;
             // 
             // btnSearch
             // 
@@ -331,6 +324,7 @@ namespace LibraryManagement
             dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
             dgvBooks.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dgvBooks.AutoGenerateColumns = false;
             dgvBooks.ColumnHeadersHeight = 40;
             dgvBooks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvBooks.Columns.AddRange(new DataGridViewColumn[] { colBookID, colBookName, colAuthor, colCategory, colQuantity, colStatus });
@@ -357,6 +351,7 @@ namespace LibraryManagement
             // 
             // colBookID
             // 
+            colBookID.DataPropertyName = "ID";
             colBookID.FillWeight = 65F;
             colBookID.HeaderText = "Mã sách";
             colBookID.MinimumWidth = 6;
@@ -365,6 +360,7 @@ namespace LibraryManagement
             // 
             // colBookName
             // 
+            colBookName.DataPropertyName = "Title";
             colBookName.FillWeight = 170F;
             colBookName.HeaderText = "Tên sách";
             colBookName.MinimumWidth = 6;
@@ -373,6 +369,7 @@ namespace LibraryManagement
             // 
             // colAuthor
             // 
+            colAuthor.DataPropertyName = "AuthorName";
             colAuthor.FillWeight = 115F;
             colAuthor.HeaderText = "Tác giả";
             colAuthor.MinimumWidth = 6;
@@ -381,6 +378,7 @@ namespace LibraryManagement
             // 
             // colCategory
             // 
+            colCategory.DataPropertyName = "CategoryName";
             colCategory.FillWeight = 95F;
             colCategory.HeaderText = "Thể loại";
             colCategory.MinimumWidth = 6;
@@ -389,6 +387,7 @@ namespace LibraryManagement
             // 
             // colQuantity
             // 
+            colQuantity.DataPropertyName = "Quantity";
             colQuantity.FillWeight = 65F;
             colQuantity.HeaderText = "Số lượng";
             colQuantity.MinimumWidth = 6;
@@ -397,6 +396,7 @@ namespace LibraryManagement
             // 
             // colStatus
             // 
+            colStatus.DataPropertyName = "Available";
             colStatus.FillWeight = 95F;
             colStatus.HeaderText = "Tình trạng";
             colStatus.MinimumWidth = 6;
@@ -459,6 +459,12 @@ namespace LibraryManagement
         private Button btnEdit;
         private Button btnDelete;
         private DataGridView dgvBooks;
+        private DataGridViewTextBoxColumn colBookID;
+        private DataGridViewTextBoxColumn colBookName;
+        private DataGridViewTextBoxColumn colAuthor;
+        private DataGridViewTextBoxColumn colCategory;
+        private DataGridViewTextBoxColumn colQuantity;
+        private DataGridViewTextBoxColumn colStatus;
         private Label lblCount;
         private Label label2;
         private Label label1;
