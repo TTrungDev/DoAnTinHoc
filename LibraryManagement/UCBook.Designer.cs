@@ -14,9 +14,10 @@ namespace LibraryManagement
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             lblTitle = new Label();
-            lblDemo = new Label();
             pnlCard1 = new Panel();
             lblCardValue1 = new Label();
             lblCardTitle1 = new Label();
@@ -27,18 +28,13 @@ namespace LibraryManagement
             lblCardValue3 = new Label();
             lblCardTitle3 = new Label();
             pnlBooksList = new Panel();
+            btnRefresh = new Button();
             txtSearch = new TextBox();
             btnSearch = new Button();
             btnAdd = new Button();
             btnEdit = new Button();
             btnDelete = new Button();
             dgvBooks = new DataGridView();
-            colBookID = new DataGridViewTextBoxColumn();
-            colBookName = new DataGridViewTextBoxColumn();
-            colAuthor = new DataGridViewTextBoxColumn();
-            colCategory = new DataGridViewTextBoxColumn();
-            colQuantity = new DataGridViewTextBoxColumn();
-            colStatus = new DataGridViewTextBoxColumn();
             lblCount = new Label();
             pnlCard1.SuspendLayout();
             pnlCard2.SuspendLayout();
@@ -46,193 +42,119 @@ namespace LibraryManagement
             pnlBooksList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBooks).BeginInit();
             SuspendLayout();
-            lblTitle.Text = "Quản lý sách";
-            lblTitle.Location = new Point(20, 20);
-            lblTitle.Size = new Size(920, 50);
-            lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
+            // 
+            // lblTitle
+            // 
             lblTitle.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
-            lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
+            lblTitle.Location = new Point(20, 20);
             lblTitle.Name = "lblTitle";
-            lblDemo.Text = "Giao diện mẫu — chưa kết nối cơ sở dữ liệu";
-            lblDemo.Location = new Point(22, 72);
-            lblDemo.Size = new Size(900, 28);
-            lblDemo.ForeColor = Color.FromArgb(73, 52, 45);
-            lblDemo.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblDemo.TextAlign = ContentAlignment.MiddleLeft;
-            lblDemo.Name = "lblDemo";
-            pnlCard1.Location = new Point(20, 110);
-            pnlCard1.Size = new Size(302, 92);
+            lblTitle.Size = new Size(920, 77);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Quản lý sách";
+            lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlCard1
+            // 
             pnlCard1.BackColor = Color.FromArgb(255, 252, 250);
-            pnlCard1.Name = "pnlCard1";
-            lblCardValue1.Text = "3";
-            lblCardValue1.Location = new Point(15, 8);
-            lblCardValue1.Size = new Size(272, 42);
-            lblCardValue1.ForeColor = Color.FromArgb(235, 96, 80);
-            lblCardValue1.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            lblCardValue1.TextAlign = ContentAlignment.MiddleLeft;
-            lblCardValue1.Name = "lblCardValue1";
-            lblCardTitle1.Text = "Đầu sách";
-            lblCardTitle1.Location = new Point(15, 50);
-            lblCardTitle1.Size = new Size(272, 30);
-            lblCardTitle1.ForeColor = Color.FromArgb(73, 52, 45);
-            lblCardTitle1.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblCardTitle1.TextAlign = ContentAlignment.MiddleLeft;
-            lblCardTitle1.Name = "lblCardTitle1";
-            pnlCard2.Location = new Point(334, 110);
-            pnlCard2.Size = new Size(302, 92);
-            pnlCard2.BackColor = Color.FromArgb(255, 252, 250);
-            pnlCard2.Name = "pnlCard2";
-            lblCardValue2.Text = "2";
-            lblCardValue2.Location = new Point(15, 8);
-            lblCardValue2.Size = new Size(272, 42);
-            lblCardValue2.ForeColor = Color.FromArgb(235, 96, 80);
-            lblCardValue2.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            lblCardValue2.TextAlign = ContentAlignment.MiddleLeft;
-            lblCardValue2.Name = "lblCardValue2";
-            lblCardTitle2.Text = "Còn sách";
-            lblCardTitle2.Location = new Point(15, 50);
-            lblCardTitle2.Size = new Size(272, 30);
-            lblCardTitle2.ForeColor = Color.FromArgb(73, 52, 45);
-            lblCardTitle2.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblCardTitle2.TextAlign = ContentAlignment.MiddleLeft;
-            lblCardTitle2.Name = "lblCardTitle2";
-            pnlCard3.Location = new Point(648, 110);
-            pnlCard3.Size = new Size(302, 92);
-            pnlCard3.BackColor = Color.FromArgb(255, 252, 250);
-            pnlCard3.Name = "pnlCard3";
-            lblCardValue3.Text = "1";
-            lblCardValue3.Location = new Point(15, 8);
-            lblCardValue3.Size = new Size(272, 42);
-            lblCardValue3.ForeColor = Color.FromArgb(235, 96, 80);
-            lblCardValue3.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            lblCardValue3.TextAlign = ContentAlignment.MiddleLeft;
-            lblCardValue3.Name = "lblCardValue3";
-            lblCardTitle3.Text = "Hết sách";
-            lblCardTitle3.Location = new Point(15, 50);
-            lblCardTitle3.Size = new Size(272, 30);
-            lblCardTitle3.ForeColor = Color.FromArgb(73, 52, 45);
-            lblCardTitle3.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblCardTitle3.TextAlign = ContentAlignment.MiddleLeft;
-            lblCardTitle3.Name = "lblCardTitle3";
-            pnlBooksList.Location = new Point(20, 220);
-            pnlBooksList.Size = new Size(932, 405);
-            pnlBooksList.BackColor = Color.FromArgb(255, 252, 250);
-            pnlBooksList.Name = "pnlBooksList";
-            pnlBooksList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            txtSearch.Location = new Point(15, 15);
-            txtSearch.Size = new Size(340, 30);
-            txtSearch.PlaceholderText = "Tìm kiếm trong dữ liệu mẫu...";
-            txtSearch.Text = "";
-            txtSearch.BorderStyle = BorderStyle.FixedSingle;
-            txtSearch.ForeColor = Color.FromArgb(73, 52, 45);
-            txtSearch.Name = "txtSearch";
-            btnSearch.Text = "Tìm kiếm";
-            btnSearch.Location = new Point(365, 12);
-            btnSearch.Size = new Size(95, 36);
-            btnSearch.BackColor = Color.FromArgb(235, 96, 80);
-            btnSearch.ForeColor = Color.White;
-            btnSearch.FlatStyle = FlatStyle.Flat;
-            btnSearch.UseVisualStyleBackColor = false;
-            btnSearch.Enabled = true;
-            btnSearch.Name = "btnSearch";
-            btnSearch.FlatAppearance.BorderSize = 0;
-            btnAdd.Text = "Thêm";
-            btnAdd.Location = new Point(620, 12);
-            btnAdd.Size = new Size(90, 36);
-            btnAdd.BackColor = Color.FromArgb(235, 96, 80);
-            btnAdd.ForeColor = Color.White;
-            btnAdd.FlatStyle = FlatStyle.Flat;
-            btnAdd.UseVisualStyleBackColor = false;
-            btnAdd.Enabled = false;
-            btnAdd.Name = "btnAdd";
-            btnAdd.FlatAppearance.BorderSize = 0;
-            btnEdit.Text = "Sửa";
-            btnEdit.Location = new Point(720, 12);
-            btnEdit.Size = new Size(90, 36);
-            btnEdit.BackColor = Color.FromArgb(235, 96, 80);
-            btnEdit.ForeColor = Color.White;
-            btnEdit.FlatStyle = FlatStyle.Flat;
-            btnEdit.UseVisualStyleBackColor = false;
-            btnEdit.Enabled = false;
-            btnEdit.Name = "btnEdit";
-            btnEdit.FlatAppearance.BorderSize = 0;
-            btnDelete.Text = "Xóa";
-            btnDelete.Location = new Point(820, 12);
-            btnDelete.Size = new Size(90, 36);
-            btnDelete.BackColor = Color.FromArgb(235, 96, 80);
-            btnDelete.ForeColor = Color.White;
-            btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.UseVisualStyleBackColor = false;
-            btnDelete.Enabled = false;
-            btnDelete.Name = "btnDelete";
-            btnDelete.FlatAppearance.BorderSize = 0;
-            dgvBooks.Location = new Point(15, 65);
-            dgvBooks.Size = new Size(902, 285);
-            dgvBooks.AllowUserToAddRows = false;
-            dgvBooks.AllowUserToDeleteRows = false;
-            dgvBooks.AllowUserToResizeRows = false;
-            dgvBooks.ReadOnly = true;
-            dgvBooks.RowHeadersVisible = false;
-            dgvBooks.MultiSelect = false;
-            dgvBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvBooks.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvBooks.BackgroundColor = Color.White;
-            dgvBooks.BorderStyle = BorderStyle.None;
-            dgvBooks.GridColor = Color.FromArgb(234, 217, 204);
-            dgvBooks.EnableHeadersVisualStyles = false;
-            dgvBooks.ColumnHeadersHeight = 40;
-            dgvBooks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvBooks.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvBooks.Name = "dgvBooks";
-            dgvBooks.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(235, 96, 80);
-            dgvBooks.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgvBooks.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(235, 96, 80);
-            dgvBooks.DefaultCellStyle.SelectionBackColor = Color.MistyRose;
-            dgvBooks.DefaultCellStyle.SelectionForeColor = Color.FromArgb(73, 52, 45);
-            dgvBooks.DefaultCellStyle.ForeColor = Color.FromArgb(73, 52, 45);
-            dgvBooks.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(255, 245, 238);
-            dgvBooks.RowTemplate.Height = 38;
-            colBookID.Name = "colBookID";
-            colBookID.HeaderText = "Mã sách";
-            colBookID.FillWeight = 65F;
-            colBookName.Name = "colBookName";
-            colBookName.HeaderText = "Tên sách";
-            colBookName.FillWeight = 170F;
-            colAuthor.Name = "colAuthor";
-            colAuthor.HeaderText = "Tác giả";
-            colAuthor.FillWeight = 115F;
-            colCategory.Name = "colCategory";
-            colCategory.HeaderText = "Thể loại";
-            colCategory.FillWeight = 95F;
-            colQuantity.Name = "colQuantity";
-            colQuantity.HeaderText = "Số lượng";
-            colQuantity.FillWeight = 65F;
-            colStatus.Name = "colStatus";
-            colStatus.HeaderText = "Tình trạng";
-            colStatus.FillWeight = 95F;
-            dgvBooks.Columns.AddRange(colBookID, colBookName, colAuthor, colCategory, colQuantity, colStatus);
-            lblCount.Text = "";
-            lblCount.Location = new Point(15, 360);
-            lblCount.Size = new Size(880, 28);
-            lblCount.ForeColor = Color.FromArgb(73, 52, 45);
-            lblCount.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblCount.TextAlign = ContentAlignment.MiddleLeft;
-            lblCount.Name = "lblCount";
-            lblCount.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            txtSearch.TextChanged += txtSearch_TextChanged;
-            btnSearch.Click += btnSearch_Click;
-            Controls.Add(lblTitle);
-            Controls.Add(lblDemo);
-            Controls.Add(pnlCard1);
-            Controls.Add(pnlCard2);
-            Controls.Add(pnlCard3);
-            Controls.Add(pnlBooksList);
             pnlCard1.Controls.Add(lblCardValue1);
             pnlCard1.Controls.Add(lblCardTitle1);
+            pnlCard1.Location = new Point(20, 110);
+            pnlCard1.Name = "pnlCard1";
+            pnlCard1.Size = new Size(302, 92);
+            pnlCard1.TabIndex = 2;
+            // 
+            // lblCardValue1
+            // 
+            lblCardValue1.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            lblCardValue1.ForeColor = Color.FromArgb(235, 96, 80);
+            lblCardValue1.Location = new Point(15, 8);
+            lblCardValue1.Name = "lblCardValue1";
+            lblCardValue1.Size = new Size(272, 42);
+            lblCardValue1.TabIndex = 0;
+            lblCardValue1.Text = "3";
+            lblCardValue1.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblCardTitle1
+            // 
+            lblCardTitle1.Font = new Font("Segoe UI", 10F);
+            lblCardTitle1.ForeColor = Color.FromArgb(73, 52, 45);
+            lblCardTitle1.Location = new Point(15, 50);
+            lblCardTitle1.Name = "lblCardTitle1";
+            lblCardTitle1.Size = new Size(272, 30);
+            lblCardTitle1.TabIndex = 1;
+            lblCardTitle1.Text = "Đầu sách";
+            lblCardTitle1.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlCard2
+            // 
+            pnlCard2.BackColor = Color.FromArgb(255, 252, 250);
             pnlCard2.Controls.Add(lblCardValue2);
             pnlCard2.Controls.Add(lblCardTitle2);
+            pnlCard2.Location = new Point(334, 110);
+            pnlCard2.Name = "pnlCard2";
+            pnlCard2.Size = new Size(302, 92);
+            pnlCard2.TabIndex = 3;
+            // 
+            // lblCardValue2
+            // 
+            lblCardValue2.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            lblCardValue2.ForeColor = Color.FromArgb(235, 96, 80);
+            lblCardValue2.Location = new Point(15, 8);
+            lblCardValue2.Name = "lblCardValue2";
+            lblCardValue2.Size = new Size(272, 42);
+            lblCardValue2.TabIndex = 0;
+            lblCardValue2.Text = "2";
+            lblCardValue2.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblCardTitle2
+            // 
+            lblCardTitle2.Font = new Font("Segoe UI", 10F);
+            lblCardTitle2.ForeColor = Color.FromArgb(73, 52, 45);
+            lblCardTitle2.Location = new Point(15, 50);
+            lblCardTitle2.Name = "lblCardTitle2";
+            lblCardTitle2.Size = new Size(272, 30);
+            lblCardTitle2.TabIndex = 1;
+            lblCardTitle2.Text = "Còn sách";
+            lblCardTitle2.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlCard3
+            // 
+            pnlCard3.BackColor = Color.FromArgb(255, 252, 250);
             pnlCard3.Controls.Add(lblCardValue3);
             pnlCard3.Controls.Add(lblCardTitle3);
+            pnlCard3.Location = new Point(648, 110);
+            pnlCard3.Name = "pnlCard3";
+            pnlCard3.Size = new Size(302, 92);
+            pnlCard3.TabIndex = 4;
+            // 
+            // lblCardValue3
+            // 
+            lblCardValue3.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            lblCardValue3.ForeColor = Color.FromArgb(235, 96, 80);
+            lblCardValue3.Location = new Point(15, 8);
+            lblCardValue3.Name = "lblCardValue3";
+            lblCardValue3.Size = new Size(272, 42);
+            lblCardValue3.TabIndex = 0;
+            lblCardValue3.Text = "1";
+            lblCardValue3.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblCardTitle3
+            // 
+            lblCardTitle3.Font = new Font("Segoe UI", 10F);
+            lblCardTitle3.ForeColor = Color.FromArgb(73, 52, 45);
+            lblCardTitle3.Location = new Point(15, 50);
+            lblCardTitle3.Name = "lblCardTitle3";
+            lblCardTitle3.Size = new Size(272, 30);
+            lblCardTitle3.TabIndex = 1;
+            lblCardTitle3.Text = "Hết sách";
+            lblCardTitle3.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlBooksList
+            // 
+            pnlBooksList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pnlBooksList.BackColor = Color.FromArgb(255, 252, 250);
+            pnlBooksList.Controls.Add(btnRefresh);
             pnlBooksList.Controls.Add(txtSearch);
             pnlBooksList.Controls.Add(btnSearch);
             pnlBooksList.Controls.Add(btnAdd);
@@ -240,29 +162,169 @@ namespace LibraryManagement
             pnlBooksList.Controls.Add(btnDelete);
             pnlBooksList.Controls.Add(dgvBooks);
             pnlBooksList.Controls.Add(lblCount);
+            pnlBooksList.Location = new Point(20, 220);
+            pnlBooksList.Name = "pnlBooksList";
+            pnlBooksList.Size = new Size(932, 405);
+            pnlBooksList.TabIndex = 5;
+            // 
+            // btnRefresh
+            // 
+            btnRefresh.BackColor = Color.FromArgb(255, 252, 250);
+            btnRefresh.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            btnRefresh.FlatStyle = FlatStyle.Flat;
+            btnRefresh.ForeColor = Color.FromArgb(73, 52, 45);
+            btnRefresh.Location = new Point(466, 12);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(120, 36);
+            btnRefresh.TabIndex = 7;
+            btnRefresh.Text = "Làm mới";
+            btnRefresh.UseVisualStyleBackColor = false;
+            btnRefresh.Click += btnRefresh_Click_1;
+            // 
+            // txtSearch
+            // 
+            txtSearch.BorderStyle = BorderStyle.FixedSingle;
+            txtSearch.ForeColor = Color.FromArgb(73, 52, 45);
+            txtSearch.Location = new Point(15, 15);
+            txtSearch.Name = "txtSearch";
+            txtSearch.PlaceholderText = "Tìm kiếm trong dữ liệu mẫu...";
+            txtSearch.Size = new Size(340, 30);
+            txtSearch.TabIndex = 0;
+            // 
+            // btnSearch
+            // 
+            btnSearch.BackColor = Color.FromArgb(235, 96, 80);
+            btnSearch.FlatAppearance.BorderSize = 0;
+            btnSearch.FlatStyle = FlatStyle.Flat;
+            btnSearch.ForeColor = Color.White;
+            btnSearch.Location = new Point(365, 12);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(95, 36);
+            btnSearch.TabIndex = 1;
+            btnSearch.Text = "Tìm kiếm";
+            btnSearch.UseVisualStyleBackColor = false;
+            btnSearch.Click += btnSearch_Click;
+            // 
+            // btnAdd
+            // 
+            btnAdd.BackColor = Color.FromArgb(235, 96, 80);
+            btnAdd.Enabled = false;
+            btnAdd.FlatAppearance.BorderSize = 0;
+            btnAdd.FlatStyle = FlatStyle.Flat;
+            btnAdd.ForeColor = Color.White;
+            btnAdd.Location = new Point(620, 12);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(90, 36);
+            btnAdd.TabIndex = 2;
+            btnAdd.Text = "Thêm";
+            btnAdd.UseVisualStyleBackColor = false;
+            // 
+            // btnEdit
+            // 
+            btnEdit.BackColor = Color.FromArgb(235, 96, 80);
+            btnEdit.Enabled = false;
+            btnEdit.FlatAppearance.BorderSize = 0;
+            btnEdit.FlatStyle = FlatStyle.Flat;
+            btnEdit.ForeColor = Color.White;
+            btnEdit.Location = new Point(720, 12);
+            btnEdit.Name = "btnEdit";
+            btnEdit.Size = new Size(90, 36);
+            btnEdit.TabIndex = 3;
+            btnEdit.Text = "Sửa";
+            btnEdit.UseVisualStyleBackColor = false;
+            // 
+            // btnDelete
+            // 
+            btnDelete.BackColor = Color.FromArgb(235, 96, 80);
+            btnDelete.Enabled = false;
+            btnDelete.FlatAppearance.BorderSize = 0;
+            btnDelete.FlatStyle = FlatStyle.Flat;
+            btnDelete.ForeColor = Color.White;
+            btnDelete.Location = new Point(820, 12);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(90, 36);
+            btnDelete.TabIndex = 4;
+            btnDelete.Text = "Xóa";
+            btnDelete.UseVisualStyleBackColor = false;
+            // 
+            // dgvBooks
+            // 
+            dgvBooks.AllowUserToAddRows = false;
+            dgvBooks.AllowUserToDeleteRows = false;
+            dgvBooks.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(255, 245, 238);
+            dgvBooks.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dgvBooks.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvBooks.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvBooks.BackgroundColor = Color.White;
+            dgvBooks.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvBooks.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvBooks.ColumnHeadersHeight = 40;
+            dgvBooks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.SelectionBackColor = Color.MistyRose;
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvBooks.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvBooks.EnableHeadersVisualStyles = false;
+            dgvBooks.GridColor = Color.FromArgb(234, 217, 204);
+            dgvBooks.Location = new Point(15, 65);
+            dgvBooks.MultiSelect = false;
+            dgvBooks.Name = "dgvBooks";
+            dgvBooks.ReadOnly = true;
+            dgvBooks.RowHeadersVisible = false;
+            dgvBooks.RowHeadersWidth = 51;
+            dgvBooks.RowTemplate.Height = 38;
+            dgvBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvBooks.Size = new Size(902, 285);
+            dgvBooks.TabIndex = 5;
+            // 
+            // lblCount
+            // 
+            lblCount.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblCount.Font = new Font("Segoe UI", 10F);
+            lblCount.ForeColor = Color.FromArgb(73, 52, 45);
+            lblCount.Location = new Point(15, 360);
+            lblCount.Name = "lblCount";
+            lblCount.Size = new Size(880, 28);
+            lblCount.TabIndex = 6;
+            lblCount.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // UCBook
+            // 
             AutoScaleDimensions = new SizeF(120F, 120F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(255, 245, 238);
-            ForeColor = Color.FromArgb(73, 52, 45);
-            Font = new Font("Segoe UI", 10F);
             AutoScroll = true;
+            BackColor = Color.FromArgb(255, 245, 238);
+            Controls.Add(lblTitle);
+            Controls.Add(pnlCard1);
+            Controls.Add(pnlCard2);
+            Controls.Add(pnlCard3);
+            Controls.Add(pnlBooksList);
+            Font = new Font("Segoe UI", 10F);
+            ForeColor = Color.FromArgb(73, 52, 45);
             Name = "UCBook";
             Size = new Size(972, 653);
-            ((System.ComponentModel.ISupportInitialize)dgvBooks).EndInit();
+            pnlCard1.ResumeLayout(false);
+            pnlCard2.ResumeLayout(false);
+            pnlCard3.ResumeLayout(false);
             pnlBooksList.ResumeLayout(false);
             pnlBooksList.PerformLayout();
-            pnlCard3.ResumeLayout(false);
-            pnlCard3.PerformLayout();
-            pnlCard2.ResumeLayout(false);
-            pnlCard2.PerformLayout();
-            pnlCard1.ResumeLayout(false);
-            pnlCard1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvBooks).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
         #endregion
         private Label lblTitle;
-        private Label lblDemo;
         private Panel pnlCard1;
         private Label lblCardValue1;
         private Label lblCardTitle1;
@@ -279,12 +341,7 @@ namespace LibraryManagement
         private Button btnEdit;
         private Button btnDelete;
         private DataGridView dgvBooks;
-        private DataGridViewTextBoxColumn colBookID;
-        private DataGridViewTextBoxColumn colBookName;
-        private DataGridViewTextBoxColumn colAuthor;
-        private DataGridViewTextBoxColumn colCategory;
-        private DataGridViewTextBoxColumn colQuantity;
-        private DataGridViewTextBoxColumn colStatus;
         private Label lblCount;
+        private Button btnRefresh;
     }
 }

@@ -11,6 +11,9 @@ namespace LibraryManagement
             rdoNavHome.Checked = true;
             ucHome1.BringToFront();
         }
+
+        private bool isloggedout = false;
+
         private void rdoNavHome_CheckedChanged(object? sender, EventArgs e)
         {
             if (rdoNavHome.Checked)
@@ -49,7 +52,18 @@ namespace LibraryManagement
         private void btnLogout_Click(object? sender, EventArgs e)
         {
             if (MessageBox.Show("Đóng trang quản trị?", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
-                Close();
+            {
+                isloggedout = true;
+                this.Close();
+            }
+        }
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            base.OnFormClosed(e);
+            if (!isloggedout)
+            {
+                Application.Exit();
+            }
         }
     }
 }
