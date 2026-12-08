@@ -209,7 +209,8 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 248, 241);
-            ClientSize = new Size(706, 433);
+            ClientSize = new Size(1170, 433);
+            Controls.Add(pictureBox1);
             Controls.Add(panel1);
             Controls.Add(label4);
             Controls.Add(label3);

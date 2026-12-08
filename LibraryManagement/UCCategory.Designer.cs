@@ -32,6 +32,9 @@ namespace LibraryManagement
             label2 = new Label();
             txtCategoryName = new TextBox();
             txtDescription = new TextBox();
+            colCategoryID = new DataGridViewTextBoxColumn();
+            colCategoryName = new DataGridViewTextBoxColumn();
+            colDescription = new DataGridViewTextBoxColumn();
             pnlList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCategory).BeginInit();
             SuspendLayout();
@@ -184,8 +187,10 @@ namespace LibraryManagement
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvCategory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvCategory.AutoGenerateColumns = false;
             dgvCategory.ColumnHeadersHeight = 38;
             dgvCategory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvCategory.Columns.AddRange(new DataGridViewColumn[] { colCategoryID, colCategoryName, colDescription });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -196,7 +201,7 @@ namespace LibraryManagement
             dgvCategory.DefaultCellStyle = dataGridViewCellStyle3;
             dgvCategory.EnableHeadersVisualStyles = false;
             dgvCategory.GridColor = Color.FromArgb(234, 217, 204);
-            dgvCategory.Location = new Point(15, 160);
+            dgvCategory.Location = new Point(15, 198);
             dgvCategory.MultiSelect = false;
             dgvCategory.Name = "dgvCategory";
             dgvCategory.ReadOnly = true;
@@ -204,8 +209,35 @@ namespace LibraryManagement
             dgvCategory.RowHeadersWidth = 51;
             dgvCategory.RowTemplate.Height = 35;
             dgvCategory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCategory.Size = new Size(902, 300);
+            dgvCategory.Size = new Size(902, 262);
             dgvCategory.TabIndex = 7;
+            // 
+            // colCategoryID
+            // 
+            colCategoryID.DataPropertyName = "ID";
+            colCategoryID.HeaderText = "Mã thể loại";
+            colCategoryID.MinimumWidth = 6;
+            colCategoryID.Name = "colCategoryID";
+            colCategoryID.ReadOnly = true;
+            colCategoryID.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colCategoryName
+            // 
+            colCategoryName.DataPropertyName = "Name";
+            colCategoryName.HeaderText = "Tên thể loại";
+            colCategoryName.MinimumWidth = 6;
+            colCategoryName.Name = "colCategoryName";
+            colCategoryName.ReadOnly = true;
+            colCategoryName.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colDescription
+            // 
+            colDescription.DataPropertyName = "Description";
+            colDescription.HeaderText = "Mô tả";
+            colDescription.MinimumWidth = 6;
+            colDescription.Name = "colDescription";
+            colDescription.ReadOnly = true;
+            colDescription.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // lblCount
             // 
@@ -290,6 +322,9 @@ namespace LibraryManagement
         private Label lblCount = null!;
         private Label label1;
         private Label label2;
+        private DataGridViewTextBoxColumn colCategoryID = null!;
+        private DataGridViewTextBoxColumn colCategoryName = null!;
+        private DataGridViewTextBoxColumn colDescription = null!;
         private TextBox txtCategoryName;
         private TextBox txtDescription;
     }

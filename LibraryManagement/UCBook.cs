@@ -15,6 +15,10 @@ namespace LibraryManagement
             InitializeComponent();
             loadbook();
         }
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
         private void loadbook()
         {
             dgvBooks.DataSource = BookDAO.Instance.LoadBookList();
