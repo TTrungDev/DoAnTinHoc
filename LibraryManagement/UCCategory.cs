@@ -44,5 +44,9 @@ namespace LibraryManagement
             loadcategory();
         }
 
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

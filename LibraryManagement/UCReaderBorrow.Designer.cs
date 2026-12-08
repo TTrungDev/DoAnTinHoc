@@ -43,6 +43,9 @@ namespace LibraryManagement
             colBorrowDueDate = new DataGridViewTextBoxColumn();
             colBorrowStatus = new DataGridViewTextBoxColumn();
             lblBorrowCount = new Label();
+            btnDetail = new Button();
+            btnRefresh = new Button();
+            btnRenew = new Button();
             pnlBorrowing.SuspendLayout();
             pnlReturned.SuspendLayout();
             pnlOverdue.SuspendLayout();
@@ -173,6 +176,9 @@ namespace LibraryManagement
             // 
             pnlBorrowList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlBorrowList.BackColor = Color.FromArgb(255, 252, 250);
+            pnlBorrowList.Controls.Add(btnRenew);
+            pnlBorrowList.Controls.Add(btnRefresh);
+            pnlBorrowList.Controls.Add(btnDetail);
             pnlBorrowList.Controls.Add(lblListTitle);
             pnlBorrowList.Controls.Add(pnlBorrowFilter);
             pnlBorrowList.Controls.Add(dgvBorrow);
@@ -202,7 +208,7 @@ namespace LibraryManagement
             pnlBorrowFilter.Controls.Add(rdoOverdue);
             pnlBorrowFilter.Location = new Point(15, 48);
             pnlBorrowFilter.Name = "pnlBorrowFilter";
-            pnlBorrowFilter.Size = new Size(900, 40);
+            pnlBorrowFilter.Size = new Size(493, 40);
             pnlBorrowFilter.TabIndex = 14;
             // 
             // rdoAll
@@ -371,6 +377,48 @@ namespace LibraryManagement
             lblBorrowCount.TabIndex = 25;
             lblBorrowCount.TextAlign = ContentAlignment.MiddleLeft;
             // 
+            // btnDetail
+            // 
+            btnDetail.BackColor = Color.FromArgb(235, 96, 80);
+            btnDetail.Enabled = false;
+            btnDetail.FlatAppearance.BorderSize = 0;
+            btnDetail.FlatStyle = FlatStyle.Flat;
+            btnDetail.ForeColor = Color.White;
+            btnDetail.Location = new Point(525, 52);
+            btnDetail.Name = "btnDetail";
+            btnDetail.Size = new Size(90, 36);
+            btnDetail.TabIndex = 26;
+            btnDetail.Text = "Chi tiết";
+            btnDetail.UseVisualStyleBackColor = false;
+            // 
+            // btnRefresh
+            // 
+            btnRefresh.BackColor = Color.FromArgb(235, 96, 80);
+            btnRefresh.Enabled = false;
+            btnRefresh.FlatAppearance.BorderSize = 0;
+            btnRefresh.FlatStyle = FlatStyle.Flat;
+            btnRefresh.ForeColor = Color.White;
+            btnRefresh.Location = new Point(621, 52);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(90, 36);
+            btnRefresh.TabIndex = 27;
+            btnRefresh.Text = "Làm mới";
+            btnRefresh.UseVisualStyleBackColor = false;
+            // 
+            // btnRenew
+            // 
+            btnRenew.BackColor = Color.FromArgb(235, 96, 80);
+            btnRenew.Enabled = false;
+            btnRenew.FlatAppearance.BorderSize = 0;
+            btnRenew.FlatStyle = FlatStyle.Flat;
+            btnRenew.ForeColor = Color.White;
+            btnRenew.Location = new Point(717, 52);
+            btnRenew.Name = "btnRenew";
+            btnRenew.Size = new Size(90, 36);
+            btnRenew.TabIndex = 28;
+            btnRenew.Text = "Gia hạn";
+            btnRenew.UseVisualStyleBackColor = false;
+            // 
             // UCReaderBorrow
             // 
             AutoScaleDimensions = new SizeF(120F, 120F);
@@ -423,5 +471,8 @@ namespace LibraryManagement
         private DataGridViewTextBoxColumn colBorrowDueDate = null!;
         private DataGridViewTextBoxColumn colBorrowStatus = null!;
         private Label lblBorrowCount = null!;
+        private Button btnRefresh;
+        private Button btnDetail;
+        private Button btnRenew;
     }
 }
