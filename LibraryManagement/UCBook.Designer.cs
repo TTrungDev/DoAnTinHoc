@@ -18,7 +18,6 @@ namespace LibraryManagement
             DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             lblTitle = new Label();
-            lblDemo = new Label();
             pnlCard1 = new Panel();
             txtQuantity = new TextBox();
             txtCategory = new TextBox();
@@ -34,18 +33,13 @@ namespace LibraryManagement
             label1 = new Label();
             lblCardTitle1 = new Label();
             pnlBooksList = new Panel();
+            btnRefresh = new Button();
             txtSearch = new TextBox();
             btnSearch = new Button();
             btnAdd = new Button();
             btnEdit = new Button();
             btnDelete = new Button();
             dgvBooks = new DataGridView();
-            colBookID = new DataGridViewTextBoxColumn();
-            colBookName = new DataGridViewTextBoxColumn();
-            colAuthor = new DataGridViewTextBoxColumn();
-            colCategory = new DataGridViewTextBoxColumn();
-            colQuantity = new DataGridViewTextBoxColumn();
-            colStatus = new DataGridViewTextBoxColumn();
             lblCount = new Label();
             btnRefresh = new Button();
             pnlCard1.SuspendLayout();
@@ -441,7 +435,6 @@ namespace LibraryManagement
             AutoScroll = true;
             BackColor = Color.FromArgb(255, 245, 238);
             Controls.Add(lblTitle);
-            Controls.Add(lblDemo);
             Controls.Add(pnlCard1);
             Controls.Add(pnlBooksList);
             Font = new Font("Segoe UI", 10F);
@@ -457,7 +450,6 @@ namespace LibraryManagement
         }
         #endregion
         private Label lblTitle;
-        private Label lblDemo;
         private Panel pnlCard1;
         private Label lblCardTitle1;
         private Panel pnlBooksList;
@@ -467,12 +459,6 @@ namespace LibraryManagement
         private Button btnEdit;
         private Button btnDelete;
         private DataGridView dgvBooks;
-        private DataGridViewTextBoxColumn colBookID;
-        private DataGridViewTextBoxColumn colBookName;
-        private DataGridViewTextBoxColumn colAuthor;
-        private DataGridViewTextBoxColumn colCategory;
-        private DataGridViewTextBoxColumn colQuantity;
-        private DataGridViewTextBoxColumn colStatus;
         private Label lblCount;
         private Label label2;
         private Label label1;

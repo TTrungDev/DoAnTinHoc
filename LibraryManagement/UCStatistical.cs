@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LibraryManagement.DAO;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -9,7 +10,6 @@ namespace LibraryManagement
         public UCStatistical()
         {
             InitializeComponent();
-           
         }
         private void pnlMonthlyChart_Paint(object? sender, PaintEventArgs e)
         {

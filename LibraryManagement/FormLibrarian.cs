@@ -11,6 +11,7 @@ namespace LibraryManagement
             rbtnCategory.Checked = true;
             ucCategory1.BringToFront();
         }
+        private bool isloggedout = false;
         private void FormLibrarian_Load(object? sender, EventArgs e)
         {
             if (rbtnCategory.Checked) ucCategory1.BringToFront();
@@ -46,7 +47,18 @@ namespace LibraryManagement
         private void btnLogOut_Click(object? sender, EventArgs e)
         {
             if (MessageBox.Show("Đóng trang thủ thư?", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
-                Close();
+            {
+                isloggedout = true;
+                this.Close();
+            }
+        }
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            base.OnFormClosed(e);
+            if (!isloggedout)
+            {
+                Application.Exit();
+            }
         }
     }
 }
