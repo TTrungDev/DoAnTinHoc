@@ -18,7 +18,6 @@ namespace LibraryManagement
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             lblTitle = new Label();
-            lblDemo = new Label();
             pnlList = new Panel();
             lblListTitle = new Label();
             txtSearch = new TextBox();
@@ -27,18 +26,14 @@ namespace LibraryManagement
             btnAdd = new Button();
             btnEdit = new Button();
             btnDelete = new Button();
-            dataGridView1 = new DataGridView();
-            colCategoryID = new DataGridViewTextBoxColumn();
-            colCategoryName = new DataGridViewTextBoxColumn();
-            colDescription = new DataGridViewTextBoxColumn();
-            colTotal = new DataGridViewTextBoxColumn();
+            dgvCategory = new DataGridView();
             lblCount = new Label();
             label1 = new Label();
             label2 = new Label();
             txtCategoryName = new TextBox();
             txtDescription = new TextBox();
             pnlList.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvCategory).BeginInit();
             SuspendLayout();
             // 
             // lblTitle
@@ -47,21 +42,10 @@ namespace LibraryManagement
             lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
             lblTitle.Location = new Point(20, 16);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(920, 50);
+            lblTitle.Size = new Size(932, 91);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Thể loại";
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblDemo
-            // 
-            lblDemo.Font = new Font("Segoe UI", 10F);
-            lblDemo.ForeColor = Color.FromArgb(111, 100, 95);
-            lblDemo.Location = new Point(22, 70);
-            lblDemo.Name = "lblDemo";
-            lblDemo.Size = new Size(920, 28);
-            lblDemo.TabIndex = 1;
-            lblDemo.Text = "Quản lý danh mục thể loại • Dữ liệu minh họa";
-            lblDemo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlList
             // 
@@ -78,7 +62,7 @@ namespace LibraryManagement
             pnlList.Controls.Add(btnAdd);
             pnlList.Controls.Add(btnEdit);
             pnlList.Controls.Add(btnDelete);
-            pnlList.Controls.Add(dataGridView1);
+            pnlList.Controls.Add(dgvCategory);
             pnlList.Controls.Add(lblCount);
             pnlList.Location = new Point(20, 110);
             pnlList.Name = "pnlList";
@@ -182,27 +166,26 @@ namespace LibraryManagement
             btnDelete.UseVisualStyleBackColor = false;
             btnDelete.Click += btnDelete_Click;
             // 
-            // dataGridView1
+            // dgvCategory
             // 
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AllowUserToDeleteRows = false;
+            dgvCategory.AllowUserToAddRows = false;
+            dgvCategory.AllowUserToDeleteRows = false;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(255, 245, 238);
-            dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.BackgroundColor = Color.White;
-            dataGridView1.BorderStyle = BorderStyle.None;
+            dgvCategory.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dgvCategory.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvCategory.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCategory.BackgroundColor = Color.White;
+            dgvCategory.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(235, 96, 80);
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(235, 96, 80);
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            dataGridView1.ColumnHeadersHeight = 38;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { colCategoryID, colCategoryName, colDescription, colTotal });
+            dgvCategory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvCategory.ColumnHeadersHeight = 38;
+            dgvCategory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -210,51 +193,19 @@ namespace LibraryManagement
             dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(250, 219, 216);
             dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(73, 52, 45);
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.GridColor = Color.FromArgb(234, 217, 204);
-            dataGridView1.Location = new Point(15, 198);
-            dataGridView1.MultiSelect = false;
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.RowTemplate.Height = 35;
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(902, 262);
-            dataGridView1.TabIndex = 7;
-            // 
-            // colCategoryID
-            // 
-            colCategoryID.HeaderText = "Mã thể loại";
-            colCategoryID.MinimumWidth = 6;
-            colCategoryID.Name = "colCategoryID";
-            colCategoryID.ReadOnly = true;
-            colCategoryID.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colCategoryName
-            // 
-            colCategoryName.HeaderText = "Tên thể loại";
-            colCategoryName.MinimumWidth = 6;
-            colCategoryName.Name = "colCategoryName";
-            colCategoryName.ReadOnly = true;
-            colCategoryName.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colDescription
-            // 
-            colDescription.HeaderText = "Mô tả";
-            colDescription.MinimumWidth = 6;
-            colDescription.Name = "colDescription";
-            colDescription.ReadOnly = true;
-            colDescription.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colTotal
-            // 
-            colTotal.HeaderText = "Số đầu sách";
-            colTotal.MinimumWidth = 6;
-            colTotal.Name = "colTotal";
-            colTotal.ReadOnly = true;
-            colTotal.SortMode = DataGridViewColumnSortMode.NotSortable;
+            dgvCategory.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvCategory.EnableHeadersVisualStyles = false;
+            dgvCategory.GridColor = Color.FromArgb(234, 217, 204);
+            dgvCategory.Location = new Point(15, 160);
+            dgvCategory.MultiSelect = false;
+            dgvCategory.Name = "dgvCategory";
+            dgvCategory.ReadOnly = true;
+            dgvCategory.RowHeadersVisible = false;
+            dgvCategory.RowHeadersWidth = 51;
+            dgvCategory.RowTemplate.Height = 35;
+            dgvCategory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvCategory.Size = new Size(902, 300);
+            dgvCategory.TabIndex = 7;
             // 
             // lblCount
             // 
@@ -315,7 +266,6 @@ namespace LibraryManagement
             AutoScroll = true;
             BackColor = Color.FromArgb(255, 245, 238);
             Controls.Add(lblTitle);
-            Controls.Add(lblDemo);
             Controls.Add(pnlList);
             Font = new Font("Segoe UI", 10F);
             ForeColor = Color.FromArgb(73, 52, 45);
@@ -323,12 +273,11 @@ namespace LibraryManagement
             Size = new Size(972, 653);
             pnlList.ResumeLayout(false);
             pnlList.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvCategory).EndInit();
             ResumeLayout(false);
         }
         #endregion
         private Label lblTitle = null!;
-        private Label lblDemo = null!;
         private Panel pnlList = null!;
         private Label lblListTitle = null!;
         private TextBox txtSearch = null!;
@@ -337,11 +286,7 @@ namespace LibraryManagement
         private Button btnAdd = null!;
         private Button btnEdit = null!;
         private Button btnDelete = null!;
-        private DataGridView dataGridView1 = null!;
-        private DataGridViewTextBoxColumn colCategoryID = null!;
-        private DataGridViewTextBoxColumn colCategoryName = null!;
-        private DataGridViewTextBoxColumn colDescription = null!;
-        private DataGridViewTextBoxColumn colTotal = null!;
+        private DataGridView dgvCategory = null!;
         private Label lblCount = null!;
         private Label label1;
         private Label label2;
