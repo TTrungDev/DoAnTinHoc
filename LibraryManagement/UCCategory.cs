@@ -23,5 +23,10 @@ namespace LibraryManagement
         private void RefreshRows()
         {
         }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

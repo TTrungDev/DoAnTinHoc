@@ -18,8 +18,11 @@ namespace LibraryManagement
         private void btnSearch_Click(object? sender, EventArgs e) => RefreshRows();
         private void RefreshRows()
         {
-         }
-         
-        
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormDangNhap));
             label1 = new Label();
             txtusername = new TextBox();
             txtpassword = new TextBox();
@@ -40,7 +41,10 @@
             panel1 = new Panel();
             lblSlogan = new Label();
             lblBrand = new Label();
+            label5 = new Label();
+            pictureBox1 = new PictureBox();
             panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -146,6 +150,7 @@
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(228, 96, 90);
+            panel1.Controls.Add(label5);
             panel1.Controls.Add(lblSlogan);
             panel1.Controls.Add(lblBrand);
             panel1.Dock = DockStyle.Left;
@@ -176,12 +181,36 @@
             lblBrand.Text = "HỆ THỐNG QUẢN LÝ THƯ VIỆN";
             lblBrand.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // label5
+            // 
+            label5.Font = new Font("Segoe UI", 11F);
+            label5.ForeColor = Color.FromArgb(255, 227, 224);
+            label5.Location = new Point(22, 396);
+            label5.Name = "label5";
+            label5.Size = new Size(320, 28);
+            label5.TabIndex = 2;
+            label5.Text = "Kết nối tri thức-Mở lối tương lai";
+            label5.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(724, 21);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(400, 380);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 12;
+            pictureBox1.TabStop = false;
+            // 
             // FormDangNhap
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 248, 241);
             ClientSize = new Size(1170, 433);
+            Controls.Add(pictureBox1);
             Controls.Add(panel1);
             Controls.Add(label4);
             Controls.Add(label3);
@@ -200,6 +229,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Bảng Đăng Nhập";
             panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -219,6 +249,8 @@
         private Panel panel1;
         private Label lblBrand;
         private Label lblSlogan;
+        private Label label5;
+        private PictureBox pictureBox1;
     }
 }
 
