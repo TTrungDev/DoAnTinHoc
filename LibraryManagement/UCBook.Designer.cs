@@ -40,13 +40,8 @@ namespace LibraryManagement
             btnEdit = new Button();
             btnDelete = new Button();
             dgvBooks = new DataGridView();
-            colBookID = new DataGridViewTextBoxColumn();
-            colBookName = new DataGridViewTextBoxColumn();
-            colAuthor = new DataGridViewTextBoxColumn();
-            colCategory = new DataGridViewTextBoxColumn();
-            colQuantity = new DataGridViewTextBoxColumn();
-            colStatus = new DataGridViewTextBoxColumn();
             lblCount = new Label();
+            btnRefresh = new Button();
             pnlCard1.SuspendLayout();
             pnlBooksList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBooks).BeginInit();
@@ -459,12 +454,6 @@ namespace LibraryManagement
         private Button btnEdit;
         private Button btnDelete;
         private DataGridView dgvBooks;
-        private DataGridViewTextBoxColumn colBookID;
-        private DataGridViewTextBoxColumn colBookName;
-        private DataGridViewTextBoxColumn colAuthor;
-        private DataGridViewTextBoxColumn colCategory;
-        private DataGridViewTextBoxColumn colQuantity;
-        private DataGridViewTextBoxColumn colStatus;
         private Label lblCount;
         private Label label2;
         private Label label1;
