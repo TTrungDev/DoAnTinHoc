@@ -18,7 +18,7 @@ namespace LibraryManagement
         public FormDangNhap()
         {
             InitializeComponent();
-            this.AcceptButton = btnSignIn;
+
         }
 
         // 2. Hàm kiểm tra dữ liệu đầu vào (Validation)
@@ -106,11 +106,11 @@ namespace LibraryManagement
         {
             if(checkMK.Checked)
             {
-                txtpassword.UseSystemPasswordChar = false;
+                txtpassword.UseSystemPasswordChar = false; // Hiển thị mật khẩu
             }
             else
             {
-                txtpassword.UseSystemPasswordChar = true;
+                txtpassword.UseSystemPasswordChar = true; // Ẩn mật khẩu
             }
         }
     }
