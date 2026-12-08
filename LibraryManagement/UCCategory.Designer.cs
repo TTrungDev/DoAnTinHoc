@@ -28,6 +28,10 @@ namespace LibraryManagement
             btnDelete = new Button();
             dgvCategory = new DataGridView();
             lblCount = new Label();
+            label1 = new Label();
+            label2 = new Label();
+            txtCategoryName = new TextBox();
+            txtDescription = new TextBox();
             pnlList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCategory).BeginInit();
             SuspendLayout();
@@ -47,6 +51,10 @@ namespace LibraryManagement
             // 
             pnlList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlList.BackColor = Color.FromArgb(255, 252, 250);
+            pnlList.Controls.Add(txtDescription);
+            pnlList.Controls.Add(txtCategoryName);
+            pnlList.Controls.Add(label2);
+            pnlList.Controls.Add(label1);
             pnlList.Controls.Add(lblListTitle);
             pnlList.Controls.Add(txtSearch);
             pnlList.Controls.Add(btnSearch);
@@ -122,7 +130,7 @@ namespace LibraryManagement
             btnAdd.FlatAppearance.BorderSize = 0;
             btnAdd.FlatStyle = FlatStyle.Flat;
             btnAdd.ForeColor = Color.White;
-            btnAdd.Location = new Point(15, 108);
+            btnAdd.Location = new Point(18, 156);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(135, 36);
             btnAdd.TabIndex = 4;
@@ -136,7 +144,7 @@ namespace LibraryManagement
             btnEdit.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
             btnEdit.FlatStyle = FlatStyle.Flat;
             btnEdit.ForeColor = Color.FromArgb(73, 52, 45);
-            btnEdit.Location = new Point(160, 108);
+            btnEdit.Location = new Point(159, 156);
             btnEdit.Name = "btnEdit";
             btnEdit.Size = new Size(135, 36);
             btnEdit.TabIndex = 5;
@@ -150,12 +158,13 @@ namespace LibraryManagement
             btnDelete.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
             btnDelete.FlatStyle = FlatStyle.Flat;
             btnDelete.ForeColor = Color.FromArgb(73, 52, 45);
-            btnDelete.Location = new Point(305, 108);
+            btnDelete.Location = new Point(304, 156);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(135, 36);
             btnDelete.TabIndex = 6;
             btnDelete.Text = "Xóa";
             btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
             // 
             // dgvCategory
             // 
@@ -208,6 +217,48 @@ namespace LibraryManagement
             lblCount.TabIndex = 8;
             lblCount.TextAlign = ContentAlignment.MiddleLeft;
             // 
+            // label1
+            // 
+            label1.Font = new Font("Segoe UI", 10F);
+            label1.ForeColor = Color.FromArgb(73, 52, 45);
+            label1.Location = new Point(15, 93);
+            label1.Name = "label1";
+            label1.Size = new Size(105, 24);
+            label1.TabIndex = 9;
+            label1.Text = "Tên thể loại";
+            label1.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // label2
+            // 
+            label2.Font = new Font("Segoe UI", 10F);
+            label2.ForeColor = Color.FromArgb(73, 52, 45);
+            label2.Location = new Point(383, 93);
+            label2.Name = "label2";
+            label2.Size = new Size(56, 24);
+            label2.TabIndex = 10;
+            label2.Text = "Mô tả";
+            label2.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // txtCategoryName
+            // 
+            txtCategoryName.BackColor = Color.White;
+            txtCategoryName.BorderStyle = BorderStyle.FixedSingle;
+            txtCategoryName.ForeColor = Color.FromArgb(73, 52, 45);
+            txtCategoryName.Location = new Point(18, 120);
+            txtCategoryName.Name = "txtCategoryName";
+            txtCategoryName.Size = new Size(336, 30);
+            txtCategoryName.TabIndex = 11;
+            // 
+            // txtDescription
+            // 
+            txtDescription.BackColor = Color.White;
+            txtDescription.BorderStyle = BorderStyle.FixedSingle;
+            txtDescription.ForeColor = Color.FromArgb(73, 52, 45);
+            txtDescription.Location = new Point(383, 120);
+            txtDescription.Name = "txtDescription";
+            txtDescription.Size = new Size(423, 30);
+            txtDescription.TabIndex = 12;
+            // 
             // UCCategory
             // 
             AutoScaleDimensions = new SizeF(120F, 120F);
@@ -237,5 +288,9 @@ namespace LibraryManagement
         private Button btnDelete = null!;
         private DataGridView dgvCategory = null!;
         private Label lblCount = null!;
+        private Label label1;
+        private Label label2;
+        private TextBox txtCategoryName;
+        private TextBox txtDescription;
     }
 }
