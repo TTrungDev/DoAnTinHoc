@@ -107,19 +107,45 @@ namespace LibraryManagement.DTO
 
         public Book(DataRow row)
         {
-            ID = (int)row["BookID"];
-            Title = row["Title"].ToString() ?? "";
-            CategoryID = (int)row["CategoryID"];
-            AuthorID = (int)row["AuthorID"];
-            PublisherID = (int)row["PublisherID"];
-            PublishYear = (int)row["PublishYear"];
-            Quantity = (int)row["Quantity"];
-            Available = (int)row["Available"];
-            Description = row["Description"].ToString() ?? "";
-            CreatedAt = (DateTime)row["CreatedAt"];
-            CategoryName = row.Table.Columns.Contains("CategoryName") ? (row["CategoryName"].ToString() ?? "") : "";
-            AuthorName = row.Table.Columns.Contains("AuthorName") ? (row["AuthorName"].ToString() ?? "") : "";
-            PublisherName = row.Table.Columns.Contains("PublisherName") ? (row["PublisherName"].ToString() ?? "") : "";
+            //ID = (int)row["BookID"];
+            //Title = row["Title"].ToString() ?? "";
+            //CategoryID = (int)row["CategoryID"];
+            //AuthorID = (int)row["AuthorID"];
+            //PublisherID = (int)row["PublisherID"];
+            //PublishYear = (int)row["PublishYear"];
+            //Quantity = (int)row["Quantity"];
+            //Available = (int)row["Available"];
+            //Description = row["Description"].ToString() ?? "";
+            //CreatedAt = (DateTime)row["CreatedAt"];
+            //CategoryName = row.Table.Columns.Contains("CategoryName") ? (row["CategoryName"].ToString() ?? "") : "";
+            //AuthorName = row.Table.Columns.Contains("AuthorName") ? (row["AuthorName"].ToString() ?? "") : "";
+            //PublisherName = row.Table.Columns.Contains("PublisherName") ? (row["PublisherName"].ToString() ?? "") : "";
+
+            ID = row.Table.Columns.Contains("BookID") ? Convert.ToInt32(row["BookID"]) : 0;
+            Title = row.Table.Columns.Contains("Title") ? row["Title"].ToString() ?? "" : "";
+
+            CategoryID = row.Table.Columns.Contains("CategoryID") && row["CategoryID"] != DBNull.Value
+                ? Convert.ToInt32(row["CategoryID"]) : 0;
+            AuthorID = row.Table.Columns.Contains("AuthorID") && row["AuthorID"] != DBNull.Value
+                ? Convert.ToInt32(row["AuthorID"]) : 0;
+            PublisherID = row.Table.Columns.Contains("PublisherID") && row["PublisherID"] != DBNull.Value
+                ? Convert.ToInt32(row["PublisherID"]) : 0;
+
+            PublishYear = row.Table.Columns.Contains("PublishYear") && row["PublishYear"] != DBNull.Value
+                ? Convert.ToInt32(row["PublishYear"]) : 0;
+            Quantity = row.Table.Columns.Contains("Quantity") && row["Quantity"] != DBNull.Value
+                ? Convert.ToInt32(row["Quantity"]) : 0;
+            Available = row.Table.Columns.Contains("Available") && row["Available"] != DBNull.Value
+                ? Convert.ToInt32(row["Available"]) : 0;
+
+            Description = row.Table.Columns.Contains("Description") ? row["Description"].ToString() ?? "" : "";
+            CreatedAt = row.Table.Columns.Contains("CreatedAt") && row["CreatedAt"] != DBNull.Value
+                ? Convert.ToDateTime(row["CreatedAt"]) : DateTime.MinValue;
+
+            CategoryName = row.Table.Columns.Contains("CategoryName") ? row["CategoryName"].ToString() ?? "" : "";
+            AuthorName = row.Table.Columns.Contains("AuthorName") ? row["AuthorName"].ToString() ?? "" : "";
+            PublisherName = row.Table.Columns.Contains("PublisherName") ? row["PublisherName"].ToString() ?? "" : "";
+
         }
     }
 }
