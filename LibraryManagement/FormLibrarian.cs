@@ -11,7 +11,7 @@ namespace LibraryManagement
             rbtnCategory.Checked = true;
             ucCategory1.BringToFront();
         }
-        private bool isloggedout = false;
+        public bool isloggedout = false;
         private void FormLibrarian_Load(object? sender, EventArgs e)
         {
             if (rbtnCategory.Checked) ucCategory1.BringToFront();
@@ -23,6 +23,7 @@ namespace LibraryManagement
         private void rbtnBook_CheckedChanged(object? sender, EventArgs e)
         {
             if (rbtnBook.Checked) ucBook1.BringToFront();
+            UCBook uCBook = new UCBook();   
         }
         private void rbtnReader_CheckedChanged(object? sender, EventArgs e)
         {

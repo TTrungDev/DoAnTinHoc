@@ -72,6 +72,11 @@ namespace LibraryManagement
                         using(FormLibrarian f = new FormLibrarian())
                         {
                             f.ShowDialog();
+                            if(f.isloggedout)
+                            {   
+                                txtpassword.Clear();
+                                this.Show();
+                            }
                         }
                         // Chuyển đến FormLibrarian
                         break;

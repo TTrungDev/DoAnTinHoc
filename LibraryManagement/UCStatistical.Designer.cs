@@ -14,9 +14,9 @@ namespace LibraryManagement
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             lblTitle = new Label();
             pnlMonthlyChart = new Panel();
             lblMonthly = new Label();
@@ -25,6 +25,7 @@ namespace LibraryManagement
             pnlTopBooks = new Panel();
             lblTop = new Label();
             dgvTopBooks = new DataGridView();
+            label1 = new Label();
             pnlMonthlyChart.SuspendLayout();
             pnlCategoryChart.SuspendLayout();
             pnlTopBooks.SuspendLayout();
@@ -68,9 +69,9 @@ namespace LibraryManagement
             pnlCategoryChart.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pnlCategoryChart.BackColor = Color.FromArgb(255, 252, 250);
             pnlCategoryChart.Controls.Add(lblCategory);
-            pnlCategoryChart.Location = new Point(570, 115);
+            pnlCategoryChart.Location = new Point(561, 115);
             pnlCategoryChart.Name = "pnlCategoryChart";
-            pnlCategoryChart.Size = new Size(382, 295);
+            pnlCategoryChart.Size = new Size(391, 295);
             pnlCategoryChart.TabIndex = 3;
             pnlCategoryChart.Paint += pnlCategoryChart_Paint;
             // 
@@ -112,30 +113,30 @@ namespace LibraryManagement
             dgvTopBooks.AllowUserToAddRows = false;
             dgvTopBooks.AllowUserToDeleteRows = false;
             dgvTopBooks.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(255, 245, 238);
-            dgvTopBooks.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(255, 245, 238);
+            dgvTopBooks.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             dgvTopBooks.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvTopBooks.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTopBooks.BackgroundColor = Color.White;
             dgvTopBooks.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(235, 96, 80);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(235, 96, 80);
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvTopBooks.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle5.ForeColor = Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            dgvTopBooks.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgvTopBooks.ColumnHeadersHeight = 40;
             dgvTopBooks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = SystemColors.Window;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(73, 52, 45);
-            dataGridViewCellStyle3.SelectionBackColor = Color.MistyRose;
-            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(73, 52, 45);
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgvTopBooks.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = SystemColors.Window;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle6.ForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle6.SelectionBackColor = Color.MistyRose;
+            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgvTopBooks.DefaultCellStyle = dataGridViewCellStyle6;
             dgvTopBooks.EnableHeadersVisualStyles = false;
             dgvTopBooks.GridColor = Color.FromArgb(234, 217, 204);
             dgvTopBooks.Location = new Point(15, 48);
@@ -149,6 +150,15 @@ namespace LibraryManagement
             dgvTopBooks.Size = new Size(902, 137);
             dgvTopBooks.TabIndex = 1;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(614, 240);
+            label1.Name = "label1";
+            label1.Size = new Size(191, 23);
+            label1.TabIndex = 5;
+            label1.Text = "chỗ này chừa nằm hả??";
+            // 
             // UCStatistical
             // 
             AutoScaleDimensions = new SizeF(120F, 120F);
@@ -159,6 +169,7 @@ namespace LibraryManagement
             Controls.Add(pnlMonthlyChart);
             Controls.Add(pnlCategoryChart);
             Controls.Add(pnlTopBooks);
+            Controls.Add(label1);
             Font = new Font("Segoe UI", 10F);
             ForeColor = Color.FromArgb(73, 52, 45);
             Name = "UCStatistical";
@@ -168,6 +179,7 @@ namespace LibraryManagement
             pnlTopBooks.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvTopBooks).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
         #endregion
         private Label lblTitle;
@@ -178,5 +190,6 @@ namespace LibraryManagement
         private Panel pnlTopBooks;
         private Label lblTop;
         private DataGridView dgvTopBooks;
+        private Label label1;
     }
 }

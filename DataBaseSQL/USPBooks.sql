@@ -21,13 +21,31 @@ CREATE OR ALTER PROC USP_SearchBooks
 @keyword NVARCHAR(200)
 AS
 BEGIN
-    SELECT * FROM Books 
+    SELECT B.BookID, B.Title, B.PublishYear, B.Quantity, B.Available, B.Description, B.CreatedAt,
+           B.CategoryID, B.AuthorID, B.PublisherID,
+           C.CategoryName, A.AuthorName, P.PublisherName
+    FROM Books B
+    JOIN Categories C ON B.CategoryID = C.CategoryID
+    JOIN Authors A ON B.AuthorID = A.AuthorID
+    JOIN Publishers P ON B.PublisherID = P.PublisherID
     WHERE Title LIKE '%' + @keyword + '%'
 END
 GO
 
---CREATE OR ALTER PROC USP_GetBookById
---@bookId INT
+CREATE OR ALTER PROC USP_GetBookById
+@bookId INT
+AS
+BEGIN
+    SELECT B.BookID, B.Title, B.PublishYear, B.Quantity, B.Available, B.Description, B.CreatedAt,
+           B.CategoryID, B.AuthorID, B.PublisherID,
+           C.CategoryName, A.AuthorName, P.PublisherName
+    FROM Books B
+    JOIN Categories C ON B.CategoryID = C.CategoryID
+    JOIN Authors A ON B.AuthorID = A.AuthorID
+    JOIN Publishers P ON B.PublisherID = P.PublisherID
+    WHERE B.BookID = @bookId
+END
+GO
 
 CREATE OR ALTER PROC USP_AddBook
     @title NVARCHAR(200),
@@ -46,7 +64,7 @@ GO
 CREATE OR ALTER PROC USP_UpdateBook
 @bookId INT,
 @title NVARCHAR(200), @categoryId INT, @authorId INT, @publisherId INT,
-@publishYear INT, @quantity INT, @description NVARCHAR(MAX)
+@publishYear INT, @quantity INT
 AS
 BEGIN
     UPDATE Books
@@ -56,8 +74,7 @@ BEGIN
         AuthorID =@authorId,
         PublisherID =@publisherId,
         PublishYear =@publishYear,
-        Quantity =@quantity,
-        Description = @description
+        Quantity =@quantity
     WHERE BookID = @bookId
 END
 GO

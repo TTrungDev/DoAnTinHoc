@@ -1,4 +1,5 @@
 ﻿using LibraryManagement.DAO;
+using LibraryManagement.DTO;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -20,7 +21,7 @@ namespace LibraryManagement
         private void loadbook()
         {
             dgvBooks.DataSource = BookDAO.Instance.LoadBookList();
-            //formatloadbookgrid();
+            formatloadbookgrid();
         }
         private void formatloadbookgrid()
         {
@@ -101,17 +102,9 @@ namespace LibraryManagement
             }
         }
 
-        private void btnEdit_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnDelete_Click(object sender, EventArgs e)
-        {
-
-        }
         private void loadcomboBoxData()
         {
+
             txtCategory.DataSource = DataProvider.Instance.ExecuteQuery("SELECT CategoryID, CategoryName FROM Categories");
             txtCategory.DisplayMember = "CategoryName";
             txtCategory.ValueMember = "CategoryID";
@@ -135,11 +128,75 @@ namespace LibraryManagement
             txtQuantity.Clear();
             txtTitle.Focus();
         }
-
-        private void txtAuthor_SelectedIndexChanged(object sender, EventArgs e)
+        private void rowEnter(object sender, DataGridViewCellEventArgs e)
         {
-
+            if (e.RowIndex >= 0 && e.RowIndex < dgvBooks.Rows.Count)
+            {
+                DataGridViewRow row = dgvBooks.Rows[e.RowIndex];
+                txtTitle.Text = row.Cells["Title"].Value?.ToString() ?? string.Empty;
+                txtCategory.SelectedValue = row.Cells["CategoryID"].Value ?? DBNull.Value;
+                txtAuthor.SelectedValue = row.Cells["AuthorID"].Value ?? DBNull.Value;
+                txtPublisher.SelectedValue = row.Cells["PublisherID"].Value ?? DBNull.Value;
+                txtPublishYear.Text = row.Cells["PublishYear"].Value?.ToString() ?? string.Empty;
+                txtQuantity.Text = row.Cells["Quantity"].Value?.ToString() ?? string.Empty;
+            }
         }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (dgvBooks.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn sách cần xóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            int bookId = Convert.ToInt32(dgvBooks.CurrentRow.Cells["ID"].Value);
+            Book? book = BookDAO.Instance.GetBookById(bookId);
+            if (MessageBox.Show("Bạn có chắc chắn muốn xóa cuốn sách này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                if (BookDAO.Instance.DeleteBook(bookId))
+                {
+                    MessageBox.Show("Xóa sách thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    loadbook();
+                    clearInput();
+                }
+                else
+                {
+                    MessageBox.Show("Xóa sách thất bại.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            if (dgvBooks.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn sách cần sửa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            Book book = new Book()
+            {
+                ID = Convert.ToInt32(dgvBooks.CurrentRow.Cells["ID"].Value),
+                Title = txtTitle.Text.Trim(),
+                CategoryID = Convert.ToInt32(txtCategory.SelectedValue),
+                AuthorID = Convert.ToInt32(txtAuthor.SelectedValue),
+                PublisherID = Convert.ToInt32(txtPublisher.SelectedValue),
+                PublishYear = int.TryParse(txtPublishYear.Text.Trim(), out int publishYear) ? publishYear : 0,
+                Quantity = int.TryParse(txtQuantity.Text.Trim(), out int quantity) ? quantity : 0
+            };
+            if (MessageBox.Show("Bạn có chắc chắn muốn sửa cuốn sách này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                if (BookDAO.Instance.UpdateBook(book))
+                {
+                    MessageBox.Show("Sửa sách thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    loadbook();
+                    clearInput();
+                }
+                else
+                {
+                    MessageBox.Show("Sửa sách thất bại.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
     }
 }
 //Nam mô A Di Đà Phật, code của con xin được bình an, may mắn, thuận lợi, suôn sẻ, không lỗi lầm, không bug, code chạy mượt mà, không crash, không treo máy, code chạy nhanh như chớp, code chạy ổn định, code chạy êm ru như nhạc du dương, code chạy như gió thổi qua cánh đồng lúa chín vàng ươm, code chạy như dòng sông uốn lượn qua những ngọn núi xanh tươi, code chạy như ánh nắng ban mai chiếu rọi trên cánh đồng hoa rực rỡ sắc màu.

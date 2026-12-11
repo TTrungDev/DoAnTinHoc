@@ -64,8 +64,8 @@ namespace LibraryManagement.DAO
         //Thêm sách (Available ban đầu = Quantity)
         public bool AddBook(string title, int categoryID, int authorID, int publisherID, int publishYear, int quantity)
         {
-            string query = "EXEC USP_AddBook @title , @categoryID , @authorID , @publisherID , @publishYear , @quantity";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] {
+            string query = "EXEC USP_AddBook @title , @categoryID , @authorID , @publisherID , @publishYear , @quantity                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ";
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[]                                                                            {                                   
                  title,
                  categoryID,
                  authorID,
@@ -80,10 +80,9 @@ namespace LibraryManagement.DAO
         
         public bool UpdateBook(Book book)
         {
-            string query = "EXEC USP_UpdateBook @bookId , @title , @authorId , @publisherId , @categoryId , @publishYear , @quantity";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { book.ID, book.Title, book.AuthorID, book.PublisherID, book.CategoryID, book.PublishYear, book.Quantity });
+            string query = "EXEC USP_UpdateBook @bookId , @title , @categoryID , @authorID , @publisherID , @publishYear , @quantity";
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { book.ID, book.Title, book.CategoryID, book.AuthorID, book.PublisherID, book.PublishYear, book.Quantity });
             return result > 0;
-
         }
 
         //Xóa sách; trả false nếu sách đã có trong phiếu mượn

@@ -52,7 +52,7 @@ namespace LibraryManagement
             lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
             lblTitle.Location = new Point(20, 20);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(920, 50);
+            lblTitle.Size = new Size(920, 80);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Quản lý sách";
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
@@ -95,7 +95,6 @@ namespace LibraryManagement
             txtAuthor.Name = "txtAuthor";
             txtAuthor.Size = new Size(290, 31);
             txtAuthor.TabIndex = 15;
-            txtAuthor.SelectedIndexChanged += txtAuthor_SelectedIndexChanged;
             // 
             // txtPublisher
             // 
@@ -124,7 +123,7 @@ namespace LibraryManagement
             label6.Name = "label6";
             label6.Size = new Size(90, 24);
             label6.TabIndex = 11;
-            label6.Text = "số  lượng";
+            label6.Text = "Số lượng";
             label6.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label5
@@ -135,7 +134,7 @@ namespace LibraryManagement
             label5.Name = "label5";
             label5.Size = new Size(72, 24);
             label5.TabIndex = 10;
-            label5.Text = "thể loại";
+            label5.Text = "Thể loại";
             label5.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label4
@@ -146,7 +145,7 @@ namespace LibraryManagement
             label4.Name = "label4";
             label4.Size = new Size(72, 24);
             label4.TabIndex = 8;
-            label4.Text = "tác giả";
+            label4.Text = "Tác giả";
             label4.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // txtPublishYear
@@ -176,9 +175,9 @@ namespace LibraryManagement
             label2.ForeColor = Color.FromArgb(73, 52, 45);
             label2.Location = new Point(8, 95);
             label2.Name = "label2";
-            label2.Size = new Size(140, 24);
+            label2.Size = new Size(135, 24);
             label2.TabIndex = 4;
-            label2.Text = "nhà xuất bản";
+            label2.Text = " Nhà xuất bản";
             label2.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // txtTitle
@@ -195,7 +194,7 @@ namespace LibraryManagement
             // 
             label1.Font = new Font("Segoe UI", 10F);
             label1.ForeColor = Color.FromArgb(73, 52, 45);
-            label1.Location = new Point(8, 35);
+            label1.Location = new Point(13, 35);
             label1.Name = "label1";
             label1.Size = new Size(82, 24);
             label1.TabIndex = 2;
@@ -351,6 +350,7 @@ namespace LibraryManagement
             dgvBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvBooks.Size = new Size(902, 266);
             dgvBooks.TabIndex = 5;
+            dgvBooks.CellClick += rowEnter;
             // 
             // lblCount
             // 
