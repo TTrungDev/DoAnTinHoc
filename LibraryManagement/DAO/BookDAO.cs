@@ -35,10 +35,11 @@ namespace LibraryManagement.DAO
         }
 
         //Tìm/lọc/sắp xếp. criteria: ID | Title | Author | Publisher | Category (rỗng = tìm mọi cột). categoryId null = không lọc. sortBy: Title | PublishYear | Quantity
-        public List<Book> SearchBooks(string title, string criteria, int? categoryId, string sortBy, bool ascending)
+       
+        public List<Book> SearchBooks(string title)
         {
-           string query = "EXEC USP_SearchBooks @title , @criteria , @categoryId , @sortBy , @ascending";
-            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { title, criteria, (object)categoryId ?? DBNull.Value, sortBy, ascending });
+           string query = "EXEC USP_SearchBooks @title";
+            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { title});
             List<Book> books = new List<Book>();
             foreach (DataRow item in data.Rows)
             {

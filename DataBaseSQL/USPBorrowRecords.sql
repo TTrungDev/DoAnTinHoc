@@ -143,3 +143,42 @@ GO
 --    THEN 1 ELSE 0 END;
 --END
 --GO
+
+-- Lập phiếu mượn (bản đơn giản, danh sách sách truyền bằng JSON)
+-- @details dạng: [{"BookID":2,"Quantity":1},{"BookID":5,"Quantity":2}]
+-- Trả về BorrowID mới; vi phạm quy tắc thì THROW
+CREATE OR ALTER PROCEDURE USP_CreateBorrowRecord
+@readerId INT, @issuedBy INT, @borrowDate DATE, @dueDate DATE, @details NVARCHAR(MAX)
+AS
+BEGIN
+    -- Tắt thông báo số dòng bị ảnh hưởng để tăng tốc độ và tránh C# bắt nhầm kết quả
+    --SET NOCOUNT ON; 
+    -- Tự động Rollback nếu có bất kỳ lỗi runtime nào xảy ra
+    --SET XACT_ABORT ON; 
+
+    -- Đọc chuỗi JSON thành một bảng tạm (Table Variable) có 2 cột: BookID và Qty
+    DECLARE @items TABLE (BookID INT PRIMARY KEY, Qty INT);
+    INSERT INTO @items (BookID, Qty)
+    SELECT BookID, Qty
+    FROM OPENJSON(@details) WITH (BookID INT '$.BookID', Qty INT '$.Quantity')
+
+    BEGIN TRANSACTION;
+
+        INSERT INTO BorrowRecords (UserID, IssuedBy, BorrowDate, DueDate)
+        VALUES (@readerId, @issuedBy, @borrowDate, @dueDate);
+
+        -- Lấy BorrowID mới tạo ra để dùng cho chi tiết
+        DECLARE @borrowId INT = SCOPE_IDENTITY();
+
+        INSERT INTO BorrowDetails (BorrowID, BookID, Quantity)
+        SELECT @borrowId, BookID, Qty FROM @items; 
+
+        -- Trừ số lượng sách có sẵn (Available) trong kho
+        UPDATE b 
+        SET b.Available = b.Available - i.Qty
+        FROM Books b JOIN @items i ON i.BookID = b.BookID;
+    COMMIT TRANSACTION;
+    -- Trả về mã phiếu mới cho C# hiển thị
+    SELECT @borrowId;
+END
+GO
