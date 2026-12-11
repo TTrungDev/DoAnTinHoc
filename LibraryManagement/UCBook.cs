@@ -2,6 +2,7 @@
 using System;
 using System.Drawing;
 using System.Windows.Forms;
+using System.Xml.Serialization;
 
 namespace LibraryManagement
 {
@@ -14,15 +15,12 @@ namespace LibraryManagement
         {
             InitializeComponent();
             loadbook();
-        }
-        private void label2_Click(object sender, EventArgs e)
-        {
-
+            loadcomboBoxData();
         }
         private void loadbook()
         {
             dgvBooks.DataSource = BookDAO.Instance.LoadBookList();
-            formatloadbookgrid();
+            //formatloadbookgrid();
         }
         private void formatloadbookgrid()
         {
@@ -58,6 +56,89 @@ namespace LibraryManagement
             txtSearch.Clear();
             txtSearch.Focus();
             loadbook();
+            loadcomboBoxData();
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string title = txtTitle.Text.Trim();
+                if (string.IsNullOrEmpty(title) || txtCategory.SelectedValue == null || txtAuthor.SelectedValue == null || txtPublisher.SelectedValue == null)
+                {
+                    MessageBox.Show("Vui lòng điền đầy đủ thông tin sách.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                if (!int.TryParse(txtPublishYear.Text.Trim(), out int publishYear))
+                {
+                    MessageBox.Show("Năm xuất bản phải là một số nguyên.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                if (!int.TryParse(txtQuantity.Text.Trim(), out int quantity))
+                {
+                    MessageBox.Show("Số lượng phải là một số nguyên.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                int categoryID = Convert.ToInt32(txtCategory.SelectedValue);
+                int authorID = Convert.ToInt32(txtAuthor.SelectedValue);
+                int publisherID = Convert.ToInt32(txtPublisher.SelectedValue);
+                if (BookDAO.Instance.AddBook(title, categoryID, authorID, publisherID, publishYear, quantity))
+                {
+                    MessageBox.Show("Thêm sách thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    loadbook();
+                    loadcomboBoxData();
+                    clearInput();
+                }
+                else
+                {
+                    MessageBox.Show("Thêm sách thất bại.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show("Lỗi thêm sách:" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+
+        }
+        private void loadcomboBoxData()
+        {
+            txtCategory.DataSource = DataProvider.Instance.ExecuteQuery("SELECT CategoryID, CategoryName FROM Categories");
+            txtCategory.DisplayMember = "CategoryName";
+            txtCategory.ValueMember = "CategoryID";
+
+            txtAuthor.DataSource = DataProvider.Instance.ExecuteQuery("SELECT AuthorID, AuthorName FROM Authors");
+            txtAuthor.DisplayMember = "AuthorName";
+            txtAuthor.ValueMember = "AuthorID";
+
+            txtPublisher.DataSource = DataProvider.Instance.ExecuteQuery("SELECT PublisherID, PublisherName FROM Publishers");
+            txtPublisher.DisplayMember = "PublisherName";
+            txtPublisher.ValueMember = "PublisherID";
+        }
+        private void clearInput()
+        {
+            txtSearch.Clear();
+            txtTitle.Clear();
+            if (txtCategory.Items.Count > 0) txtCategory.SelectedIndex = 0;
+            if (txtAuthor.Items.Count > 0) txtAuthor.SelectedIndex = 0;
+            if (txtPublisher.Items.Count > 0) txtPublisher.SelectedIndex = 0;
+            txtPublishYear.Clear();
+            txtQuantity.Clear();
+            txtTitle.Focus();
+        }
+
+        private void txtAuthor_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

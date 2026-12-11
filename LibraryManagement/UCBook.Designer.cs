@@ -19,15 +19,15 @@ namespace LibraryManagement
             DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             lblTitle = new Label();
             pnlCard1 = new Panel();
+            txtCategory = new ComboBox();
+            txtAuthor = new ComboBox();
+            txtPublisher = new ComboBox();
             txtQuantity = new TextBox();
-            txtCategory = new TextBox();
             label6 = new Label();
             label5 = new Label();
-            txtAuthorID = new TextBox();
             label4 = new Label();
             txtPublishYear = new TextBox();
             label3 = new Label();
-            txtPublisherID = new TextBox();
             label2 = new Label();
             txtTitle = new TextBox();
             label1 = new Label();
@@ -40,12 +40,6 @@ namespace LibraryManagement
             btnEdit = new Button();
             btnDelete = new Button();
             dgvBooks = new DataGridView();
-            colBookID = new DataGridViewTextBoxColumn();
-            colBookName = new DataGridViewTextBoxColumn();
-            colAuthor = new DataGridViewTextBoxColumn();
-            colCategory = new DataGridViewTextBoxColumn();
-            colQuantity = new DataGridViewTextBoxColumn();
-            colStatus = new DataGridViewTextBoxColumn();
             lblCount = new Label();
             pnlCard1.SuspendLayout();
             pnlBooksList.SuspendLayout();
@@ -66,15 +60,15 @@ namespace LibraryManagement
             // pnlCard1
             // 
             pnlCard1.BackColor = Color.FromArgb(255, 252, 250);
-            pnlCard1.Controls.Add(txtQuantity);
             pnlCard1.Controls.Add(txtCategory);
+            pnlCard1.Controls.Add(txtAuthor);
+            pnlCard1.Controls.Add(txtPublisher);
+            pnlCard1.Controls.Add(txtQuantity);
             pnlCard1.Controls.Add(label6);
             pnlCard1.Controls.Add(label5);
-            pnlCard1.Controls.Add(txtAuthorID);
             pnlCard1.Controls.Add(label4);
             pnlCard1.Controls.Add(txtPublishYear);
             pnlCard1.Controls.Add(label3);
-            pnlCard1.Controls.Add(txtPublisherID);
             pnlCard1.Controls.Add(label2);
             pnlCard1.Controls.Add(txtTitle);
             pnlCard1.Controls.Add(label1);
@@ -83,6 +77,34 @@ namespace LibraryManagement
             pnlCard1.Name = "pnlCard1";
             pnlCard1.Size = new Size(932, 160);
             pnlCard1.TabIndex = 2;
+            // 
+            // txtCategory
+            // 
+            txtCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+            txtCategory.FormattingEnabled = true;
+            txtCategory.Location = new Point(628, 62);
+            txtCategory.Name = "txtCategory";
+            txtCategory.Size = new Size(292, 31);
+            txtCategory.TabIndex = 16;
+            // 
+            // txtAuthor
+            // 
+            txtAuthor.DropDownStyle = ComboBoxStyle.DropDownList;
+            txtAuthor.FormattingEnabled = true;
+            txtAuthor.Location = new Point(319, 122);
+            txtAuthor.Name = "txtAuthor";
+            txtAuthor.Size = new Size(290, 31);
+            txtAuthor.TabIndex = 15;
+            txtAuthor.SelectedIndexChanged += txtAuthor_SelectedIndexChanged;
+            // 
+            // txtPublisher
+            // 
+            txtPublisher.DropDownStyle = ComboBoxStyle.DropDownList;
+            txtPublisher.FormattingEnabled = true;
+            txtPublisher.Location = new Point(13, 122);
+            txtPublisher.Name = "txtPublisher";
+            txtPublisher.Size = new Size(273, 31);
+            txtPublisher.TabIndex = 14;
             // 
             // txtQuantity
             // 
@@ -93,16 +115,6 @@ namespace LibraryManagement
             txtQuantity.Name = "txtQuantity";
             txtQuantity.Size = new Size(290, 30);
             txtQuantity.TabIndex = 13;
-            // 
-            // txtCategory
-            // 
-            txtCategory.BackColor = Color.White;
-            txtCategory.BorderStyle = BorderStyle.FixedSingle;
-            txtCategory.ForeColor = Color.FromArgb(73, 52, 45);
-            txtCategory.Location = new Point(628, 62);
-            txtCategory.Name = "txtCategory";
-            txtCategory.Size = new Size(290, 30);
-            txtCategory.TabIndex = 12;
             // 
             // label6
             // 
@@ -125,16 +137,6 @@ namespace LibraryManagement
             label5.TabIndex = 10;
             label5.Text = "thể loại";
             label5.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // txtAuthorID
-            // 
-            txtAuthorID.BackColor = Color.White;
-            txtAuthorID.BorderStyle = BorderStyle.FixedSingle;
-            txtAuthorID.ForeColor = Color.FromArgb(73, 52, 45);
-            txtAuthorID.Location = new Point(319, 122);
-            txtAuthorID.Name = "txtAuthorID";
-            txtAuthorID.Size = new Size(290, 30);
-            txtAuthorID.TabIndex = 9;
             // 
             // label4
             // 
@@ -168,16 +170,6 @@ namespace LibraryManagement
             label3.Text = "Năm xuất bản";
             label3.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // txtPublisherID
-            // 
-            txtPublisherID.BackColor = Color.White;
-            txtPublisherID.BorderStyle = BorderStyle.FixedSingle;
-            txtPublisherID.ForeColor = Color.FromArgb(73, 52, 45);
-            txtPublisherID.Location = new Point(13, 122);
-            txtPublisherID.Name = "txtPublisherID";
-            txtPublisherID.Size = new Size(273, 30);
-            txtPublisherID.TabIndex = 5;
-            // 
             // label2
             // 
             label2.Font = new Font("Segoe UI", 10F);
@@ -186,9 +178,8 @@ namespace LibraryManagement
             label2.Name = "label2";
             label2.Size = new Size(140, 24);
             label2.TabIndex = 4;
-            label2.Text = "Mã nhà xuất bản";
+            label2.Text = "nhà xuất bản";
             label2.TextAlign = ContentAlignment.MiddleLeft;
-            label2.Click += label2_Click;
             // 
             // txtTitle
             // 
@@ -239,6 +230,20 @@ namespace LibraryManagement
             pnlBooksList.Size = new Size(932, 356);
             pnlBooksList.TabIndex = 5;
             // 
+            // btnRefresh
+            // 
+            btnRefresh.BackColor = Color.FromArgb(235, 96, 80);
+            btnRefresh.FlatAppearance.BorderSize = 0;
+            btnRefresh.FlatStyle = FlatStyle.Flat;
+            btnRefresh.ForeColor = Color.White;
+            btnRefresh.Location = new Point(465, 16);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(90, 36);
+            btnRefresh.TabIndex = 28;
+            btnRefresh.Text = "Làm mới";
+            btnRefresh.UseVisualStyleBackColor = false;
+            btnRefresh.Click += btnRefresh_Click_1;
+            // 
             // txtSearch
             // 
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
@@ -266,7 +271,6 @@ namespace LibraryManagement
             // btnAdd
             // 
             btnAdd.BackColor = Color.FromArgb(235, 96, 80);
-            btnAdd.Enabled = false;
             btnAdd.FlatAppearance.BorderSize = 0;
             btnAdd.FlatStyle = FlatStyle.Flat;
             btnAdd.ForeColor = Color.White;
@@ -276,11 +280,11 @@ namespace LibraryManagement
             btnAdd.TabIndex = 2;
             btnAdd.Text = "Thêm";
             btnAdd.UseVisualStyleBackColor = false;
+            btnAdd.Click += btnAdd_Click;
             // 
             // btnEdit
             // 
             btnEdit.BackColor = Color.FromArgb(235, 96, 80);
-            btnEdit.Enabled = false;
             btnEdit.FlatAppearance.BorderSize = 0;
             btnEdit.FlatStyle = FlatStyle.Flat;
             btnEdit.ForeColor = Color.White;
@@ -290,11 +294,11 @@ namespace LibraryManagement
             btnEdit.TabIndex = 3;
             btnEdit.Text = "Sửa";
             btnEdit.UseVisualStyleBackColor = false;
+            btnEdit.Click += btnEdit_Click;
             // 
             // btnDelete
             // 
             btnDelete.BackColor = Color.FromArgb(235, 96, 80);
-            btnDelete.Enabled = false;
             btnDelete.FlatAppearance.BorderSize = 0;
             btnDelete.FlatStyle = FlatStyle.Flat;
             btnDelete.ForeColor = Color.White;
@@ -304,6 +308,7 @@ namespace LibraryManagement
             btnDelete.TabIndex = 4;
             btnDelete.Text = "Xóa";
             btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
             // 
             // dgvBooks
             // 
@@ -324,10 +329,8 @@ namespace LibraryManagement
             dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
             dgvBooks.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
-            dgvBooks.AutoGenerateColumns = false;
             dgvBooks.ColumnHeadersHeight = 40;
             dgvBooks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvBooks.Columns.AddRange(new DataGridViewColumn[] { colBookID, colBookName, colAuthor, colCategory, colQuantity, colStatus });
             dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle6.BackColor = SystemColors.Window;
             dataGridViewCellStyle6.Font = new Font("Segoe UI", 10F);
@@ -349,60 +352,6 @@ namespace LibraryManagement
             dgvBooks.Size = new Size(902, 266);
             dgvBooks.TabIndex = 5;
             // 
-            // colBookID
-            // 
-            colBookID.DataPropertyName = "ID";
-            colBookID.FillWeight = 65F;
-            colBookID.HeaderText = "Mã sách";
-            colBookID.MinimumWidth = 6;
-            colBookID.Name = "colBookID";
-            colBookID.ReadOnly = true;
-            // 
-            // colBookName
-            // 
-            colBookName.DataPropertyName = "Title";
-            colBookName.FillWeight = 170F;
-            colBookName.HeaderText = "Tên sách";
-            colBookName.MinimumWidth = 6;
-            colBookName.Name = "colBookName";
-            colBookName.ReadOnly = true;
-            // 
-            // colAuthor
-            // 
-            colAuthor.DataPropertyName = "AuthorName";
-            colAuthor.FillWeight = 115F;
-            colAuthor.HeaderText = "Tác giả";
-            colAuthor.MinimumWidth = 6;
-            colAuthor.Name = "colAuthor";
-            colAuthor.ReadOnly = true;
-            // 
-            // colCategory
-            // 
-            colCategory.DataPropertyName = "CategoryName";
-            colCategory.FillWeight = 95F;
-            colCategory.HeaderText = "Thể loại";
-            colCategory.MinimumWidth = 6;
-            colCategory.Name = "colCategory";
-            colCategory.ReadOnly = true;
-            // 
-            // colQuantity
-            // 
-            colQuantity.DataPropertyName = "Quantity";
-            colQuantity.FillWeight = 65F;
-            colQuantity.HeaderText = "Số lượng";
-            colQuantity.MinimumWidth = 6;
-            colQuantity.Name = "colQuantity";
-            colQuantity.ReadOnly = true;
-            // 
-            // colStatus
-            // 
-            colStatus.DataPropertyName = "Available";
-            colStatus.FillWeight = 95F;
-            colStatus.HeaderText = "Tình trạng";
-            colStatus.MinimumWidth = 6;
-            colStatus.Name = "colStatus";
-            colStatus.ReadOnly = true;
-            // 
             // lblCount
             // 
             lblCount.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -413,21 +362,6 @@ namespace LibraryManagement
             lblCount.Size = new Size(880, 28);
             lblCount.TabIndex = 6;
             lblCount.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // btnRefresh
-            // 
-            btnRefresh.BackColor = Color.FromArgb(235, 96, 80);
-            btnRefresh.Enabled = false;
-            btnRefresh.FlatAppearance.BorderSize = 0;
-            btnRefresh.FlatStyle = FlatStyle.Flat;
-            btnRefresh.ForeColor = Color.White;
-            btnRefresh.Location = new Point(465, 16);
-            btnRefresh.Name = "btnRefresh";
-            btnRefresh.Size = new Size(90, 36);
-            btnRefresh.TabIndex = 28;
-            btnRefresh.Text = "Làm mới";
-            btnRefresh.UseVisualStyleBackColor = false;
-            btnRefresh.Click += btnRefresh_Click_1;
             // 
             // UCBook
             // 
@@ -475,11 +409,8 @@ namespace LibraryManagement
         private TextBox txtPublishYear;
         private Label label3;
         private TextBox txtQuantity;
-        private TextBox txtCategory;
         private Label label6;
         private TextBox txtTitle;
-        private TextBox txtAuthorID;
-        private TextBox txtPublisherID;
         
 
         private TextBox txtFullName;
@@ -487,5 +418,8 @@ namespace LibraryManagement
         private TextBox txtAddress;
         private TextBox txtPhone;
         private Button btnRefresh;
+        private ComboBox txtCategory;
+        private ComboBox txtAuthor;
+        private ComboBox txtPublisher;
     }
 }

@@ -96,7 +96,7 @@ namespace LibraryManagement.DAO
         }
 
         //Kiểm tra trùng email (bỏ qua chính độc giả đang sửa)
-                        public bool IsEmailExists(string email, int? excludeReaderId = null)
+        public bool IsEmailExists(string email, int? excludeReaderId = null)
         {
            string query = "EXEC USP_IsEmailExists @email , @excludeReaderId";
             DataTable result = DataProvider.Instance.ExecuteQuery(query, new object[] { email, excludeReaderId });

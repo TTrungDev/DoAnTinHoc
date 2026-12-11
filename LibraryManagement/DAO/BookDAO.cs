@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Security.Policy;
 
 namespace LibraryManagement.DAO
 {
@@ -61,10 +62,17 @@ namespace LibraryManagement.DAO
         }
 
         //Thêm sách (Available ban đầu = Quantity)
-        public bool AddBook(Book book)
+        public bool AddBook(string title, int categoryID, int authorID, int publisherID, int publishYear, int quantity)
         {
-            string query = "EXEC USP_AddBook @title , @authorId , @publisherId , @categoryId , @publishYear , @quantity";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { book.Title, book.AuthorID, book.PublisherID, book.CategoryID, book.PublishYear, book.Quantity });
+            string query = "EXEC USP_AddBook @title , @categoryID , @authorID , @publisherID , @publishYear , @quantity";
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] {
+                 title,
+                 categoryID,
+                 authorID,
+                 publisherID,
+                 publishYear,
+                 quantity
+            });
             return result > 0;
         }
 
