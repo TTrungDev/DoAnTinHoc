@@ -44,6 +44,7 @@ namespace LibraryManagement
             // 
             // pnlMonthlyChart
             // 
+            pnlMonthlyChart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlMonthlyChart.BackColor = Color.FromArgb(255, 252, 250);
             pnlMonthlyChart.Controls.Add(lblMonthly);
             pnlMonthlyChart.Location = new Point(20, 115);
@@ -68,9 +69,9 @@ namespace LibraryManagement
             pnlCategoryChart.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pnlCategoryChart.BackColor = Color.FromArgb(255, 252, 250);
             pnlCategoryChart.Controls.Add(lblCategory);
-            pnlCategoryChart.Location = new Point(570, 115);
+            pnlCategoryChart.Location = new Point(561, 115);
             pnlCategoryChart.Name = "pnlCategoryChart";
-            pnlCategoryChart.Size = new Size(382, 295);
+            pnlCategoryChart.Size = new Size(391, 295);
             pnlCategoryChart.TabIndex = 3;
             pnlCategoryChart.Paint += pnlCategoryChart_Paint;
             // 

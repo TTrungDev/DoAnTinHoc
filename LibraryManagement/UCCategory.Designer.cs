@@ -19,6 +19,10 @@ namespace LibraryManagement
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             lblTitle = new Label();
             pnlList = new Panel();
+            txtDescription = new TextBox();
+            txtCategoryName = new TextBox();
+            label2 = new Label();
+            label1 = new Label();
             lblListTitle = new Label();
             txtSearch = new TextBox();
             btnSearch = new Button();
@@ -28,13 +32,6 @@ namespace LibraryManagement
             btnDelete = new Button();
             dgvCategory = new DataGridView();
             lblCount = new Label();
-            label1 = new Label();
-            label2 = new Label();
-            txtCategoryName = new TextBox();
-            txtDescription = new TextBox();
-            colCategoryID = new DataGridViewTextBoxColumn();
-            colCategoryName = new DataGridViewTextBoxColumn();
-            colDescription = new DataGridViewTextBoxColumn();
             pnlList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCategory).BeginInit();
             SuspendLayout();
@@ -72,6 +69,48 @@ namespace LibraryManagement
             pnlList.Size = new Size(932, 515);
             pnlList.TabIndex = 2;
             // 
+            // txtDescription
+            // 
+            txtDescription.BackColor = Color.White;
+            txtDescription.BorderStyle = BorderStyle.FixedSingle;
+            txtDescription.ForeColor = Color.FromArgb(73, 52, 45);
+            txtDescription.Location = new Point(383, 120);
+            txtDescription.Name = "txtDescription";
+            txtDescription.Size = new Size(423, 30);
+            txtDescription.TabIndex = 12;
+            // 
+            // txtCategoryName
+            // 
+            txtCategoryName.BackColor = Color.White;
+            txtCategoryName.BorderStyle = BorderStyle.FixedSingle;
+            txtCategoryName.ForeColor = Color.FromArgb(73, 52, 45);
+            txtCategoryName.Location = new Point(18, 120);
+            txtCategoryName.Name = "txtCategoryName";
+            txtCategoryName.Size = new Size(336, 30);
+            txtCategoryName.TabIndex = 11;
+            // 
+            // label2
+            // 
+            label2.Font = new Font("Segoe UI", 10F);
+            label2.ForeColor = Color.FromArgb(73, 52, 45);
+            label2.Location = new Point(383, 93);
+            label2.Name = "label2";
+            label2.Size = new Size(56, 24);
+            label2.TabIndex = 10;
+            label2.Text = "Mô tả";
+            label2.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // label1
+            // 
+            label1.Font = new Font("Segoe UI", 10F);
+            label1.ForeColor = Color.FromArgb(73, 52, 45);
+            label1.Location = new Point(15, 93);
+            label1.Name = "label1";
+            label1.Size = new Size(105, 24);
+            label1.TabIndex = 9;
+            label1.Text = "Tên thể loại";
+            label1.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // lblListTitle
             // 
             lblListTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
@@ -89,10 +128,10 @@ namespace LibraryManagement
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
             txtSearch.Font = new Font("Segoe UI", 10F);
             txtSearch.ForeColor = Color.FromArgb(73, 52, 45);
-            txtSearch.Location = new Point(15, 60);
+            txtSearch.Location = new Point(18, 60);
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Nhập từ khóa...";
-            txtSearch.Size = new Size(490, 30);
+            txtSearch.Size = new Size(487, 30);
             txtSearch.TabIndex = 1;
             // 
             // btnSearch
@@ -113,6 +152,7 @@ namespace LibraryManagement
             // 
             // btnRefresh
             // 
+            btnRefresh.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnRefresh.BackColor = Color.FromArgb(255, 252, 250);
             btnRefresh.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
             btnRefresh.FlatStyle = FlatStyle.Flat;
@@ -128,7 +168,6 @@ namespace LibraryManagement
             // btnAdd
             // 
             btnAdd.BackColor = Color.FromArgb(235, 96, 80);
-            btnAdd.Enabled = false;
             btnAdd.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
             btnAdd.FlatAppearance.BorderSize = 0;
             btnAdd.FlatStyle = FlatStyle.Flat;
@@ -139,11 +178,11 @@ namespace LibraryManagement
             btnAdd.TabIndex = 4;
             btnAdd.Text = "Thêm thể loại";
             btnAdd.UseVisualStyleBackColor = false;
+            btnAdd.Click += btnAdd_Click;
             // 
             // btnEdit
             // 
             btnEdit.BackColor = Color.FromArgb(255, 252, 250);
-            btnEdit.Enabled = false;
             btnEdit.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
             btnEdit.FlatStyle = FlatStyle.Flat;
             btnEdit.ForeColor = Color.FromArgb(73, 52, 45);
@@ -153,11 +192,11 @@ namespace LibraryManagement
             btnEdit.TabIndex = 5;
             btnEdit.Text = "Sửa";
             btnEdit.UseVisualStyleBackColor = false;
+            btnEdit.Click += btnEdit_Click;
             // 
             // btnDelete
             // 
             btnDelete.BackColor = Color.FromArgb(255, 252, 250);
-            btnDelete.Enabled = false;
             btnDelete.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
             btnDelete.FlatStyle = FlatStyle.Flat;
             btnDelete.ForeColor = Color.FromArgb(73, 52, 45);
@@ -187,10 +226,8 @@ namespace LibraryManagement
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvCategory.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            dgvCategory.AutoGenerateColumns = false;
             dgvCategory.ColumnHeadersHeight = 38;
             dgvCategory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvCategory.Columns.AddRange(new DataGridViewColumn[] { colCategoryID, colCategoryName, colDescription });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -201,7 +238,7 @@ namespace LibraryManagement
             dgvCategory.DefaultCellStyle = dataGridViewCellStyle3;
             dgvCategory.EnableHeadersVisualStyles = false;
             dgvCategory.GridColor = Color.FromArgb(234, 217, 204);
-            dgvCategory.Location = new Point(15, 198);
+            dgvCategory.Location = new Point(18, 198);
             dgvCategory.MultiSelect = false;
             dgvCategory.Name = "dgvCategory";
             dgvCategory.ReadOnly = true;
@@ -209,35 +246,9 @@ namespace LibraryManagement
             dgvCategory.RowHeadersWidth = 51;
             dgvCategory.RowTemplate.Height = 35;
             dgvCategory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCategory.Size = new Size(902, 262);
+            dgvCategory.Size = new Size(902, 229);
             dgvCategory.TabIndex = 7;
-            // 
-            // colCategoryID
-            // 
-            colCategoryID.DataPropertyName = "ID";
-            colCategoryID.HeaderText = "Mã thể loại";
-            colCategoryID.MinimumWidth = 6;
-            colCategoryID.Name = "colCategoryID";
-            colCategoryID.ReadOnly = true;
-            colCategoryID.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colCategoryName
-            // 
-            colCategoryName.DataPropertyName = "Name";
-            colCategoryName.HeaderText = "Tên thể loại";
-            colCategoryName.MinimumWidth = 6;
-            colCategoryName.Name = "colCategoryName";
-            colCategoryName.ReadOnly = true;
-            colCategoryName.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colDescription
-            // 
-            colDescription.DataPropertyName = "Description";
-            colDescription.HeaderText = "Mô tả";
-            colDescription.MinimumWidth = 6;
-            colDescription.Name = "colDescription";
-            colDescription.ReadOnly = true;
-            colDescription.SortMode = DataGridViewColumnSortMode.NotSortable;
+            dgvCategory.CellClick += rowEnter;
             // 
             // lblCount
             // 
@@ -248,48 +259,6 @@ namespace LibraryManagement
             lblCount.Size = new Size(900, 32);
             lblCount.TabIndex = 8;
             lblCount.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // label1
-            // 
-            label1.Font = new Font("Segoe UI", 10F);
-            label1.ForeColor = Color.FromArgb(73, 52, 45);
-            label1.Location = new Point(15, 93);
-            label1.Name = "label1";
-            label1.Size = new Size(105, 24);
-            label1.TabIndex = 9;
-            label1.Text = "Tên thể loại";
-            label1.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // label2
-            // 
-            label2.Font = new Font("Segoe UI", 10F);
-            label2.ForeColor = Color.FromArgb(73, 52, 45);
-            label2.Location = new Point(383, 93);
-            label2.Name = "label2";
-            label2.Size = new Size(56, 24);
-            label2.TabIndex = 10;
-            label2.Text = "Mô tả";
-            label2.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // txtCategoryName
-            // 
-            txtCategoryName.BackColor = Color.White;
-            txtCategoryName.BorderStyle = BorderStyle.FixedSingle;
-            txtCategoryName.ForeColor = Color.FromArgb(73, 52, 45);
-            txtCategoryName.Location = new Point(18, 120);
-            txtCategoryName.Name = "txtCategoryName";
-            txtCategoryName.Size = new Size(336, 30);
-            txtCategoryName.TabIndex = 11;
-            // 
-            // txtDescription
-            // 
-            txtDescription.BackColor = Color.White;
-            txtDescription.BorderStyle = BorderStyle.FixedSingle;
-            txtDescription.ForeColor = Color.FromArgb(73, 52, 45);
-            txtDescription.Location = new Point(383, 120);
-            txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(423, 30);
-            txtDescription.TabIndex = 12;
             // 
             // UCCategory
             // 

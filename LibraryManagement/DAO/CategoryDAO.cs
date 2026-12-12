@@ -62,16 +62,16 @@ namespace LibraryManagement.DAO
         //Thêm thể loại
         public bool AddCategory(Category category)
         {
-            string query = "EXEC USP_AddCategory @name , @ID";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { category.Name, category.ID });
+            string query = "EXEC USP_AddCategory @name , @description";
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { category.Name, category.Description });
             return result > 0;
         }
 
         //Sửa thể loại theo category.ID
         public bool UpdateCategory(Category category)
         {
-            string query = "EXEC USP_UpdateCategory @name , @ID";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { category.Name, category.ID });
+            string query = "EXEC USP_UpdateCategory @categoryID , @name , @description ";
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { category.ID, category.Name, category.Description });
             return result > 0;
         }
 

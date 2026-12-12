@@ -12,7 +12,7 @@ namespace LibraryManagement
             ucHome1.BringToFront();
         }
 
-        private bool isloggedout = false;
+        public bool isloggedout = false;
 
         private void rdoNavHome_CheckedChanged(object? sender, EventArgs e)
         {
