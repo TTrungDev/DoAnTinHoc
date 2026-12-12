@@ -322,7 +322,9 @@ namespace LibraryManagement
             Controls.Add(txtEmail);
             Controls.Add(txtUserName);
             Controls.Add(label1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(3, 4, 3, 4);
+            MaximizeBox = false;
             Name = "FormDangKy";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FormDangKy";

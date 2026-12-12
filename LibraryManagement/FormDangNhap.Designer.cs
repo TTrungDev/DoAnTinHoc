@@ -1,4 +1,4 @@
-﻿namespace LibraryManagement
+namespace LibraryManagement
 {
     partial class FormDangNhap
     {
@@ -28,10 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormDangNhap));
             label1 = new Label();
             txtusername = new TextBox();
             txtpassword = new TextBox();
-            chkRemember = new CheckBox();
+            checkMK = new CheckBox();
             btnSignIn = new Button();
             btnSignUp = new Button();
             label2 = new Label();
@@ -40,7 +41,10 @@
             panel1 = new Panel();
             lblSlogan = new Label();
             lblBrand = new Label();
+            label5 = new Label();
+            pictureBox1 = new PictureBox();
             panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -53,7 +57,6 @@
             label1.Size = new Size(175, 36);
             label1.TabIndex = 0;
             label1.Text = "Đăng Nhập";
-            label1.Click += label1_Click;
             // 
             // txtusername
             // 
@@ -65,7 +68,6 @@
             txtusername.PlaceholderText = "Nhập tên đăng nhập";
             txtusername.Size = new Size(273, 22);
             txtusername.TabIndex = 1;
-            txtusername.TextChanged += txtusername_TextChanged;
             // 
             // txtpassword
             // 
@@ -79,22 +81,23 @@
             txtpassword.TabIndex = 2;
             txtpassword.UseSystemPasswordChar = true;
             // 
-            // chkRemember
+            // checkMK
             // 
-            chkRemember.AutoSize = true;
-            chkRemember.Location = new Point(417, 227);
-            chkRemember.Margin = new Padding(3, 4, 3, 4);
-            chkRemember.Name = "chkRemember";
-            chkRemember.Size = new Size(146, 24);
-            chkRemember.TabIndex = 3;
-            chkRemember.Text = "ghi nhớ mật khẩu";
-            chkRemember.UseVisualStyleBackColor = true;
+            checkMK.AutoSize = true;
+            checkMK.Location = new Point(417, 215);
+            checkMK.Margin = new Padding(3, 4, 3, 4);
+            checkMK.Name = "checkMK";
+            checkMK.Size = new Size(145, 24);
+            checkMK.TabIndex = 3;
+            checkMK.Text = "hiển thị mật khẩu";
+            checkMK.UseVisualStyleBackColor = true;
+            checkMK.CheckedChanged += checkMK_CheckedChanged;
             // 
             // btnSignIn
             // 
             btnSignIn.BackColor = Color.LightCoral;
             btnSignIn.ForeColor = SystemColors.ButtonHighlight;
-            btnSignIn.Location = new Point(417, 265);
+            btnSignIn.Location = new Point(417, 280);
             btnSignIn.Margin = new Padding(3, 4, 3, 4);
             btnSignIn.Name = "btnSignIn";
             btnSignIn.Size = new Size(273, 35);
@@ -107,7 +110,7 @@
             // 
             btnSignUp.BackColor = Color.LightCoral;
             btnSignUp.ForeColor = SystemColors.ButtonHighlight;
-            btnSignUp.Location = new Point(417, 320);
+            btnSignUp.Location = new Point(417, 345);
             btnSignUp.Margin = new Padding(3, 4, 3, 4);
             btnSignUp.Name = "btnSignUp";
             btnSignUp.Size = new Size(273, 38);
@@ -128,7 +131,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Arial", 7.8F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            label3.Location = new Point(417, 75);
+            label3.Location = new Point(417, 76);
             label3.Name = "label3";
             label3.Size = new Size(101, 16);
             label3.TabIndex = 9;
@@ -147,6 +150,7 @@
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(228, 96, 90);
+            panel1.Controls.Add(label5);
             panel1.Controls.Add(lblSlogan);
             panel1.Controls.Add(lblBrand);
             panel1.Dock = DockStyle.Left;
@@ -170,26 +174,50 @@
             // 
             lblBrand.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblBrand.ForeColor = Color.White;
-            lblBrand.Location = new Point(55, 125);
+            lblBrand.Location = new Point(41, 125);
             lblBrand.Name = "lblBrand";
             lblBrand.Size = new Size(287, 116);
             lblBrand.TabIndex = 0;
             lblBrand.Text = "HỆ THỐNG QUẢN LÝ THƯ VIỆN";
             lblBrand.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // label5
+            // 
+            label5.Font = new Font("Segoe UI", 11F);
+            label5.ForeColor = Color.FromArgb(255, 227, 224);
+            label5.Location = new Point(22, 396);
+            label5.Name = "label5";
+            label5.Size = new Size(320, 28);
+            label5.TabIndex = 2;
+            label5.Text = "Kết nối tri thức-Mở lối tương lai";
+            label5.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(724, 21);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(400, 380);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 12;
+            pictureBox1.TabStop = false;
+            // 
             // FormDangNhap
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 248, 241);
-            ClientSize = new Size(802, 433);
+            ClientSize = new Size(1170, 433);
+            Controls.Add(pictureBox1);
             Controls.Add(panel1);
             Controls.Add(label4);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(btnSignUp);
             Controls.Add(btnSignIn);
-            Controls.Add(chkRemember);
+            Controls.Add(checkMK);
             Controls.Add(txtpassword);
             Controls.Add(txtusername);
             Controls.Add(label1);
@@ -200,8 +228,8 @@
             Name = "FormDangNhap";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Bảng Đăng Nhập";
-            Load += Form1_Load;
             panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -212,7 +240,7 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtusername;
         private System.Windows.Forms.TextBox txtpassword;
-        private System.Windows.Forms.CheckBox chkRemember;
+        private System.Windows.Forms.CheckBox checkMK;
         private System.Windows.Forms.Button btnSignIn;
         private System.Windows.Forms.Button btnSignUp;
         private System.Windows.Forms.Label label2;
@@ -221,6 +249,8 @@
         private Panel panel1;
         private Label lblBrand;
         private Label lblSlogan;
+        private Label label5;
+        private PictureBox pictureBox1;
     }
 }
 

@@ -24,20 +24,23 @@ namespace LibraryManagement.DAO
         private AccountDAO() { }
 
         //Đăng nhập: trả về tài khoản (kèm FullName) hoặc null nếu sai tên/mật khẩu
-        public bool Login(string username, string passwordHash)
+        public Account Login(string username, string passwordHash)
         {
-                string query = "EXEC USP_Login @username , @passwordHash";
-
-                DataTable resutl= DataProvider.Instance.ExecuteQuery(query, new object[] { username, passwordHash });
-
-                return resutl.Rows.Count > 0;
+            string query = "EXEC USP_Login @username , @passwordHash";
+            DataTable resutl = DataProvider.Instance.ExecuteQuery(query, new object[] { username, passwordHash });
+            if (resutl.Rows.Count > 0)
+            {
+                return new Account(resutl.Rows[0]);
+            }
+            return null;
         }
+
 
         //Đăng ký độc giả mới: tạo Users + Accounts (Role = Reader) trong 1 transaction
         public bool Register(Reader reader, string username, string passwordHash)
         {
             string query = "EXEC USP_Register @username , @passwordHash , @fullname , @email , @PhoneNumber , @Adress";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { username, passwordHash, reader.FullName, reader.Email, reader.PhoneNumber, reader.Address, reader.Gender });
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { username, passwordHash, reader.FullName, reader.Email, reader.PhoneNumber, reader.Address,  reader.Gender });
             return result > 0;
 
         }
@@ -94,6 +97,17 @@ namespace LibraryManagement.DAO
             string query = "EXEC USP_IsUsernameExists @username";
             DataTable result = DataProvider.Instance.ExecuteQuery(query, new object[] { username });
             return result.Rows.Count > 0;
+        }
+
+        public Account GetAccountByUsername(string username)
+        {
+            string query = "EXEC USP_GetAccountByUsername @username";
+            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { username });
+            if (data.Rows.Count > 0)
+            {
+                return new Account(data.Rows[0]);
+            }
+            return null;
         }
     }
 }

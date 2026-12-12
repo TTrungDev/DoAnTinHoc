@@ -107,16 +107,16 @@ namespace LibraryManagement.DTO
 
         public Book(DataRow row)
         {
-            ID = (int)row["BookID"];
+            ID = Convert.ToInt32(row["BookID"]);
             Title = row["Title"].ToString() ?? "";
-            CategoryID = (int)row["CategoryID"];
-            AuthorID = (int)row["AuthorID"];
-            PublisherID = (int)row["PublisherID"];
-            PublishYear = (int)row["PublishYear"];
-            Quantity = (int)row["Quantity"];
-            Available = (int)row["Available"];
+            CategoryID = Convert.ToInt32(row["CategoryID"]);
+            AuthorID = Convert.ToInt32(row["AuthorID"]);
+            PublisherID = Convert.ToInt32(row["PublisherID"]);
+            PublishYear = Convert.ToInt32(row["PublishYear"]);
+            Quantity = Convert.ToInt32(row["Quantity"]);
+            Available = Convert.ToInt32(row["Available"]);
             Description = row["Description"].ToString() ?? "";
-            CreatedAt = (DateTime)row["CreatedAt"];
+            CreatedAt = Convert.ToDateTime(row["CreatedAt"]);
             CategoryName = row.Table.Columns.Contains("CategoryName") ? (row["CategoryName"].ToString() ?? "") : "";
             AuthorName = row.Table.Columns.Contains("AuthorName") ? (row["AuthorName"].ToString() ?? "") : "";
             PublisherName = row.Table.Columns.Contains("PublisherName") ? (row["PublisherName"].ToString() ?? "") : "";

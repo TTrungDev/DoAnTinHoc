@@ -46,11 +46,11 @@ namespace LibraryManagement.DAO
             return null;
         }
 
-        //Tìm theo tên, SĐT hoặc email (LIKE)
-        public List<Reader> SearchReaders(string fullname)
+        //Tìm theo ID hoặc tên theo keyword (LIKE)
+        public List<Reader> SearchReaders(string keyword)
         {
-            string query = "EXEC USP_SearchReaders @fullname";
-            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { fullname });
+            string query = "EXEC USP_SearchReaders @keyword";
+            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { keyword });
             List<Reader> readers = new List<Reader>();
             foreach (DataRow item in data.Rows)
             {
@@ -96,7 +96,7 @@ namespace LibraryManagement.DAO
         }
 
         //Kiểm tra trùng email (bỏ qua chính độc giả đang sửa)
-                        public bool IsEmailExists(string email, int? excludeReaderId = null)
+        public bool IsEmailExists(string email, int? excludeReaderId = null)
         {
            string query = "EXEC USP_IsEmailExists @email , @excludeReaderId";
             DataTable result = DataProvider.Instance.ExecuteQuery(query, new object[] { email, excludeReaderId });

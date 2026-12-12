@@ -45,7 +45,7 @@ GO
 CREATE OR ALTER PROC USP_GetAccounts
 AS
 BEGIN 
-    SELECT  Accounts.UserID, Username, Role, FullName, BirthDate, Gender, PhoneNumber, Email, Address
+    SELECT Accounts.AccountID, Accounts.UserID,Username, PasswordHash, Role, FullName, BirthDate, Gender,PhoneNumber, Email, Address
     FROM Accounts JOIN Users on Accounts.UserId = Users.UserId
 END
 GO
@@ -89,7 +89,18 @@ END
 GO
 
 --Đổi mật khẩu của tài khoản
---CREATE OR ALTER PROC USP_ChangePassword
+CREATE OR ALTER PROC USP_ChangePassword
+    @accountId INT,
+    @newPasswordHash VARCHAR(64)
+AS
+BEGIN
+    SET NOCOUNT OFF;
+
+    UPDATE Accounts
+    SET PasswordHash = @newPasswordHash
+    WHERE AccountID = @accountId;
+END
+GO
 
 --Xóa tài khoản và thông tin người dùng
 CREATE OR ALTER PROC USP_DeleteAccount
