@@ -13,7 +13,7 @@ namespace LibraryManagement
             rdoNavSearch.Checked = true;
             ucSearchBooks1.BringToFront();
         }
-        private bool isloggedout = false;
+        public bool isloggedout = false;
         private void rdoNavSearch_CheckedChanged(object? sender, EventArgs e)
         {
             if (rdoNavSearch.Checked) ucSearchBooks1.BringToFront();

@@ -62,8 +62,13 @@ namespace LibraryManagement
                     case "Admin":
                         this.Hide();
                         using (FormAdmin f = new FormAdmin())
-                        {
+                        {   
                             f.ShowDialog();
+                            if (f.isloggedout)
+                            {
+                                txtpassword.Clear();
+                                this.Show();
+                            }
                         }
                         // Chuyển đến FormAdmin
                         break;
@@ -85,6 +90,11 @@ namespace LibraryManagement
                         using(FormReaders f = new FormReaders())
                         {
                             f.ShowDialog();
+                            if (f.isloggedout)
+                            {
+                                txtpassword.Clear();
+                                this.Show();
+                            }
                         }
                         // Chuyển đến FormReaders
                         break;
