@@ -41,10 +41,22 @@ namespace LibraryManagement
             label2 = new Label();
             btnRegister = new Button();
             txtConfirmPassword = new TextBox();
-            txtRegPassword = new TextBox();
-            textBox2 = new TextBox();
-            txtRegUsername = new TextBox();
+            txtPassword = new TextBox();
+            txtEmail = new TextBox();
+            txtUserName = new TextBox();
             label1 = new Label();
+            label7 = new Label();
+            label8 = new Label();
+            label9 = new Label();
+            label10 = new Label();
+            txtPhoneNumber = new TextBox();
+            txtFullName = new TextBox();
+            groupBox1 = new GroupBox();
+            rbtnFemale = new RadioButton();
+            rbtnMale = new RadioButton();
+            dtpBirthDate = new DateTimePicker();
+            txtAddress = new TextBox();
+            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // btnCancel
@@ -59,6 +71,7 @@ namespace LibraryManagement
             btnCancel.TabIndex = 30;
             btnCancel.Text = "Hủy bỏ";
             btnCancel.UseVisualStyleBackColor = false;
+            btnCancel.Click += btnCancel_Click;
             // 
             // label5
             // 
@@ -97,9 +110,9 @@ namespace LibraryManagement
             checkBox1.Location = new Point(77, 366);
             checkBox1.Margin = new Padding(3, 4, 3, 4);
             checkBox1.Name = "checkBox1";
-            checkBox1.Size = new Size(276, 24);
+            checkBox1.Size = new Size(267, 24);
             checkBox1.TabIndex = 26;
-            checkBox1.Text = "tôi đồng ý với tất cả các điều khoảng";
+            checkBox1.Text = "tôi đồng ý với tất cả các điều khoản";
             checkBox1.UseVisualStyleBackColor = true;
             // 
             // label6
@@ -119,7 +132,6 @@ namespace LibraryManagement
             label2.Size = new Size(123, 20);
             label2.TabIndex = 24;
             label2.Text = "Tên đăng nhập:";
-            label2.Click += label2_Click;
             // 
             // btnRegister
             // 
@@ -132,6 +144,7 @@ namespace LibraryManagement
             btnRegister.TabIndex = 23;
             btnRegister.Text = "Đăng ký";
             btnRegister.UseVisualStyleBackColor = false;
+            btnRegister.Click += btnRegister_Click;
             // 
             // txtConfirmPassword
             // 
@@ -142,31 +155,30 @@ namespace LibraryManagement
             txtConfirmPassword.TabIndex = 22;
             txtConfirmPassword.UseSystemPasswordChar = true;
             // 
-            // txtRegPassword
+            // txtPassword
             // 
-            txtRegPassword.Location = new Point(77, 251);
-            txtRegPassword.Margin = new Padding(3, 4, 3, 4);
-            txtRegPassword.Name = "txtRegPassword";
-            txtRegPassword.Size = new Size(325, 27);
-            txtRegPassword.TabIndex = 21;
-            txtRegPassword.UseSystemPasswordChar = true;
+            txtPassword.Location = new Point(77, 251);
+            txtPassword.Margin = new Padding(3, 4, 3, 4);
+            txtPassword.Name = "txtPassword";
+            txtPassword.Size = new Size(325, 27);
+            txtPassword.TabIndex = 21;
+            txtPassword.UseSystemPasswordChar = true;
             // 
-            // textBox2
+            // txtEmail
             // 
-            textBox2.Location = new Point(77, 183);
-            textBox2.Margin = new Padding(3, 4, 3, 4);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(325, 27);
-            textBox2.TabIndex = 20;
-            textBox2.TextChanged += textBox2_TextChanged;
+            txtEmail.Location = new Point(77, 183);
+            txtEmail.Margin = new Padding(3, 4, 3, 4);
+            txtEmail.Name = "txtEmail";
+            txtEmail.Size = new Size(325, 27);
+            txtEmail.TabIndex = 20;
             // 
-            // txtRegUsername
+            // txtUserName
             // 
-            txtRegUsername.Location = new Point(77, 119);
-            txtRegUsername.Margin = new Padding(3, 4, 3, 4);
-            txtRegUsername.Name = "txtRegUsername";
-            txtRegUsername.Size = new Size(325, 27);
-            txtRegUsername.TabIndex = 19;
+            txtUserName.Location = new Point(77, 119);
+            txtUserName.Margin = new Padding(3, 4, 3, 4);
+            txtUserName.Name = "txtUserName";
+            txtUserName.Size = new Size(325, 27);
+            txtUserName.TabIndex = 19;
             // 
             // label1
             // 
@@ -178,14 +190,125 @@ namespace LibraryManagement
             label1.TabIndex = 18;
             label1.Text = "Tạo Tài Khoản";
             label1.TextAlign = ContentAlignment.MiddleCenter;
-            label1.Click += label1_Click;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Arial", 10.2F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label7.Location = new Point(480, 295);
+            label7.Name = "label7";
+            label7.Size = new Size(61, 20);
+            label7.TabIndex = 38;
+            label7.Text = "Địa chỉ";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Arial", 10.2F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label8.Location = new Point(480, 227);
+            label8.Name = "label8";
+            label8.Size = new Size(88, 20);
+            label8.TabIndex = 37;
+            label8.Text = "Ngày sinh:";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Font = new Font("Arial", 10.2F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label9.Location = new Point(480, 159);
+            label9.Name = "label9";
+            label9.Size = new Size(111, 20);
+            label9.TabIndex = 36;
+            label9.Text = "Số điện thoại:";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Arial", 10.2F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label10.Location = new Point(480, 95);
+            label10.Name = "label10";
+            label10.Size = new Size(97, 20);
+            label10.TabIndex = 35;
+            label10.Text = "Tên đầy đủ:";
+            // 
+            // txtPhoneNumber
+            // 
+            txtPhoneNumber.Location = new Point(480, 183);
+            txtPhoneNumber.Margin = new Padding(3, 4, 3, 4);
+            txtPhoneNumber.Name = "txtPhoneNumber";
+            txtPhoneNumber.Size = new Size(325, 27);
+            txtPhoneNumber.TabIndex = 32;
+            // 
+            // txtFullName
+            // 
+            txtFullName.Location = new Point(480, 119);
+            txtFullName.Margin = new Padding(3, 4, 3, 4);
+            txtFullName.Name = "txtFullName";
+            txtFullName.Size = new Size(325, 27);
+            txtFullName.TabIndex = 31;
+            // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(rbtnFemale);
+            groupBox1.Controls.Add(rbtnMale);
+            groupBox1.Location = new Point(488, 384);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(291, 85);
+            groupBox1.TabIndex = 39;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Giới tính";
+            // 
+            // rbtnFemale
+            // 
+            rbtnFemale.AutoSize = true;
+            rbtnFemale.Location = new Point(155, 32);
+            rbtnFemale.Name = "rbtnFemale";
+            rbtnFemale.Size = new Size(50, 24);
+            rbtnFemale.TabIndex = 1;
+            rbtnFemale.TabStop = true;
+            rbtnFemale.Text = "Nữ";
+            rbtnFemale.UseVisualStyleBackColor = true;
+            // 
+            // rbtnMale
+            // 
+            rbtnMale.AutoSize = true;
+            rbtnMale.Location = new Point(22, 32);
+            rbtnMale.Name = "rbtnMale";
+            rbtnMale.Size = new Size(62, 24);
+            rbtnMale.TabIndex = 0;
+            rbtnMale.TabStop = true;
+            rbtnMale.Text = "Nam";
+            rbtnMale.UseVisualStyleBackColor = true;
+            // 
+            // dtpBirthDate
+            // 
+            dtpBirthDate.Location = new Point(480, 251);
+            dtpBirthDate.Name = "dtpBirthDate";
+            dtpBirthDate.Size = new Size(325, 27);
+            dtpBirthDate.TabIndex = 40;
+            // 
+            // txtAddress
+            // 
+            txtAddress.Location = new Point(480, 319);
+            txtAddress.Name = "txtAddress";
+            txtAddress.Size = new Size(325, 27);
+            txtAddress.TabIndex = 41;
             // 
             // FormDangKy
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Linen;
-            ClientSize = new Size(456, 562);
+            ClientSize = new Size(886, 562);
+            Controls.Add(txtAddress);
+            Controls.Add(dtpBirthDate);
+            Controls.Add(groupBox1);
+            Controls.Add(label7);
+            Controls.Add(label8);
+            Controls.Add(label9);
+            Controls.Add(label10);
+            Controls.Add(txtPhoneNumber);
+            Controls.Add(txtFullName);
             Controls.Add(btnCancel);
             Controls.Add(label5);
             Controls.Add(label4);
@@ -195,9 +318,9 @@ namespace LibraryManagement
             Controls.Add(label2);
             Controls.Add(btnRegister);
             Controls.Add(txtConfirmPassword);
-            Controls.Add(txtRegPassword);
-            Controls.Add(textBox2);
-            Controls.Add(txtRegUsername);
+            Controls.Add(txtPassword);
+            Controls.Add(txtEmail);
+            Controls.Add(txtUserName);
             Controls.Add(label1);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(3, 4, 3, 4);
@@ -205,6 +328,8 @@ namespace LibraryManagement
             Name = "FormDangKy";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FormDangKy";
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
 
@@ -221,12 +346,21 @@ namespace LibraryManagement
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Button btnRegister;
         private System.Windows.Forms.TextBox txtConfirmPassword;
-        private System.Windows.Forms.TextBox txtRegPassword;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.TextBox txtRegUsername;
+        private System.Windows.Forms.TextBox txtPassword;
+        private System.Windows.Forms.TextBox txtEmail;
+        private System.Windows.Forms.TextBox txtUserName;
         private System.Windows.Forms.Label label1;
-
-
-
+        private Label label7;
+        private Label label8;
+        private Label label9;
+        private Label label10;
+        private TextBox textBox1;
+        private TextBox txtPhoneNumber;
+        private TextBox txtFullName;
+        private GroupBox groupBox1;
+        private RadioButton rbtnMale;
+        private RadioButton rbtnFemale;
+        private DateTimePicker dtpBirthDate;
+        private TextBox txtAddress;
     }
 }
