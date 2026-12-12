@@ -1,4 +1,4 @@
-﻿namespace LibraryManagement
+namespace LibraryManagement
 {
     partial class FormDangNhap
     {
@@ -39,9 +39,9 @@
             label3 = new Label();
             label4 = new Label();
             panel1 = new Panel();
-            label5 = new Label();
             lblSlogan = new Label();
             lblBrand = new Label();
+            label5 = new Label();
             pictureBox1 = new PictureBox();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -159,17 +159,6 @@
             panel1.Size = new Size(375, 433);
             panel1.TabIndex = 11;
             // 
-            // label5
-            // 
-            label5.Font = new Font("Segoe UI", 11F);
-            label5.ForeColor = Color.FromArgb(255, 227, 224);
-            label5.Location = new Point(22, 396);
-            label5.Name = "label5";
-            label5.Size = new Size(320, 28);
-            label5.TabIndex = 2;
-            label5.Text = "Kết nối tri thức-Mở lối tương lai";
-            label5.TextAlign = ContentAlignment.MiddleCenter;
-            // 
             // lblSlogan
             // 
             lblSlogan.Font = new Font("Segoe UI", 11F);
@@ -192,6 +181,17 @@
             lblBrand.Text = "HỆ THỐNG QUẢN LÝ THƯ VIỆN";
             lblBrand.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // label5
+            // 
+            label5.Font = new Font("Segoe UI", 11F);
+            label5.ForeColor = Color.FromArgb(255, 227, 224);
+            label5.Location = new Point(22, 396);
+            label5.Name = "label5";
+            label5.Size = new Size(320, 28);
+            label5.TabIndex = 2;
+            label5.Text = "Kết nối tri thức-Mở lối tương lai";
+            label5.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // pictureBox1
             // 
             pictureBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -206,7 +206,6 @@
             // 
             // FormDangNhap
             // 
-            AcceptButton = btnSignIn;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 248, 241);
