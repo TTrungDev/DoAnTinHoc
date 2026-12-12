@@ -1,4 +1,4 @@
-﻿namespace LibraryManagement
+namespace LibraryManagement
 {
     partial class FormDangNhap
     {

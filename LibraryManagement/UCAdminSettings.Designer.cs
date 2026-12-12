@@ -14,6 +14,9 @@ namespace LibraryManagement
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
             lblTitle = new Label();
             lblDemo = new Label();
             pnlLibraryInfo = new Panel();
@@ -41,11 +44,34 @@ namespace LibraryManagement
             btnBackup = new Button();
             btnRestore = new Button();
             pnlSecuritySettings = new Panel();
+            txtConfirmPassword = new TextBox();
+            label4 = new Label();
+            txtNewPassword = new TextBox();
+            label3 = new Label();
+            txtOldPassword = new TextBox();
+            label2 = new Label();
+            txtUsername = new TextBox();
+            label1 = new Label();
             lblSecurity = new Label();
             btnChangePassword = new Button();
             btnManageAccounts = new Button();
             btnResetSettings = new Button();
             btnSaveSettings = new Button();
+            label5 = new Label();
+            panel4 = new Panel();
+            cboRole = new ComboBox();
+            txtAccountFullName = new TextBox();
+            txtAccountID = new TextBox();
+            txtAccountUsername = new TextBox();
+            label9 = new Label();
+            label8 = new Label();
+            label7 = new Label();
+            label6 = new Label();
+            pnlAccounts = new Panel();
+            btnCloseAccounts = new Button();
+            btnUpdateRole = new Button();
+            btnRefreshAccounts = new Button();
+            dgvAccounts = new DataGridView();
             pnlLibraryInfo.SuspendLayout();
             pnlBorrowSettings.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudMaxBooks).BeginInit();
@@ -54,6 +80,9 @@ namespace LibraryManagement
             ((System.ComponentModel.ISupportInitialize)nudMaxRenew).BeginInit();
             pnlDatabaseSettings.SuspendLayout();
             pnlSecuritySettings.SuspendLayout();
+            panel4.SuspendLayout();
+            pnlAccounts.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvAccounts).BeginInit();
             SuspendLayout();
             // 
             // lblTitle
@@ -316,7 +345,7 @@ namespace LibraryManagement
             pnlDatabaseSettings.Controls.Add(btnRestore);
             pnlDatabaseSettings.Location = new Point(20, 415);
             pnlDatabaseSettings.Name = "pnlDatabaseSettings";
-            pnlDatabaseSettings.Size = new Size(450, 130);
+            pnlDatabaseSettings.Size = new Size(450, 172);
             pnlDatabaseSettings.TabIndex = 4;
             // 
             // lblDatabase
@@ -333,16 +362,16 @@ namespace LibraryManagement
             // btnBackup
             // 
             btnBackup.BackColor = Color.FromArgb(235, 96, 80);
-            btnBackup.Enabled = false;
             btnBackup.FlatAppearance.BorderSize = 0;
             btnBackup.FlatStyle = FlatStyle.Flat;
             btnBackup.ForeColor = Color.White;
-            btnBackup.Location = new Point(15, 60);
+            btnBackup.Location = new Point(15, 114);
             btnBackup.Name = "btnBackup";
             btnBackup.Size = new Size(195, 40);
             btnBackup.TabIndex = 1;
             btnBackup.Text = "Sao lưu";
             btnBackup.UseVisualStyleBackColor = false;
+            btnBackup.Click += btnBackup_Click;
             // 
             // btnRestore
             // 
@@ -352,24 +381,120 @@ namespace LibraryManagement
             btnRestore.FlatAppearance.BorderSize = 0;
             btnRestore.FlatStyle = FlatStyle.Flat;
             btnRestore.ForeColor = Color.White;
-            btnRestore.Location = new Point(225, 60);
+            btnRestore.Location = new Point(240, 114);
             btnRestore.Name = "btnRestore";
             btnRestore.Size = new Size(195, 40);
             btnRestore.TabIndex = 2;
             btnRestore.Text = "Khôi phục";
             btnRestore.UseVisualStyleBackColor = false;
+            btnRestore.Click += btnRestore_Click;
             // 
             // pnlSecuritySettings
             // 
             pnlSecuritySettings.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pnlSecuritySettings.BackColor = Color.FromArgb(255, 252, 250);
+            pnlSecuritySettings.Controls.Add(txtConfirmPassword);
+            pnlSecuritySettings.Controls.Add(label4);
+            pnlSecuritySettings.Controls.Add(txtNewPassword);
+            pnlSecuritySettings.Controls.Add(label3);
+            pnlSecuritySettings.Controls.Add(txtOldPassword);
+            pnlSecuritySettings.Controls.Add(label2);
+            pnlSecuritySettings.Controls.Add(txtUsername);
+            pnlSecuritySettings.Controls.Add(label1);
             pnlSecuritySettings.Controls.Add(lblSecurity);
             pnlSecuritySettings.Controls.Add(btnChangePassword);
             pnlSecuritySettings.Controls.Add(btnManageAccounts);
             pnlSecuritySettings.Location = new Point(485, 415);
             pnlSecuritySettings.Name = "pnlSecuritySettings";
-            pnlSecuritySettings.Size = new Size(467, 130);
+            pnlSecuritySettings.Size = new Size(467, 235);
             pnlSecuritySettings.TabIndex = 5;
+            // 
+            // txtConfirmPassword
+            // 
+            txtConfirmPassword.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtConfirmPassword.BorderStyle = BorderStyle.FixedSingle;
+            txtConfirmPassword.ForeColor = Color.FromArgb(73, 52, 45);
+            txtConfirmPassword.Location = new Point(139, 150);
+            txtConfirmPassword.Name = "txtConfirmPassword";
+            txtConfirmPassword.Size = new Size(298, 30);
+            txtConfirmPassword.TabIndex = 11;
+            txtConfirmPassword.UseSystemPasswordChar = true;
+            // 
+            // label4
+            // 
+            label4.Font = new Font("Segoe UI", 10F);
+            label4.ForeColor = Color.FromArgb(73, 52, 45);
+            label4.Location = new Point(15, 150);
+            label4.Name = "label4";
+            label4.Size = new Size(118, 30);
+            label4.TabIndex = 10;
+            label4.Text = "Xác nhận mật khẩu";
+            label4.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // txtNewPassword
+            // 
+            txtNewPassword.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtNewPassword.BorderStyle = BorderStyle.FixedSingle;
+            txtNewPassword.ForeColor = Color.FromArgb(73, 52, 45);
+            txtNewPassword.Location = new Point(139, 114);
+            txtNewPassword.Name = "txtNewPassword";
+            txtNewPassword.Size = new Size(298, 30);
+            txtNewPassword.TabIndex = 9;
+            txtNewPassword.UseSystemPasswordChar = true;
+            // 
+            // label3
+            // 
+            label3.Font = new Font("Segoe UI", 10F);
+            label3.ForeColor = Color.FromArgb(73, 52, 45);
+            label3.Location = new Point(15, 112);
+            label3.Name = "label3";
+            label3.Size = new Size(118, 30);
+            label3.TabIndex = 8;
+            label3.Text = "Mật khẩu mới";
+            label3.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // txtOldPassword
+            // 
+            txtOldPassword.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtOldPassword.BorderStyle = BorderStyle.FixedSingle;
+            txtOldPassword.ForeColor = Color.FromArgb(73, 52, 45);
+            txtOldPassword.Location = new Point(139, 80);
+            txtOldPassword.Name = "txtOldPassword";
+            txtOldPassword.Size = new Size(298, 30);
+            txtOldPassword.TabIndex = 7;
+            txtOldPassword.UseSystemPasswordChar = true;
+            // 
+            // label2
+            // 
+            label2.Font = new Font("Segoe UI", 10F);
+            label2.ForeColor = Color.FromArgb(73, 52, 45);
+            label2.Location = new Point(15, 78);
+            label2.Name = "label2";
+            label2.Size = new Size(118, 30);
+            label2.TabIndex = 6;
+            label2.Text = "Mật khẩu cũ";
+            label2.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // txtUsername
+            // 
+            txtUsername.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtUsername.BorderStyle = BorderStyle.FixedSingle;
+            txtUsername.ForeColor = Color.FromArgb(73, 52, 45);
+            txtUsername.Location = new Point(139, 48);
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(298, 30);
+            txtUsername.TabIndex = 5;
+            // 
+            // label1
+            // 
+            label1.Font = new Font("Segoe UI", 10F);
+            label1.ForeColor = Color.FromArgb(73, 52, 45);
+            label1.Location = new Point(15, 48);
+            label1.Name = "label1";
+            label1.Size = new Size(128, 30);
+            label1.TabIndex = 3;
+            label1.Text = "Tên đăng nhập";
+            label1.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblSecurity
             // 
@@ -385,31 +510,31 @@ namespace LibraryManagement
             // btnChangePassword
             // 
             btnChangePassword.BackColor = Color.FromArgb(235, 96, 80);
-            btnChangePassword.Enabled = false;
             btnChangePassword.FlatAppearance.BorderSize = 0;
             btnChangePassword.FlatStyle = FlatStyle.Flat;
             btnChangePassword.ForeColor = Color.White;
-            btnChangePassword.Location = new Point(15, 60);
+            btnChangePassword.Location = new Point(15, 192);
             btnChangePassword.Name = "btnChangePassword";
             btnChangePassword.Size = new Size(200, 40);
             btnChangePassword.TabIndex = 1;
             btnChangePassword.Text = "Đổi mật khẩu";
             btnChangePassword.UseVisualStyleBackColor = false;
+            btnChangePassword.Click += btnChangePassword_Click;
             // 
             // btnManageAccounts
             // 
             btnManageAccounts.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnManageAccounts.BackColor = Color.FromArgb(235, 96, 80);
-            btnManageAccounts.Enabled = false;
             btnManageAccounts.FlatAppearance.BorderSize = 0;
             btnManageAccounts.FlatStyle = FlatStyle.Flat;
             btnManageAccounts.ForeColor = Color.White;
-            btnManageAccounts.Location = new Point(230, 60);
+            btnManageAccounts.Location = new Point(230, 192);
             btnManageAccounts.Name = "btnManageAccounts";
             btnManageAccounts.Size = new Size(215, 40);
             btnManageAccounts.TabIndex = 2;
             btnManageAccounts.Text = "Quản lý tài khoản";
             btnManageAccounts.UseVisualStyleBackColor = false;
+            btnManageAccounts.Click += btnManageAccounts_Click;
             // 
             // btnResetSettings
             // 
@@ -418,7 +543,7 @@ namespace LibraryManagement
             btnResetSettings.FlatAppearance.BorderSize = 0;
             btnResetSettings.FlatStyle = FlatStyle.Flat;
             btnResetSettings.ForeColor = Color.White;
-            btnResetSettings.Location = new Point(585, 565);
+            btnResetSettings.Location = new Point(35, 593);
             btnResetSettings.Name = "btnResetSettings";
             btnResetSettings.Size = new Size(170, 45);
             btnResetSettings.TabIndex = 6;
@@ -430,16 +555,233 @@ namespace LibraryManagement
             // 
             btnSaveSettings.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnSaveSettings.BackColor = Color.FromArgb(235, 96, 80);
-            btnSaveSettings.Enabled = false;
             btnSaveSettings.FlatAppearance.BorderSize = 0;
             btnSaveSettings.FlatStyle = FlatStyle.Flat;
             btnSaveSettings.ForeColor = Color.White;
-            btnSaveSettings.Location = new Point(770, 565);
+            btnSaveSettings.Location = new Point(260, 593);
             btnSaveSettings.Name = "btnSaveSettings";
             btnSaveSettings.Size = new Size(182, 45);
             btnSaveSettings.TabIndex = 7;
             btnSaveSettings.Text = "Lưu cài đặt";
             btnSaveSettings.UseVisualStyleBackColor = false;
+            btnSaveSettings.Click += btnSaveSettings_Click;
+            // 
+            // label5
+            // 
+            label5.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label5.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
+            label5.ForeColor = Color.FromArgb(235, 96, 80);
+            label5.Location = new Point(15, 20);
+            label5.Name = "label5";
+            label5.Size = new Size(920, 50);
+            label5.TabIndex = 1;
+            label5.Text = "Quản lý tài khoản";
+            label5.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // panel4
+            // 
+            panel4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            panel4.BackColor = Color.FromArgb(255, 252, 250);
+            panel4.Controls.Add(cboRole);
+            panel4.Controls.Add(txtAccountFullName);
+            panel4.Controls.Add(txtAccountID);
+            panel4.Controls.Add(txtAccountUsername);
+            panel4.Controls.Add(label9);
+            panel4.Controls.Add(label8);
+            panel4.Controls.Add(label7);
+            panel4.Controls.Add(label6);
+            panel4.Location = new Point(23, 73);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(930, 132);
+            panel4.TabIndex = 4;
+            // 
+            // cboRole
+            // 
+            cboRole.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboRole.FormattingEnabled = true;
+            cboRole.Items.AddRange(new object[] { "Admin", "", "Librarian", "", "Reader" });
+            cboRole.Location = new Point(554, 70);
+            cboRole.Name = "cboRole";
+            cboRole.Size = new Size(209, 31);
+            cboRole.TabIndex = 18;
+            // 
+            // txtAccountFullName
+            // 
+            txtAccountFullName.BackColor = Color.White;
+            txtAccountFullName.BorderStyle = BorderStyle.FixedSingle;
+            txtAccountFullName.ForeColor = Color.FromArgb(73, 52, 45);
+            txtAccountFullName.Location = new Point(133, 71);
+            txtAccountFullName.Name = "txtAccountFullName";
+            txtAccountFullName.ReadOnly = true;
+            txtAccountFullName.Size = new Size(273, 30);
+            txtAccountFullName.TabIndex = 17;
+            // 
+            // txtAccountID
+            // 
+            txtAccountID.BackColor = Color.White;
+            txtAccountID.BorderStyle = BorderStyle.FixedSingle;
+            txtAccountID.ForeColor = Color.FromArgb(73, 52, 45);
+            txtAccountID.Location = new Point(133, 15);
+            txtAccountID.Name = "txtAccountID";
+            txtAccountID.ReadOnly = true;
+            txtAccountID.Size = new Size(273, 30);
+            txtAccountID.TabIndex = 16;
+            // 
+            // txtAccountUsername
+            // 
+            txtAccountUsername.BackColor = Color.White;
+            txtAccountUsername.BorderStyle = BorderStyle.FixedSingle;
+            txtAccountUsername.ForeColor = Color.FromArgb(73, 52, 45);
+            txtAccountUsername.Location = new Point(554, 15);
+            txtAccountUsername.Name = "txtAccountUsername";
+            txtAccountUsername.ReadOnly = true;
+            txtAccountUsername.Size = new Size(273, 30);
+            txtAccountUsername.TabIndex = 15;
+            // 
+            // label9
+            // 
+            label9.Font = new Font("Segoe UI", 10F);
+            label9.ForeColor = Color.FromArgb(73, 52, 45);
+            label9.Location = new Point(433, 77);
+            label9.Name = "label9";
+            label9.Size = new Size(91, 24);
+            label9.TabIndex = 14;
+            label9.Text = "vai trò";
+            label9.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // label8
+            // 
+            label8.Font = new Font("Segoe UI", 10F);
+            label8.ForeColor = Color.FromArgb(73, 52, 45);
+            label8.Location = new Point(425, 16);
+            label8.Name = "label8";
+            label8.Size = new Size(123, 24);
+            label8.TabIndex = 13;
+            label8.Text = "Tên đăng nhập";
+            label8.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // label7
+            // 
+            label7.Font = new Font("Segoe UI", 10F);
+            label7.ForeColor = Color.FromArgb(73, 52, 45);
+            label7.Location = new Point(12, 77);
+            label7.Name = "label7";
+            label7.Size = new Size(98, 24);
+            label7.TabIndex = 12;
+            label7.Text = "Họ và tên";
+            label7.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // label6
+            // 
+            label6.Font = new Font("Segoe UI", 10F);
+            label6.ForeColor = Color.FromArgb(73, 52, 45);
+            label6.Location = new Point(12, 16);
+            label6.Name = "label6";
+            label6.Size = new Size(119, 24);
+            label6.TabIndex = 11;
+            label6.Text = "Mã tài khoản";
+            label6.TextAlign = ContentAlignment.MiddleLeft;
+            label6.Click += label6_Click;
+            // 
+            // pnlAccounts
+            // 
+            pnlAccounts.Controls.Add(btnCloseAccounts);
+            pnlAccounts.Controls.Add(btnUpdateRole);
+            pnlAccounts.Controls.Add(btnRefreshAccounts);
+            pnlAccounts.Controls.Add(dgvAccounts);
+            pnlAccounts.Controls.Add(panel4);
+            pnlAccounts.Controls.Add(label5);
+            pnlAccounts.Dock = DockStyle.Fill;
+            pnlAccounts.Location = new Point(0, 0);
+            pnlAccounts.Name = "pnlAccounts";
+            pnlAccounts.Size = new Size(972, 653);
+            pnlAccounts.TabIndex = 8;
+            pnlAccounts.Paint += pnlAccounts_Paint;
+            // 
+            // btnCloseAccounts
+            // 
+            btnCloseAccounts.BackColor = Color.FromArgb(235, 96, 80);
+            btnCloseAccounts.FlatAppearance.BorderSize = 0;
+            btnCloseAccounts.FlatStyle = FlatStyle.Flat;
+            btnCloseAccounts.ForeColor = Color.White;
+            btnCloseAccounts.Location = new Point(862, 216);
+            btnCloseAccounts.Name = "btnCloseAccounts";
+            btnCloseAccounts.Size = new Size(90, 36);
+            btnCloseAccounts.TabIndex = 31;
+            btnCloseAccounts.Text = "Quay lại";
+            btnCloseAccounts.UseVisualStyleBackColor = false;
+            btnCloseAccounts.Click += btnCloseAccounts_Click;
+            // 
+            // btnUpdateRole
+            // 
+            btnUpdateRole.BackColor = Color.FromArgb(235, 96, 80);
+            btnUpdateRole.FlatAppearance.BorderSize = 0;
+            btnUpdateRole.FlatStyle = FlatStyle.Flat;
+            btnUpdateRole.ForeColor = Color.White;
+            btnUpdateRole.Location = new Point(741, 216);
+            btnUpdateRole.Name = "btnUpdateRole";
+            btnUpdateRole.Size = new Size(109, 36);
+            btnUpdateRole.TabIndex = 30;
+            btnUpdateRole.Text = "Đổi quyền";
+            btnUpdateRole.UseVisualStyleBackColor = false;
+            btnUpdateRole.Click += btnUpdateRole_Click;
+            // 
+            // btnRefreshAccounts
+            // 
+            btnRefreshAccounts.BackColor = Color.FromArgb(235, 96, 80);
+            btnRefreshAccounts.FlatAppearance.BorderSize = 0;
+            btnRefreshAccounts.FlatStyle = FlatStyle.Flat;
+            btnRefreshAccounts.ForeColor = Color.White;
+            btnRefreshAccounts.Location = new Point(645, 216);
+            btnRefreshAccounts.Name = "btnRefreshAccounts";
+            btnRefreshAccounts.Size = new Size(90, 36);
+            btnRefreshAccounts.TabIndex = 29;
+            btnRefreshAccounts.Text = "Làm mới";
+            btnRefreshAccounts.UseVisualStyleBackColor = false;
+            btnRefreshAccounts.Click += btnRefreshAccounts_Click;
+            // 
+            // dgvAccounts
+            // 
+            dgvAccounts.AllowUserToAddRows = false;
+            dgvAccounts.AllowUserToDeleteRows = false;
+            dgvAccounts.AllowUserToResizeRows = false;
+            dataGridViewCellStyle7.BackColor = Color.FromArgb(255, 245, 238);
+            dgvAccounts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
+            dgvAccounts.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvAccounts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvAccounts.BackgroundColor = Color.White;
+            dgvAccounts.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle8.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle8.ForeColor = Color.White;
+            dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle8.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.True;
+            dgvAccounts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
+            dgvAccounts.ColumnHeadersHeight = 40;
+            dgvAccounts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = SystemColors.Window;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle9.ForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle9.SelectionBackColor = Color.MistyRose;
+            dataGridViewCellStyle9.SelectionForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
+            dgvAccounts.DefaultCellStyle = dataGridViewCellStyle9;
+            dgvAccounts.EnableHeadersVisualStyles = false;
+            dgvAccounts.GridColor = Color.FromArgb(234, 217, 204);
+            dgvAccounts.Location = new Point(22, 276);
+            dgvAccounts.MultiSelect = false;
+            dgvAccounts.Name = "dgvAccounts";
+            dgvAccounts.ReadOnly = true;
+            dgvAccounts.RowHeadersVisible = false;
+            dgvAccounts.RowHeadersWidth = 51;
+            dgvAccounts.RowTemplate.Height = 38;
+            dgvAccounts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvAccounts.Size = new Size(931, 350);
+            dgvAccounts.TabIndex = 6;
+            dgvAccounts.CellContentClick += dgvAccounts_CellContentClick;
             // 
             // UCAdminSettings
             // 
@@ -447,14 +789,15 @@ namespace LibraryManagement
             AutoScaleMode = AutoScaleMode.Dpi;
             AutoScroll = true;
             BackColor = Color.FromArgb(255, 245, 238);
+            Controls.Add(btnResetSettings);
+            Controls.Add(btnSaveSettings);
+            Controls.Add(pnlDatabaseSettings);
+            Controls.Add(pnlAccounts);
             Controls.Add(lblTitle);
             Controls.Add(lblDemo);
             Controls.Add(pnlLibraryInfo);
             Controls.Add(pnlBorrowSettings);
-            Controls.Add(pnlDatabaseSettings);
             Controls.Add(pnlSecuritySettings);
-            Controls.Add(btnResetSettings);
-            Controls.Add(btnSaveSettings);
             Font = new Font("Segoe UI", 10F);
             ForeColor = Color.FromArgb(73, 52, 45);
             Name = "UCAdminSettings";
@@ -468,6 +811,11 @@ namespace LibraryManagement
             ((System.ComponentModel.ISupportInitialize)nudMaxRenew).EndInit();
             pnlDatabaseSettings.ResumeLayout(false);
             pnlSecuritySettings.ResumeLayout(false);
+            pnlSecuritySettings.PerformLayout();
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
+            pnlAccounts.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvAccounts).EndInit();
             ResumeLayout(false);
         }
         #endregion
@@ -503,5 +851,28 @@ namespace LibraryManagement
         private Button btnManageAccounts;
         private Button btnResetSettings;
         private Button btnSaveSettings;
+        private TextBox txtUsername;
+        private Label label1;
+        private Label label2;
+        private TextBox txtConfirmPassword;
+        private Label label4;
+        private TextBox txtNewPassword;
+        private Label label3;
+        private TextBox txtOldPassword;
+        private Label label5;
+        private Panel panel4;
+        private ComboBox cboRole;
+        private TextBox txtAccountFullName;
+        private TextBox txtAccountID;
+        private TextBox txtAccountUsername;
+        private Label label9;
+        private Label label8;
+        private Label label7;
+        private Label label6;
+        private Panel pnlAccounts;
+        private DataGridView dgvAccounts;
+        private Button btnCloseAccounts;
+        private Button btnUpdateRole;
+        private Button btnRefreshAccounts;
     }
 }

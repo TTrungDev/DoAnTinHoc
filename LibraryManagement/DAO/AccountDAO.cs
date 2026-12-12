@@ -40,7 +40,7 @@ namespace LibraryManagement.DAO
         public bool Register(Reader reader, string username, string passwordHash)
         {
             string query = "EXEC USP_Register @username , @passwordHash , @fullname , @email , @PhoneNumber , @Adress";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { username, passwordHash, reader.FullName, reader.Email, reader.PhoneNumber, reader.Address });
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { username, passwordHash, reader.FullName, reader.Email, reader.PhoneNumber, reader.Address,  reader.Gender });
             return result > 0;
 
         }

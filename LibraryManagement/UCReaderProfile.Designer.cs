@@ -181,6 +181,7 @@ namespace LibraryManagement
             btnDeposit.TabIndex = 26;
             btnDeposit.Text = "Kiểm tra số tiền";
             btnDeposit.UseVisualStyleBackColor = false;
+            btnDeposit.Click += btnDeposit_Click;
             // 
             // pnlBalance
             // 

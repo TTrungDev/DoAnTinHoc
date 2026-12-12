@@ -20,20 +20,24 @@ namespace LibraryManagement
             lblTitle = new Label();
             lblDemo = new Label();
             pnlReadersList = new Panel();
+            btnRefresh = new Button();
             txtSearch = new TextBox();
             btnSearch = new Button();
             btnAdd = new Button();
             btnEdit = new Button();
             btnDelete = new Button();
             dgvReaders = new DataGridView();
-            colReaderID = new DataGridViewTextBoxColumn();
-            colReaderName = new DataGridViewTextBoxColumn();
-            colPhone = new DataGridViewTextBoxColumn();
-            colEmail = new DataGridViewTextBoxColumn();
-            colStatus = new DataGridViewTextBoxColumn();
             lblCount = new Label();
             lblCardTitle1 = new Label();
             pnlCard1 = new Panel();
+            cboGender = new ComboBox();
+            label6 = new Label();
+            dtpBirthDate = new DateTimePicker();
+            label5 = new Label();
+            label4 = new Label();
+            label = new Label();
+            txtPassword = new TextBox();
+            txtUsername = new TextBox();
             txtAddress = new TextBox();
             txtEmail = new TextBox();
             label3 = new Label();
@@ -41,7 +45,6 @@ namespace LibraryManagement
             txtPhone = new TextBox();
             txtFullName = new TextBox();
             label1 = new Label();
-            btnRefresh = new Button();
             pnlReadersList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvReaders).BeginInit();
             pnlCard1.SuspendLayout();
@@ -81,10 +84,24 @@ namespace LibraryManagement
             pnlReadersList.Controls.Add(btnDelete);
             pnlReadersList.Controls.Add(dgvReaders);
             pnlReadersList.Controls.Add(lblCount);
-            pnlReadersList.Location = new Point(20, 220);
+            pnlReadersList.Location = new Point(20, 278);
             pnlReadersList.Name = "pnlReadersList";
-            pnlReadersList.Size = new Size(932, 405);
+            pnlReadersList.Size = new Size(932, 347);
             pnlReadersList.TabIndex = 5;
+            // 
+            // btnRefresh
+            // 
+            btnRefresh.BackColor = Color.FromArgb(235, 96, 80);
+            btnRefresh.FlatAppearance.BorderSize = 0;
+            btnRefresh.FlatStyle = FlatStyle.Flat;
+            btnRefresh.ForeColor = Color.White;
+            btnRefresh.Location = new Point(466, 12);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(90, 36);
+            btnRefresh.TabIndex = 28;
+            btnRefresh.Text = "Làm mới";
+            btnRefresh.UseVisualStyleBackColor = false;
+            btnRefresh.Click += btnRefresh_Click;
             // 
             // txtSearch
             // 
@@ -114,7 +131,6 @@ namespace LibraryManagement
             // btnAdd
             // 
             btnAdd.BackColor = Color.FromArgb(235, 96, 80);
-            btnAdd.Enabled = false;
             btnAdd.FlatAppearance.BorderSize = 0;
             btnAdd.FlatStyle = FlatStyle.Flat;
             btnAdd.ForeColor = Color.White;
@@ -124,11 +140,11 @@ namespace LibraryManagement
             btnAdd.TabIndex = 2;
             btnAdd.Text = "Thêm";
             btnAdd.UseVisualStyleBackColor = false;
+            btnAdd.Click += btnAdd_Click;
             // 
             // btnEdit
             // 
             btnEdit.BackColor = Color.FromArgb(235, 96, 80);
-            btnEdit.Enabled = false;
             btnEdit.FlatAppearance.BorderSize = 0;
             btnEdit.FlatStyle = FlatStyle.Flat;
             btnEdit.ForeColor = Color.White;
@@ -138,11 +154,11 @@ namespace LibraryManagement
             btnEdit.TabIndex = 3;
             btnEdit.Text = "Sửa";
             btnEdit.UseVisualStyleBackColor = false;
+            btnEdit.Click += btnEdit_Click;
             // 
             // btnDelete
             // 
             btnDelete.BackColor = Color.FromArgb(235, 96, 80);
-            btnDelete.Enabled = false;
             btnDelete.FlatAppearance.BorderSize = 0;
             btnDelete.FlatStyle = FlatStyle.Flat;
             btnDelete.ForeColor = Color.White;
@@ -152,6 +168,7 @@ namespace LibraryManagement
             btnDelete.TabIndex = 4;
             btnDelete.Text = "Xóa";
             btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
             // 
             // dgvReaders
             // 
@@ -174,7 +191,6 @@ namespace LibraryManagement
             dgvReaders.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvReaders.ColumnHeadersHeight = 40;
             dgvReaders.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvReaders.Columns.AddRange(new DataGridViewColumn[] { colReaderID, colReaderName, colPhone, colEmail, colStatus });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -185,7 +201,7 @@ namespace LibraryManagement
             dgvReaders.DefaultCellStyle = dataGridViewCellStyle3;
             dgvReaders.EnableHeadersVisualStyles = false;
             dgvReaders.GridColor = Color.FromArgb(234, 217, 204);
-            dgvReaders.Location = new Point(15, 65);
+            dgvReaders.Location = new Point(18, 57);
             dgvReaders.MultiSelect = false;
             dgvReaders.Name = "dgvReaders";
             dgvReaders.ReadOnly = true;
@@ -193,55 +209,16 @@ namespace LibraryManagement
             dgvReaders.RowHeadersWidth = 51;
             dgvReaders.RowTemplate.Height = 38;
             dgvReaders.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvReaders.Size = new Size(902, 285);
+            dgvReaders.Size = new Size(902, 227);
             dgvReaders.TabIndex = 5;
-            // 
-            // colReaderID
-            // 
-            colReaderID.FillWeight = 75F;
-            colReaderID.HeaderText = "Mã độc giả";
-            colReaderID.MinimumWidth = 6;
-            colReaderID.Name = "colReaderID";
-            colReaderID.ReadOnly = true;
-            // 
-            // colReaderName
-            // 
-            colReaderName.FillWeight = 145F;
-            colReaderName.HeaderText = "Họ tên";
-            colReaderName.MinimumWidth = 6;
-            colReaderName.Name = "colReaderName";
-            colReaderName.ReadOnly = true;
-            // 
-            // colPhone
-            // 
-            colPhone.FillWeight = 95F;
-            colPhone.HeaderText = "Điện thoại";
-            colPhone.MinimumWidth = 6;
-            colPhone.Name = "colPhone";
-            colPhone.ReadOnly = true;
-            // 
-            // colEmail
-            // 
-            colEmail.FillWeight = 150F;
-            colEmail.HeaderText = "Email";
-            colEmail.MinimumWidth = 6;
-            colEmail.Name = "colEmail";
-            colEmail.ReadOnly = true;
-            // 
-            // colStatus
-            // 
-            colStatus.FillWeight = 95F;
-            colStatus.HeaderText = "Trạng thái";
-            colStatus.MinimumWidth = 6;
-            colStatus.Name = "colStatus";
-            colStatus.ReadOnly = true;
+            dgvReaders.CellClick += dgvReaders_CellClick;
             // 
             // lblCount
             // 
             lblCount.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblCount.Font = new Font("Segoe UI", 10F);
             lblCount.ForeColor = Color.FromArgb(73, 52, 45);
-            lblCount.Location = new Point(15, 360);
+            lblCount.Location = new Point(15, 302);
             lblCount.Name = "lblCount";
             lblCount.Size = new Size(880, 28);
             lblCount.TabIndex = 6;
@@ -261,6 +238,14 @@ namespace LibraryManagement
             // pnlCard1
             // 
             pnlCard1.BackColor = Color.FromArgb(255, 252, 250);
+            pnlCard1.Controls.Add(cboGender);
+            pnlCard1.Controls.Add(label6);
+            pnlCard1.Controls.Add(dtpBirthDate);
+            pnlCard1.Controls.Add(label5);
+            pnlCard1.Controls.Add(label4);
+            pnlCard1.Controls.Add(label);
+            pnlCard1.Controls.Add(txtPassword);
+            pnlCard1.Controls.Add(txtUsername);
             pnlCard1.Controls.Add(txtAddress);
             pnlCard1.Controls.Add(txtEmail);
             pnlCard1.Controls.Add(label3);
@@ -271,17 +256,101 @@ namespace LibraryManagement
             pnlCard1.Controls.Add(lblCardTitle1);
             pnlCard1.Location = new Point(20, 110);
             pnlCard1.Name = "pnlCard1";
-            pnlCard1.Size = new Size(932, 92);
+            pnlCard1.Size = new Size(932, 162);
             pnlCard1.TabIndex = 2;
+            // 
+            // cboGender
+            // 
+            cboGender.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboGender.FormattingEnabled = true;
+            cboGender.Items.AddRange(new object[] { "Nam", "", "Nữ" });
+            cboGender.Location = new Point(744, 97);
+            cboGender.Name = "cboGender";
+            cboGender.Size = new Size(151, 31);
+            cboGender.TabIndex = 16;
+            // 
+            // label6
+            // 
+            label6.Font = new Font("Segoe UI", 10F);
+            label6.ForeColor = Color.FromArgb(73, 52, 45);
+            label6.Location = new Point(657, 98);
+            label6.Name = "label6";
+            label6.Size = new Size(84, 30);
+            label6.TabIndex = 15;
+            label6.Text = "Giới tính";
+            label6.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // dtpBirthDate
+            // 
+            dtpBirthDate.CustomFormat = "dd/MM/yyyy";
+            dtpBirthDate.Format = DateTimePickerFormat.Custom;
+            dtpBirthDate.Location = new Point(749, 14);
+            dtpBirthDate.Name = "dtpBirthDate";
+            dtpBirthDate.Size = new Size(146, 30);
+            dtpBirthDate.TabIndex = 14;
+            // 
+            // label5
+            // 
+            label5.Font = new Font("Segoe UI", 10F);
+            label5.ForeColor = Color.FromArgb(73, 52, 45);
+            label5.Location = new Point(657, 14);
+            label5.Name = "label5";
+            label5.Size = new Size(91, 30);
+            label5.TabIndex = 13;
+            label5.Text = "Ngày sinh";
+            label5.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // label4
+            // 
+            label4.Font = new Font("Segoe UI", 10F);
+            label4.ForeColor = Color.FromArgb(73, 52, 45);
+            label4.Location = new Point(323, 98);
+            label4.Name = "label4";
+            label4.Size = new Size(84, 30);
+            label4.TabIndex = 12;
+            label4.Text = "Mật khẩu";
+            label4.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // label
+            // 
+            label.Font = new Font("Segoe UI", 10F);
+            label.ForeColor = Color.FromArgb(73, 52, 45);
+            label.Location = new Point(312, 52);
+            label.Name = "label";
+            label.Size = new Size(126, 30);
+            label.TabIndex = 11;
+            label.Text = "Tên đăng nhập";
+            label.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // txtPassword
+            // 
+            txtPassword.BackColor = Color.White;
+            txtPassword.BorderStyle = BorderStyle.FixedSingle;
+            txtPassword.ForeColor = Color.FromArgb(73, 52, 45);
+            txtPassword.Location = new Point(413, 98);
+            txtPassword.Name = "txtPassword";
+            txtPassword.Size = new Size(215, 30);
+            txtPassword.TabIndex = 10;
+            txtPassword.UseSystemPasswordChar = true;
+            // 
+            // txtUsername
+            // 
+            txtUsername.BackColor = Color.White;
+            txtUsername.BorderStyle = BorderStyle.FixedSingle;
+            txtUsername.ForeColor = Color.FromArgb(73, 52, 45);
+            txtUsername.Location = new Point(444, 54);
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(184, 30);
+            txtUsername.TabIndex = 9;
             // 
             // txtAddress
             // 
             txtAddress.BackColor = Color.White;
             txtAddress.BorderStyle = BorderStyle.FixedSingle;
             txtAddress.ForeColor = Color.FromArgb(73, 52, 45);
-            txtAddress.Location = new Point(555, 50);
+            txtAddress.Location = new Point(399, 14);
             txtAddress.Name = "txtAddress";
-            txtAddress.Size = new Size(302, 30);
+            txtAddress.Size = new Size(229, 30);
             txtAddress.TabIndex = 8;
             // 
             // txtEmail
@@ -289,16 +358,16 @@ namespace LibraryManagement
             txtEmail.BackColor = Color.White;
             txtEmail.BorderStyle = BorderStyle.FixedSingle;
             txtEmail.ForeColor = Color.FromArgb(73, 52, 45);
-            txtEmail.Location = new Point(555, 14);
+            txtEmail.Location = new Point(104, 55);
             txtEmail.Name = "txtEmail";
-            txtEmail.Size = new Size(302, 30);
+            txtEmail.Size = new Size(202, 30);
             txtEmail.TabIndex = 7;
             // 
             // label3
             // 
             label3.Font = new Font("Segoe UI", 10F);
             label3.ForeColor = Color.FromArgb(73, 52, 45);
-            label3.Location = new Point(486, 52);
+            label3.Location = new Point(323, 14);
             label3.Name = "label3";
             label3.Size = new Size(70, 30);
             label3.TabIndex = 6;
@@ -309,7 +378,7 @@ namespace LibraryManagement
             // 
             label2.Font = new Font("Segoe UI", 10F);
             label2.ForeColor = Color.FromArgb(73, 52, 45);
-            label2.Location = new Point(486, 14);
+            label2.Location = new Point(18, 53);
             label2.Name = "label2";
             label2.Size = new Size(54, 30);
             label2.TabIndex = 5;
@@ -321,9 +390,9 @@ namespace LibraryManagement
             txtPhone.BackColor = Color.White;
             txtPhone.BorderStyle = BorderStyle.FixedSingle;
             txtPhone.ForeColor = Color.FromArgb(73, 52, 45);
-            txtPhone.Location = new Point(141, 53);
+            txtPhone.Location = new Point(141, 102);
             txtPhone.Name = "txtPhone";
-            txtPhone.Size = new Size(274, 30);
+            txtPhone.Size = new Size(176, 30);
             txtPhone.TabIndex = 4;
             // 
             // txtFullName
@@ -331,35 +400,21 @@ namespace LibraryManagement
             txtFullName.BackColor = Color.White;
             txtFullName.BorderStyle = BorderStyle.FixedSingle;
             txtFullName.ForeColor = Color.FromArgb(73, 52, 45);
-            txtFullName.Location = new Point(113, 14);
+            txtFullName.Location = new Point(104, 14);
             txtFullName.Name = "txtFullName";
-            txtFullName.Size = new Size(302, 30);
+            txtFullName.Size = new Size(202, 30);
             txtFullName.TabIndex = 3;
             // 
             // label1
             // 
             label1.Font = new Font("Segoe UI", 10F);
             label1.ForeColor = Color.FromArgb(73, 52, 45);
-            label1.Location = new Point(15, 53);
+            label1.Location = new Point(15, 100);
             label1.Name = "label1";
             label1.Size = new Size(120, 30);
             label1.TabIndex = 2;
             label1.Text = "Số điện thoại";
             label1.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // btnRefresh
-            // 
-            btnRefresh.BackColor = Color.FromArgb(235, 96, 80);
-            btnRefresh.Enabled = false;
-            btnRefresh.FlatAppearance.BorderSize = 0;
-            btnRefresh.FlatStyle = FlatStyle.Flat;
-            btnRefresh.ForeColor = Color.White;
-            btnRefresh.Location = new Point(466, 12);
-            btnRefresh.Name = "btnRefresh";
-            btnRefresh.Size = new Size(90, 36);
-            btnRefresh.TabIndex = 28;
-            btnRefresh.Text = "Làm mới";
-            btnRefresh.UseVisualStyleBackColor = false;
             // 
             // UCReader
             // 
@@ -392,11 +447,6 @@ namespace LibraryManagement
         private Button btnEdit;
         private Button btnDelete;
         private DataGridView dgvReaders;
-        private DataGridViewTextBoxColumn colReaderID;
-        private DataGridViewTextBoxColumn colReaderName;
-        private DataGridViewTextBoxColumn colPhone;
-        private DataGridViewTextBoxColumn colEmail;
-        private DataGridViewTextBoxColumn colStatus;
         private Label lblCount;
         private Label lblCardTitle1;
         private Panel pnlCard1;
@@ -409,5 +459,13 @@ namespace LibraryManagement
         private Label label3;
         private TextBox txtPhone;
         private Button btnRefresh;
+        private Label label4;
+        private Label label;
+        private TextBox txtPassword;
+        private TextBox txtUsername;
+        private Label label5;
+        private ComboBox cboGender;
+        private Label label6;
+        private DateTimePicker dtpBirthDate;
     }
 }
