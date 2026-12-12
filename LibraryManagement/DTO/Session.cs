@@ -6,26 +6,29 @@ namespace LibraryManagement.DTO
     public class Session
     {
         public int ID { get; }
+        public int UserID { get; }
         public string Username { get; }
         public string Role { get; }
         public string FullName { get; }
 
-        public Session(int id, string username, string role, string fullName)
+        public Session(int id, int userId, string username, string role, string fullName)
         {
             ID = id;
+            UserID = userId;
             Username = username;
             Role = role;
             FullName = fullName;
         }
 
         public Session(Account account)
-            : this(account.ID, account.Username, account.Role, account.FullName)
+            : this(account.ID, account.UserID, account.Username, account.Role, account.FullName)
         {
         }
 
         //public Session(DataRow row)
         //    : this(
         //        Convert.ToInt32(row["AccountID"]),
+        //        Convert.ToInt32(row["UserID"]),
         //        row["Username"]?.ToString() ?? string.Empty,
         //        row["Role"]?.ToString() ?? string.Empty,
         //        row.Table.Columns.Contains("FullName")

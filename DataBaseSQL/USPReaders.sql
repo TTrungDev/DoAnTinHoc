@@ -37,7 +37,8 @@ AS
 BEGIN
     SELECT Users.UserID, FullName, BirthDate, Gender, PhoneNumber, Email, Address, Balance, CreatedAt
     FROM Users JOIN Accounts ON Accounts.UserID=Users.UserID
-    WHERE Accounts.Role = 'Reader' AND Users.UserID LIKE '%'+@keyword+'%'
+    WHERE Accounts.Role = 'Reader' AND 
+    (Users.UserID LIKE '%'+@keyword+'%' OR FullName LIKE '%'+@keyword+'%')
 END
 GO
 

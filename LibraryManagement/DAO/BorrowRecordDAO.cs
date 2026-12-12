@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
+using System.Text.Json;
 
 namespace LibraryManagement.DAO
 {
@@ -27,10 +29,13 @@ namespace LibraryManagement.DAO
 
         public int CreateBorrowRecord(BorrowRecord record)
         {
-            string query = "EXEC USP_CreateBorrowRecord @readerId , @issuedBy , @borrowDate , @dueDate";
+            // Chuyển danh sách chi tiết mượn sang JSON để truyền vào stored procedure
+            string details = JsonSerializer.Serialize(record.Details.Select(d => new { d.BookID, d.Quantity }));
+            string query = "EXEC USP_CreateBorrowRecord @readerId , @issuedBy , @borrowDate , @dueDate , @details";
 
-            object result = DataProvider.Instance.ExecuteScalar(query, new object[]{ record.ReaderID,record.IssuedBy,record.BorrowDate,record.DueDate});
+            object result = DataProvider.Instance.ExecuteScalar(query, new object[] { record.ReaderID, record.IssuedBy, record.BorrowDate, record.DueDate, details });
 
+            // Nếu tạo phiếu mượn thành công, result là BorrowID mới, tiếp tục thêm BorrowDetails và trừ Books.Available
             return (result != null && result != DBNull.Value) ? Convert.ToInt32(result) : 0;
         }
 
@@ -84,7 +89,7 @@ namespace LibraryManagement.DAO
         //Độc giả có sách quá hạn chưa trả không (nếu có thì không cho mượn)
         public bool HasOverdue(int readerId)
         {
-           string query = "EXEC USP_HasOverdue @readerId";
+            string query = "EXEC USP_HasOverdue @readerId";
             object result = DataProvider.Instance.ExecuteScalar(query, new object[] { readerId });
             return (result != null && result != DBNull.Value) ? Convert.ToInt32(result) > 0 : false;
         }
