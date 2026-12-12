@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Security.Policy;
 
 namespace LibraryManagement.DAO
 {
@@ -35,7 +36,6 @@ namespace LibraryManagement.DAO
         }
 
         //Tìm/lọc/sắp xếp. criteria: ID | Title | Author | Publisher | Category (rỗng = tìm mọi cột). categoryId null = không lọc. sortBy: Title | PublishYear | Quantity
-       
         public List<Book> SearchBooks(string title)
         {
            string query = "EXEC USP_SearchBooks @title";
@@ -62,10 +62,17 @@ namespace LibraryManagement.DAO
         }
 
         //Thêm sách (Available ban đầu = Quantity)
-        public bool AddBook(Book book)
+        public bool AddBook(string title, int categoryID, int authorID, int publisherID, int publishYear, int quantity)
         {
-            string query = "EXEC USP_AddBook @title , @authorId , @publisherId , @categoryId , @publishYear , @quantity";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { book.Title, book.AuthorID, book.PublisherID, book.CategoryID, book.PublishYear, book.Quantity });
+            string query = "EXEC USP_AddBook @title , @categoryID , @authorID , @publisherID , @publishYear , @quantity                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ";
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[]                                                                            {                                   
+                 title,
+                 categoryID,
+                 authorID,
+                 publisherID,
+                 publishYear,
+                 quantity
+            });
             return result > 0;
         }
 
@@ -73,10 +80,9 @@ namespace LibraryManagement.DAO
         
         public bool UpdateBook(Book book)
         {
-            string query = "EXEC USP_UpdateBook @bookId , @title , @authorId , @publisherId , @categoryId , @publishYear , @quantity";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { book.ID, book.Title, book.AuthorID, book.PublisherID, book.CategoryID, book.PublishYear, book.Quantity });
+            string query = "EXEC USP_UpdateBook @bookId , @title , @categoryID , @authorID , @publisherID , @publishYear , @quantity";
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { book.ID, book.Title, book.CategoryID, book.AuthorID, book.PublisherID, book.PublishYear, book.Quantity });
             return result > 0;
-
         }
 
         //Xóa sách; trả false nếu sách đã có trong phiếu mượn

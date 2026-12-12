@@ -18,7 +18,7 @@ namespace LibraryManagement
         public FormDangNhap()
         {
             InitializeComponent();
-
+            this.AcceptButton = btnSignIn;
         }
 
         // 2. Hàm kiểm tra dữ liệu đầu vào (Validation)
@@ -62,8 +62,13 @@ namespace LibraryManagement
                     case "Admin":
                         this.Hide();
                         using (FormAdmin f = new FormAdmin())
-                        {
+                        {   
                             f.ShowDialog();
+                            if (f.isloggedout)
+                            {
+                                txtpassword.Clear();
+                                this.Show();
+                            }
                         }
                         // Chuyển đến FormAdmin
                         break;
@@ -72,6 +77,11 @@ namespace LibraryManagement
                         using(FormLibrarian f = new FormLibrarian())
                         {
                             f.ShowDialog();
+                            if(f.isloggedout)
+                            {   
+                                txtpassword.Clear();
+                                this.Show();
+                            }
                         }
                         // Chuyển đến FormLibrarian
                         break;
@@ -80,6 +90,11 @@ namespace LibraryManagement
                         using(FormReaders f = new FormReaders())
                         {
                             f.ShowDialog();
+                            if (f.isloggedout)
+                            {
+                                txtpassword.Clear();
+                                this.Show();
+                            }
                         }
                         // Chuyển đến FormReaders
                         break;
@@ -106,11 +121,11 @@ namespace LibraryManagement
         {
             if(checkMK.Checked)
             {
-                txtpassword.UseSystemPasswordChar = false; // Hiển thị mật khẩu
+                txtpassword.UseSystemPasswordChar = false;
             }
             else
             {
-                txtpassword.UseSystemPasswordChar = true; // Ẩn mật khẩu
+                txtpassword.UseSystemPasswordChar = true;
             }
         }
     }
