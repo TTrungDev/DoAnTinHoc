@@ -1,8 +1,9 @@
-﻿using System;
+﻿using LibraryManagement.DAO;
+using LibraryManagement.DTO;
+using Microsoft.Data.SqlClient;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
-using LibraryManagement.DAO;
-using LibraryManagement.DTO;
 
 namespace LibraryManagement
 {
@@ -47,7 +48,6 @@ namespace LibraryManagement
             dgvAccounts.DataSource = AccountDAO.Instance.LoadAccountList();
             dgvAccounts.Columns["PasswordHash"].Visible = false;
         }
-
         private void btnSaveSettings_Click(object sender, EventArgs e)
         {
             try
@@ -78,7 +78,102 @@ namespace LibraryManagement
 
         private void btnRestore_Click(object sender, EventArgs e)
         {
+            using OpenFileDialog ofd = new OpenFileDialog();
 
+            ofd.Filter = "Backup Database (*.bak)|*.bak";
+            ofd.Title = "Chọn file khôi phục dữ liệu";
+            if (ofd.ShowDialog() != DialogResult.OK)
+                return;
+            if (MessageBox.Show(
+                "Dữ liệu hiện tại sẽ được thay thế. Bạn có muốn tiếp tục?",
+                "Xác nhận khôi phục",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning) != DialogResult.Yes
+            )
+                return;
+                string connectionString =
+                @"Data Source=(localdb)\MSSQLLocalDB;
+                Initial Catalog=master;
+                Integrated Security=True;
+                TrustServerCertificate=True";
+
+            try
+            {
+                SqlConnection.ClearAllPools();
+
+                using SqlConnection conn =
+                    new SqlConnection(connectionString);
+
+                conn.Open();
+
+                using SqlCommand cmd = conn.CreateCommand();
+
+                cmd.CommandTimeout = 0;
+                cmd.Parameters.AddWithValue("@path", ofd.FileName);
+
+                // Kiểm tra file sao lưu
+                cmd.CommandText = "RESTORE HEADERONLY FROM DISK = @path";
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (!reader.Read() ||
+                        reader["DatabaseName"].ToString() != "LibraryManagement" ||
+                        Convert.ToInt32(reader["BackupType"]) != 1)
+                    {
+                        throw new Exception("File sao lưu không phù hợp.");
+                    }
+                }
+                cmd.CommandText = "RESTORE VERIFYONLY FROM DISK = @path";
+                cmd.ExecuteNonQuery();
+               // Sao lưu dữ liệu hiện tại để dự phòng
+                string safetyPath = Path.Combine(Path.GetDirectoryName(ofd.FileName)!,
+                    $"LibraryManagement_BeforeRestore_{Guid.NewGuid():N}.bak");
+                     cmd.Parameters.AddWithValue("@safetyPath", safetyPath);
+                     cmd.CommandText = @"
+                    BACKUP DATABASE [LibraryManagement]
+                    TO DISK = @safetyPath
+                    WITH COPY_ONLY, CHECKSUM";
+                     cmd.ExecuteNonQuery();
+                // Chuyển database sang chế độ một người dùng
+                    cmd.CommandText = @"
+                    ALTER DATABASE [LibraryManagement]
+                    SET SINGLE_USER WITH ROLLBACK IMMEDIATE";
+                cmd.ExecuteNonQuery();
+                try
+                {
+                    // Khôi phục database
+                    cmd.CommandText = @"
+                RESTORE DATABASE [LibraryManagement]
+                FROM DISK = @path
+                WITH REPLACE, RECOVERY";
+
+                    cmd.ExecuteNonQuery();
+                }
+                finally
+                {
+                    // Cho phép nhiều người dùng truy cập lại
+                    cmd.CommandText = @"
+                ALTER DATABASE [LibraryManagement]
+                SET MULTI_USER";
+
+                    cmd.ExecuteNonQuery();
+                }
+
+                MessageBox.Show(
+                    "Khôi phục dữ liệu thành công!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Lỗi khôi phục: " + ex.Message,
+                    "Lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
         }
 
         private void btnChangePassword_Click(object sender, EventArgs e)
