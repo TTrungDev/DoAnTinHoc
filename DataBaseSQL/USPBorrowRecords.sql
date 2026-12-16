@@ -182,3 +182,52 @@ BEGIN
     SELECT @borrowId;
 END
 GO
+
+CREATE PROC USP_ThongKeLuotMuonTheoThang
+@Nam int,
+@SoThang int
+AS
+BEGIN
+    SELECT MONTH(br.BorrowDate) AS Thang, COUNT(*) AS SoLuotMuon
+    FROM BorrowRecords br
+    Join BorrowDetails bd ON br.BorrowID = bd.BorrowID
+    WHERE YEAR(br.BorrowDate) = @Nam AND MONTH(br.BorrowDate) <= @SoThang
+    Group by MONTH(br.BorrowDate)
+END
+GO
+
+CREATE PROC USP_ThongKeTheLoaiSach
+    @Nam INT
+AS
+BEGIN
+    SELECT c.CategoryName, COUNT(bd.BookID) AS SoLuong
+    FROM BorrowDetails bd
+    JOIN BorrowRecords br ON bd.BorrowID = br.BorrowID
+    JOIN Books b ON bd.BookID = b.BookID
+    JOIN Categories c ON b.CategoryID = c.CategoryID
+    WHERE YEAR(br.BorrowDate) = @Nam
+    GROUP BY c.CategoryName
+    ORDER BY SoLuong DESC
+END
+GO
+
+CREATE PROC USP_ThongKeSachMuonNhieu
+    @Nam INT
+AS
+BEGIN
+    SELECT TOP 10
+        b.BookID,
+        b.Title,
+        b.AuthorID,
+        c.CategoryName,
+        COUNT(bd.BookID) AS BorrowCount
+    FROM BorrowDetails bd
+    JOIN BorrowRecords br ON bd.BorrowID = br.BorrowID
+    JOIN Books b ON bd.BookID = b.BookID
+    LEFT JOIN Categories c ON b.CategoryID = c.CategoryID
+    WHERE YEAR(br.BorrowDate) = @Nam
+    GROUP BY b.BookID, b.Title, b.AuthorID, c.CategoryName
+    ORDER BY BorrowCount DESC
+END
+GO
+
