@@ -14,7 +14,7 @@ BEGIN
 END
 GO
 
-CREATE PROC USP_GetSettingValue
+CREATE OR ALTER PROC USP_GetSettingValue
     @SettingKey VARCHAR(100)
 AS
 BEGIN
