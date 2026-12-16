@@ -23,8 +23,8 @@ namespace LibraryManagement
             pnlCategoryChart = new Panel();
             lblCategory = new Label();
             pnlTopBooks = new Panel();
-            lblTop = new Label();
             dgvTopBooks = new DataGridView();
+            lblTop = new Label();
             pnlMonthlyChart.SuspendLayout();
             pnlCategoryChart.SuspendLayout();
             pnlTopBooks.SuspendLayout();
@@ -35,7 +35,7 @@ namespace LibraryManagement
             // 
             lblTitle.Font = new Font("Segoe UI", 23F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(235, 96, 80);
-            lblTitle.Location = new Point(20, 20);
+            lblTitle.Location = new Point(17, 20);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(932, 92);
             lblTitle.TabIndex = 0;
@@ -44,7 +44,6 @@ namespace LibraryManagement
             // 
             // pnlMonthlyChart
             // 
-            pnlMonthlyChart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlMonthlyChart.BackColor = Color.FromArgb(255, 252, 250);
             pnlMonthlyChart.Controls.Add(lblMonthly);
             pnlMonthlyChart.Location = new Point(20, 115);
@@ -66,7 +65,7 @@ namespace LibraryManagement
             // 
             // pnlCategoryChart
             // 
-            pnlCategoryChart.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pnlCategoryChart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlCategoryChart.BackColor = Color.FromArgb(255, 252, 250);
             pnlCategoryChart.Controls.Add(lblCategory);
             pnlCategoryChart.Location = new Point(561, 115);
@@ -90,23 +89,12 @@ namespace LibraryManagement
             // 
             pnlTopBooks.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlTopBooks.BackColor = Color.FromArgb(255, 252, 250);
-            pnlTopBooks.Controls.Add(lblTop);
             pnlTopBooks.Controls.Add(dgvTopBooks);
+            pnlTopBooks.Controls.Add(lblTop);
             pnlTopBooks.Location = new Point(20, 425);
             pnlTopBooks.Name = "pnlTopBooks";
             pnlTopBooks.Size = new Size(932, 200);
             pnlTopBooks.TabIndex = 4;
-            // 
-            // lblTop
-            // 
-            lblTop.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblTop.ForeColor = Color.FromArgb(73, 52, 45);
-            lblTop.Location = new Point(15, 10);
-            lblTop.Name = "lblTop";
-            lblTop.Size = new Size(900, 33);
-            lblTop.TabIndex = 0;
-            lblTop.Text = "Sách được mượn nhiều";
-            lblTop.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // dgvTopBooks
             // 
@@ -149,6 +137,17 @@ namespace LibraryManagement
             dgvTopBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvTopBooks.Size = new Size(902, 137);
             dgvTopBooks.TabIndex = 1;
+            // 
+            // lblTop
+            // 
+            lblTop.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblTop.ForeColor = Color.FromArgb(73, 52, 45);
+            lblTop.Location = new Point(15, 10);
+            lblTop.Name = "lblTop";
+            lblTop.Size = new Size(900, 33);
+            lblTop.TabIndex = 0;
+            lblTop.Text = "Sách được mượn nhiều";
+            lblTop.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // UCStatistical
             // 

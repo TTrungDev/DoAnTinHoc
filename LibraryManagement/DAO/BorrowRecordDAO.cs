@@ -101,5 +101,16 @@ namespace LibraryManagement.DAO
             object result = DataProvider.Instance.ExecuteScalar(query, new object[] { bookId });
             return (result != null && result != DBNull.Value) ? Convert.ToInt32(result) : 0;
         }
+
+        internal object? GetTopBorrowedBooks(int year)
+        {
+            string query = "EXEC USP_ThongKeSachMuonNhieu @Nam";
+            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { year });
+            return data.Rows.Cast<DataRow>().Select(row => new
+            {
+                Title = row["Title"].ToString() ?? "khac",
+                BorrowCount = Convert.ToInt32(row["BorrowCount"])
+            }).ToList();
+        }
     }
 }
