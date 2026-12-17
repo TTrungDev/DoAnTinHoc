@@ -14,27 +14,22 @@ namespace LibraryManagement
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             lblTitle = new Label();
             lblDemo = new Label();
             pnlList = new Panel();
             lblListTitle = new Label();
-            txtSearch = new TextBox();
-            btnSearch = new Button();
+            txtFindReader = new TextBox();
+            btnFindReader = new Button();
             btnRefresh = new Button();
-            btnReturn = new Button();
+            btnConfirmReturn = new Button();
             btnDetail = new Button();
-            dataGridView1 = new DataGridView();
-            colBorrowID = new DataGridViewTextBoxColumn();
-            colReader = new DataGridViewTextBoxColumn();
-            colBook = new DataGridViewTextBoxColumn();
-            colDue = new DataGridViewTextBoxColumn();
-            colStatus = new DataGridViewTextBoxColumn();
+            dgvBorrowRecord = new DataGridView();
             lblCount = new Label();
             pnlList.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvBorrowRecord).BeginInit();
             SuspendLayout();
             // 
             // lblTitle
@@ -66,12 +61,12 @@ namespace LibraryManagement
             pnlList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlList.BackColor = Color.FromArgb(255, 252, 250);
             pnlList.Controls.Add(lblListTitle);
-            pnlList.Controls.Add(txtSearch);
-            pnlList.Controls.Add(btnSearch);
+            pnlList.Controls.Add(txtFindReader);
+            pnlList.Controls.Add(btnFindReader);
             pnlList.Controls.Add(btnRefresh);
-            pnlList.Controls.Add(btnReturn);
+            pnlList.Controls.Add(btnConfirmReturn);
             pnlList.Controls.Add(btnDetail);
-            pnlList.Controls.Add(dataGridView1);
+            pnlList.Controls.Add(dgvBorrowRecord);
             pnlList.Controls.Add(lblCount);
             pnlList.Location = new Point(20, 110);
             pnlList.Name = "pnlList";
@@ -89,33 +84,33 @@ namespace LibraryManagement
             lblListTitle.Text = "Danh sách trả sách";
             lblListTitle.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // txtSearch
+            // txtFindReader
             // 
-            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtSearch.BorderStyle = BorderStyle.FixedSingle;
-            txtSearch.Font = new Font("Segoe UI", 10F);
-            txtSearch.ForeColor = Color.FromArgb(73, 52, 45);
-            txtSearch.Location = new Point(15, 60);
-            txtSearch.Name = "txtSearch";
-            txtSearch.PlaceholderText = "Nhập từ khóa...";
-            txtSearch.Size = new Size(490, 30);
-            txtSearch.TabIndex = 1;
+            txtFindReader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtFindReader.BorderStyle = BorderStyle.FixedSingle;
+            txtFindReader.Font = new Font("Segoe UI", 10F);
+            txtFindReader.ForeColor = Color.FromArgb(73, 52, 45);
+            txtFindReader.Location = new Point(15, 60);
+            txtFindReader.Name = "txtFindReader";
+            txtFindReader.PlaceholderText = "Nhập từ khóa...";
+            txtFindReader.Size = new Size(490, 30);
+            txtFindReader.TabIndex = 1;
             // 
-            // btnSearch
+            // btnFindReader
             // 
-            btnSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnSearch.BackColor = Color.FromArgb(235, 96, 80);
-            btnSearch.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
-            btnSearch.FlatAppearance.BorderSize = 0;
-            btnSearch.FlatStyle = FlatStyle.Flat;
-            btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(520, 58);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(115, 36);
-            btnSearch.TabIndex = 2;
-            btnSearch.Text = "Tìm kiếm";
-            btnSearch.UseVisualStyleBackColor = false;
-            btnSearch.Click += btnSearch_Click;
+            btnFindReader.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnFindReader.BackColor = Color.FromArgb(235, 96, 80);
+            btnFindReader.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            btnFindReader.FlatAppearance.BorderSize = 0;
+            btnFindReader.FlatStyle = FlatStyle.Flat;
+            btnFindReader.ForeColor = Color.White;
+            btnFindReader.Location = new Point(520, 58);
+            btnFindReader.Name = "btnFindReader";
+            btnFindReader.Size = new Size(115, 36);
+            btnFindReader.TabIndex = 2;
+            btnFindReader.Text = "Tìm kiếm";
+            btnFindReader.UseVisualStyleBackColor = false;
+            btnFindReader.Click += btnFindReader_Click;
             // 
             // btnRefresh
             // 
@@ -132,25 +127,24 @@ namespace LibraryManagement
             btnRefresh.UseVisualStyleBackColor = false;
             btnRefresh.Click += btnRefresh_Click;
             // 
-            // btnReturn
+            // btnConfirmReturn
             // 
-            btnReturn.BackColor = Color.FromArgb(235, 96, 80);
-            btnReturn.Enabled = false;
-            btnReturn.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
-            btnReturn.FlatAppearance.BorderSize = 0;
-            btnReturn.FlatStyle = FlatStyle.Flat;
-            btnReturn.ForeColor = Color.White;
-            btnReturn.Location = new Point(15, 108);
-            btnReturn.Name = "btnReturn";
-            btnReturn.Size = new Size(135, 36);
-            btnReturn.TabIndex = 4;
-            btnReturn.Text = "Xác nhận trả";
-            btnReturn.UseVisualStyleBackColor = false;
+            btnConfirmReturn.BackColor = Color.FromArgb(235, 96, 80);
+            btnConfirmReturn.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
+            btnConfirmReturn.FlatAppearance.BorderSize = 0;
+            btnConfirmReturn.FlatStyle = FlatStyle.Flat;
+            btnConfirmReturn.ForeColor = Color.White;
+            btnConfirmReturn.Location = new Point(15, 108);
+            btnConfirmReturn.Name = "btnConfirmReturn";
+            btnConfirmReturn.Size = new Size(135, 36);
+            btnConfirmReturn.TabIndex = 4;
+            btnConfirmReturn.Text = "Xác nhận trả";
+            btnConfirmReturn.UseVisualStyleBackColor = false;
+            btnConfirmReturn.Click += btnConfirmReturn_Click;
             // 
             // btnDetail
             // 
             btnDetail.BackColor = Color.FromArgb(255, 252, 250);
-            btnDetail.Enabled = false;
             btnDetail.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
             btnDetail.FlatStyle = FlatStyle.Flat;
             btnDetail.ForeColor = Color.FromArgb(73, 52, 45);
@@ -160,88 +154,48 @@ namespace LibraryManagement
             btnDetail.TabIndex = 5;
             btnDetail.Text = "Chi tiết";
             btnDetail.UseVisualStyleBackColor = false;
+            btnDetail.Click += btnDetail_Click;
             // 
-            // dataGridView1
+            // dgvBorrowRecord
             // 
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(255, 245, 238);
-            dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
-            dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.BackgroundColor = Color.White;
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(235, 96, 80);
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dataGridViewCellStyle5.ForeColor = Color.White;
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
-            dataGridView1.ColumnHeadersHeight = 38;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { colBorrowID, colReader, colBook, colDue, colStatus });
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = SystemColors.Window;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle6.ForeColor = Color.FromArgb(73, 52, 45);
-            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(250, 219, 216);
-            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(73, 52, 45);
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle6;
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.GridColor = Color.FromArgb(234, 217, 204);
-            dataGridView1.Location = new Point(15, 160);
-            dataGridView1.MultiSelect = false;
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.RowTemplate.Height = 35;
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(902, 300);
-            dataGridView1.TabIndex = 6;
-            // 
-            // colBorrowID
-            // 
-            colBorrowID.HeaderText = "Mã phiếu";
-            colBorrowID.MinimumWidth = 6;
-            colBorrowID.Name = "colBorrowID";
-            colBorrowID.ReadOnly = true;
-            colBorrowID.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colReader
-            // 
-            colReader.HeaderText = "Độc giả";
-            colReader.MinimumWidth = 6;
-            colReader.Name = "colReader";
-            colReader.ReadOnly = true;
-            colReader.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colBook
-            // 
-            colBook.HeaderText = "Tên sách";
-            colBook.MinimumWidth = 6;
-            colBook.Name = "colBook";
-            colBook.ReadOnly = true;
-            colBook.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colDue
-            // 
-            colDue.HeaderText = "Hạn trả";
-            colDue.MinimumWidth = 6;
-            colDue.Name = "colDue";
-            colDue.ReadOnly = true;
-            colDue.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colStatus
-            // 
-            colStatus.HeaderText = "Tình trạng";
-            colStatus.MinimumWidth = 6;
-            colStatus.Name = "colStatus";
-            colStatus.ReadOnly = true;
-            colStatus.SortMode = DataGridViewColumnSortMode.NotSortable;
+            dgvBorrowRecord.AllowUserToAddRows = false;
+            dgvBorrowRecord.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(255, 245, 238);
+            dgvBorrowRecord.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dgvBorrowRecord.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvBorrowRecord.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvBorrowRecord.BackgroundColor = Color.White;
+            dgvBorrowRecord.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvBorrowRecord.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvBorrowRecord.ColumnHeadersHeight = 38;
+            dgvBorrowRecord.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(250, 219, 216);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvBorrowRecord.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvBorrowRecord.EnableHeadersVisualStyles = false;
+            dgvBorrowRecord.GridColor = Color.FromArgb(234, 217, 204);
+            dgvBorrowRecord.Location = new Point(15, 160);
+            dgvBorrowRecord.MultiSelect = false;
+            dgvBorrowRecord.Name = "dgvBorrowRecord";
+            dgvBorrowRecord.ReadOnly = true;
+            dgvBorrowRecord.RowHeadersVisible = false;
+            dgvBorrowRecord.RowHeadersWidth = 51;
+            dgvBorrowRecord.RowTemplate.Height = 35;
+            dgvBorrowRecord.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvBorrowRecord.Size = new Size(902, 300);
+            dgvBorrowRecord.TabIndex = 6;
             // 
             // lblCount
             // 
@@ -268,7 +222,7 @@ namespace LibraryManagement
             Size = new Size(972, 653);
             pnlList.ResumeLayout(false);
             pnlList.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvBorrowRecord).EndInit();
             ResumeLayout(false);
         }
         #endregion
@@ -276,17 +230,12 @@ namespace LibraryManagement
         private Label lblDemo = null!;
         private Panel pnlList = null!;
         private Label lblListTitle = null!;
-        private TextBox txtSearch = null!;
-        private Button btnSearch = null!;
+        private TextBox txtFindReader = null!;
+        private Button btnFindReader = null!;
         private Button btnRefresh = null!;
-        private Button btnReturn = null!;
+        private Button btnConfirmReturn = null!;
         private Button btnDetail = null!;
-        private DataGridView dataGridView1 = null!;
-        private DataGridViewTextBoxColumn colBorrowID = null!;
-        private DataGridViewTextBoxColumn colReader = null!;
-        private DataGridViewTextBoxColumn colBook = null!;
-        private DataGridViewTextBoxColumn colDue = null!;
-        private DataGridViewTextBoxColumn colStatus = null!;
+        private DataGridView dgvBorrowRecord = null!;
         private Label lblCount = null!;
     }
 }

@@ -30,6 +30,54 @@ BEGIN
 END
 GO
 
+-- Các phiếu mượn chưa trả 
+CREATE OR ALTER PROCEDURE USP_GetUnreturnedRecords
+AS
+BEGIN
+    SELECT r.BorrowID, r.UserID, r.IssuedBy, r.BorrowDate, r.DueDate,
+           u.FullName AS ReaderName, s.FullName AS IssuedByName
+    FROM BorrowRecords r
+    JOIN Users u ON u.UserID = r.UserID
+    JOIN Users s ON s.UserID = r.IssuedBy
+    WHERE EXISTS 
+          (
+              SELECT 1 
+              FROM BorrowDetails d 
+              WHERE d.BorrowID = r.BorrowID AND d.ReturnDate IS NULL
+          )
+END
+GO
+
+-- Phiếu mượn chưa trả của 1 độc giả
+CREATE OR ALTER PROC USP_SearchUnreturnedRecordsByReader 
+@keyword NVARCHAR(100)
+AS
+BEGIN
+    SELECT r.BorrowID, r.UserID, r.IssuedBy, r.BorrowDate, r.DueDate,
+           u.FullName AS ReaderName, s.FullName AS IssuedByName
+    FROM BorrowRecords r
+    JOIN Users u ON u.UserID = r.UserID
+    JOIN Users s ON s.UserID = r.IssuedBy
+    WHERE u.FullName LIKE '%' + @keyword + '%'
+            AND EXISTS 
+            (
+                SELECT 1 
+                FROM BorrowDetails d 
+                WHERE d.BorrowID = r.BorrowID AND d.ReturnDate IS NULL
+            )
+END
+GO
+
+CREATE OR ALTER PROC USP_UpdateReturnStatus
+@BorrowID INT
+AS
+BEGIN
+    UPDATE BorrowDetails
+    SET ReturnDate = GETDATE()
+    WHERE BorrowID = @BorrowID;
+END
+GO
+
 -- Trả sách: ghi ReturnDate + FineAmount, cộng lại Available, trừ phạt vào quỹ,
 -- ghi WalletTransactions. Tất cả trong 1 transaction, lỗi thì THROW.
 -- @detailIds: các DetailID cách nhau dấu phẩy, ví dụ '3,4,7'
