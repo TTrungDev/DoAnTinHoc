@@ -51,6 +51,42 @@ namespace LibraryManagement.DAO
             return unreturnedDetails;
         }
 
+        //Lấy các phiếu mượn chưa trả 
+        public List<BorrowRecord> GetUnreturnedRecords()
+        {
+            List<BorrowRecord> BorrowRecords = new List<BorrowRecord>();
+            string query = "EXEC USP_GetUnreturnedRecords";
+            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] {});
+            foreach (DataRow item in data.Rows)
+            {
+                BorrowRecord record = new BorrowRecord(item);
+                BorrowRecords.Add(record);
+            }
+            return BorrowRecords;
+        }
+
+        //Tìm phiếu mượn theo tên độc giả (có ReaderName, IssuedByName), mới nhất trước
+        public List<BorrowRecord> SearchUnreturnedRecordsByReader(string keyword)
+        {
+            List<BorrowRecord> BorrowRecords = new List<BorrowRecord>();
+            string query = "EXEC USP_SearchUnreturnedRecordsByReader @keyword";
+            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { keyword });
+            foreach (DataRow item in data.Rows)
+            {
+                BorrowRecord record = new BorrowRecord(item);
+                BorrowRecords.Add(record);
+            }
+            return BorrowRecords;
+        }
+
+        // Cập nhật trạng thái trả sách trong cơ sở dữ liệu
+        public bool UpdateReturnStatus(int borrowId)
+        {
+            string query = "EXEC USP_UpdateReturnStatus @borrowId";
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { borrowId });
+            return result > 0;
+        }
+
         //Tiền phạt = số ngày trễ x FinePerDay (lấy từ Settings). Không trễ trả 0
         public decimal CalculateFine(DateTime dueDate, DateTime returnDate)
         {
