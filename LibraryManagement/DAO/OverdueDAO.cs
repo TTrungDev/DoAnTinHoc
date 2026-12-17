@@ -37,17 +37,23 @@ namespace LibraryManagement.DAO
         }
 
         //Tìm trong danh sách quá hạn theo tên độc giả hoặc tên sách
-        public List<OverdueItem> SearchOverdue(string ReaderName, string BookTitle)
+        public List<OverdueItem> SearchOverdueByReader(string keyword)
         {
             List<OverdueItem> overdueItems = new List<OverdueItem>();
-            string query = "EXEC USP_SearchOverdue @ReaderName , @BookTitle";
-            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { ReaderName, BookTitle });
+            string query = "EXEC USP_SearchOverdueByReader @keyword";
+            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { keyword });
             foreach (DataRow item in data.Rows)
             {
                 OverdueItem overdueItem = new OverdueItem(item);
                 overdueItems.Add(overdueItem);
             }
             return overdueItems;
+        }
+        // Cập nhật tiền phạt cho một phiếu mượn quá hạn
+        public void UpdateFineAmount()
+        {
+            string query = "EXEC USP_UpdateFineForOverdue";
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] {});
         }
     }
 }
