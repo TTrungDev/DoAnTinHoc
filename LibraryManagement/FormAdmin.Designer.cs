@@ -183,6 +183,7 @@ namespace LibraryManagement
             rdoNavStatistical.Text = "Thống Kê";
             rdoNavStatistical.TextAlign = ContentAlignment.MiddleCenter;
             rdoNavStatistical.UseVisualStyleBackColor = false;
+            rdoNavStatistical.CheckedChanged += rdoNavStatistical_CheckedChanged;
             // 
             // rdoNavSettings
             // 
@@ -221,12 +222,12 @@ namespace LibraryManagement
             // pnlMain
             // 
             pnlMain.BackColor = Color.FromArgb(255, 245, 238);
+            pnlMain.Controls.Add(ucStatistical1);
+            pnlMain.Controls.Add(ucAdminSettings1);
             pnlMain.Controls.Add(ucHome1);
             pnlMain.Controls.Add(ucReader1);
             pnlMain.Controls.Add(ucBook1);
             pnlMain.Controls.Add(ucBorrowRecord1);
-            pnlMain.Controls.Add(ucStatistical1);
-            pnlMain.Controls.Add(ucAdminSettings1);
             pnlMain.Dock = DockStyle.Fill;
             pnlMain.Location = new Point(190, 0);
             pnlMain.Name = "pnlMain";
