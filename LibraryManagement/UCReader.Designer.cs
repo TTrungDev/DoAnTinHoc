@@ -18,7 +18,6 @@ namespace LibraryManagement
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             lblTitle = new Label();
-            lblDemo = new Label();
             pnlReadersList = new Panel();
             btnRefresh = new Button();
             txtSearch = new TextBox();
@@ -60,17 +59,6 @@ namespace LibraryManagement
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Quản lý độc giả";
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblDemo
-            // 
-            lblDemo.Font = new Font("Segoe UI", 10F);
-            lblDemo.ForeColor = Color.FromArgb(73, 52, 45);
-            lblDemo.Location = new Point(22, 72);
-            lblDemo.Name = "lblDemo";
-            lblDemo.Size = new Size(900, 28);
-            lblDemo.TabIndex = 1;
-            lblDemo.Text = "Giao diện mẫu — chưa kết nối cơ sở dữ liệu";
-            lblDemo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlReadersList
             // 
@@ -423,7 +411,6 @@ namespace LibraryManagement
             AutoScroll = true;
             BackColor = Color.FromArgb(255, 245, 238);
             Controls.Add(lblTitle);
-            Controls.Add(lblDemo);
             Controls.Add(pnlCard1);
             Controls.Add(pnlReadersList);
             Font = new Font("Segoe UI", 10F);
@@ -439,7 +426,6 @@ namespace LibraryManagement
         }
         #endregion
         private Label lblTitle;
-        private Label lblDemo;
         private Panel pnlReadersList;
         private TextBox txtSearch;
         private Button btnSearch;

@@ -22,22 +22,12 @@ namespace LibraryManagement
             lblDemo = new Label();
             panel4 = new Panel();
             lblSearchTitle = new Label();
-            rdoSearchName = new RadioButton();
-            rdoSearchAuthor = new RadioButton();
-            rdoSearchCategory = new RadioButton();
             txtBookSearch = new TextBox();
             btnSearchBook = new Button();
             btnResetSearch = new Button();
             panel5 = new Panel();
             lblListTitle = new Label();
             dgvBooks = new DataGridView();
-            colBookID = new DataGridViewTextBoxColumn();
-            colBookName = new DataGridViewTextBoxColumn();
-            colAuthor = new DataGridViewTextBoxColumn();
-            colCategory = new DataGridViewTextBoxColumn();
-            colQuantity = new DataGridViewTextBoxColumn();
-            colStatus = new DataGridViewTextBoxColumn();
-            lblBookCount = new Label();
             panel4.SuspendLayout();
             panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBooks).BeginInit();
@@ -62,7 +52,7 @@ namespace LibraryManagement
             lblDemo.Name = "lblDemo";
             lblDemo.Size = new Size(920, 30);
             lblDemo.TabIndex = 2;
-            lblDemo.Text = "Tìm theo tên sách, tác giả hoặc thể loại • Dữ liệu minh họa";
+            lblDemo.Text = "Tìm theo tên sách, tác giả hoặc thể loại";
             lblDemo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // panel4
@@ -70,9 +60,6 @@ namespace LibraryManagement
             panel4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel4.BackColor = Color.FromArgb(255, 252, 250);
             panel4.Controls.Add(lblSearchTitle);
-            panel4.Controls.Add(rdoSearchName);
-            panel4.Controls.Add(rdoSearchAuthor);
-            panel4.Controls.Add(rdoSearchCategory);
             panel4.Controls.Add(txtBookSearch);
             panel4.Controls.Add(btnSearchBook);
             panel4.Controls.Add(btnResetSearch);
@@ -92,62 +79,6 @@ namespace LibraryManagement
             lblSearchTitle.Text = "Tìm kiếm sách";
             lblSearchTitle.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // rdoSearchName
-            // 
-            rdoSearchName.Appearance = Appearance.Button;
-            rdoSearchName.BackColor = Color.FromArgb(255, 252, 250);
-            rdoSearchName.Checked = true;
-            rdoSearchName.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
-            rdoSearchName.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
-            rdoSearchName.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
-            rdoSearchName.FlatStyle = FlatStyle.Flat;
-            rdoSearchName.ForeColor = Color.FromArgb(73, 52, 45);
-            rdoSearchName.Location = new Point(15, 43);
-            rdoSearchName.Name = "rdoSearchName";
-            rdoSearchName.Size = new Size(125, 34);
-            rdoSearchName.TabIndex = 5;
-            rdoSearchName.TabStop = true;
-            rdoSearchName.Text = "Tên sách";
-            rdoSearchName.TextAlign = ContentAlignment.MiddleCenter;
-            rdoSearchName.UseVisualStyleBackColor = false;
-            rdoSearchName.CheckedChanged += SearchMode_CheckedChanged;
-            // 
-            // rdoSearchAuthor
-            // 
-            rdoSearchAuthor.Appearance = Appearance.Button;
-            rdoSearchAuthor.BackColor = Color.FromArgb(255, 252, 250);
-            rdoSearchAuthor.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
-            rdoSearchAuthor.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
-            rdoSearchAuthor.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
-            rdoSearchAuthor.FlatStyle = FlatStyle.Flat;
-            rdoSearchAuthor.ForeColor = Color.FromArgb(73, 52, 45);
-            rdoSearchAuthor.Location = new Point(150, 43);
-            rdoSearchAuthor.Name = "rdoSearchAuthor";
-            rdoSearchAuthor.Size = new Size(125, 34);
-            rdoSearchAuthor.TabIndex = 6;
-            rdoSearchAuthor.Text = "Tác giả";
-            rdoSearchAuthor.TextAlign = ContentAlignment.MiddleCenter;
-            rdoSearchAuthor.UseVisualStyleBackColor = false;
-            rdoSearchAuthor.CheckedChanged += SearchMode_CheckedChanged;
-            // 
-            // rdoSearchCategory
-            // 
-            rdoSearchCategory.Appearance = Appearance.Button;
-            rdoSearchCategory.BackColor = Color.FromArgb(255, 252, 250);
-            rdoSearchCategory.FlatAppearance.BorderColor = Color.FromArgb(234, 217, 204);
-            rdoSearchCategory.FlatAppearance.CheckedBackColor = Color.FromArgb(250, 219, 216);
-            rdoSearchCategory.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 235, 229);
-            rdoSearchCategory.FlatStyle = FlatStyle.Flat;
-            rdoSearchCategory.ForeColor = Color.FromArgb(73, 52, 45);
-            rdoSearchCategory.Location = new Point(285, 43);
-            rdoSearchCategory.Name = "rdoSearchCategory";
-            rdoSearchCategory.Size = new Size(125, 34);
-            rdoSearchCategory.TabIndex = 7;
-            rdoSearchCategory.Text = "Thể loại";
-            rdoSearchCategory.TextAlign = ContentAlignment.MiddleCenter;
-            rdoSearchCategory.UseVisualStyleBackColor = false;
-            rdoSearchCategory.CheckedChanged += SearchMode_CheckedChanged;
-            // 
             // txtBookSearch
             // 
             txtBookSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -159,7 +90,6 @@ namespace LibraryManagement
             txtBookSearch.Name = "txtBookSearch";
             txtBookSearch.Size = new Size(635, 32);
             txtBookSearch.TabIndex = 8;
-            txtBookSearch.KeyDown += txtBookSearch_KeyDown;
             // 
             // btnSearchBook
             // 
@@ -197,7 +127,6 @@ namespace LibraryManagement
             panel5.BackColor = Color.FromArgb(255, 252, 250);
             panel5.Controls.Add(lblListTitle);
             panel5.Controls.Add(dgvBooks);
-            panel5.Controls.Add(lblBookCount);
             panel5.Location = new Point(20, 258);
             panel5.Name = "panel5";
             panel5.Size = new Size(930, 365);
@@ -234,7 +163,6 @@ namespace LibraryManagement
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvBooks.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvBooks.ColumnHeadersHeight = 40;
-            dgvBooks.Columns.AddRange(new DataGridViewColumn[] { colBookID, colBookName, colAuthor, colCategory, colQuantity, colStatus });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -255,64 +183,6 @@ namespace LibraryManagement
             dgvBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvBooks.Size = new Size(900, 267);
             dgvBooks.TabIndex = 13;
-            dgvBooks.CellFormatting += dgvBooks_CellFormatting;
-            // 
-            // colBookID
-            // 
-            colBookID.FillWeight = 65F;
-            colBookID.HeaderText = "Mã sách";
-            colBookID.MinimumWidth = 6;
-            colBookID.Name = "colBookID";
-            colBookID.ReadOnly = true;
-            // 
-            // colBookName
-            // 
-            colBookName.FillWeight = 160F;
-            colBookName.HeaderText = "Tên sách";
-            colBookName.MinimumWidth = 6;
-            colBookName.Name = "colBookName";
-            colBookName.ReadOnly = true;
-            // 
-            // colAuthor
-            // 
-            colAuthor.FillWeight = 115F;
-            colAuthor.HeaderText = "Tác giả";
-            colAuthor.MinimumWidth = 6;
-            colAuthor.Name = "colAuthor";
-            colAuthor.ReadOnly = true;
-            // 
-            // colCategory
-            // 
-            colCategory.FillWeight = 95F;
-            colCategory.HeaderText = "Thể loại";
-            colCategory.MinimumWidth = 6;
-            colCategory.Name = "colCategory";
-            colCategory.ReadOnly = true;
-            // 
-            // colQuantity
-            // 
-            colQuantity.FillWeight = 65F;
-            colQuantity.HeaderText = "Còn lại";
-            colQuantity.MinimumWidth = 6;
-            colQuantity.Name = "colQuantity";
-            colQuantity.ReadOnly = true;
-            // 
-            // colStatus
-            // 
-            colStatus.HeaderText = "Trạng thái";
-            colStatus.MinimumWidth = 6;
-            colStatus.Name = "colStatus";
-            colStatus.ReadOnly = true;
-            // 
-            // lblBookCount
-            // 
-            lblBookCount.Font = new Font("Segoe UI", 10F);
-            lblBookCount.ForeColor = Color.FromArgb(111, 100, 95);
-            lblBookCount.Location = new Point(15, 327);
-            lblBookCount.Name = "lblBookCount";
-            lblBookCount.Size = new Size(900, 28);
-            lblBookCount.TabIndex = 20;
-            lblBookCount.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // UCSearchBooks
             // 
@@ -341,21 +211,11 @@ namespace LibraryManagement
         private Label lblDemo = null!;
         private Panel panel4 = null!;
         private Label lblSearchTitle = null!;
-        private RadioButton rdoSearchName = null!;
-        private RadioButton rdoSearchAuthor = null!;
-        private RadioButton rdoSearchCategory = null!;
         private TextBox txtBookSearch = null!;
         private Button btnSearchBook = null!;
         private Button btnResetSearch = null!;
         private Panel panel5 = null!;
         private Label lblListTitle = null!;
         private DataGridView dgvBooks = null!;
-        private DataGridViewTextBoxColumn colBookID = null!;
-        private DataGridViewTextBoxColumn colBookName = null!;
-        private DataGridViewTextBoxColumn colAuthor = null!;
-        private DataGridViewTextBoxColumn colCategory = null!;
-        private DataGridViewTextBoxColumn colQuantity = null!;
-        private DataGridViewTextBoxColumn colStatus = null!;
-        private Label lblBookCount = null!;
     }
 }

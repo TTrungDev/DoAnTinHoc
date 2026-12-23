@@ -67,7 +67,7 @@ namespace LibraryManagement
             lblDemo.Name = "lblDemo";
             lblDemo.Size = new Size(920, 30);
             lblDemo.TabIndex = 2;
-            lblDemo.Text = "Thông tin độc giả và quỹ thư viện • Dữ liệu minh họa";
+            lblDemo.Text = "Thông tin độc giả và quỹ thư viện";
             lblDemo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlProfileCard

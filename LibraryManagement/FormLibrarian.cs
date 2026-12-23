@@ -29,6 +29,10 @@ namespace LibraryManagement
         {
             if (rbtnReader.Checked) ucReader1.BringToFront();
         }
+        private void rbtnAuPu_CheckedChanged(object? sender, EventArgs e)
+        {
+            if (rbtnAuPu.Checked) ucAuthorPublisher1.BringToFront();
+        }
         private void rbtnBorrowRecord_CheckedChanged(object? sender, EventArgs e)
         {
             if (rbtnBorrowRecord.Checked) ucBorrowRecord1.BringToFront();

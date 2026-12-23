@@ -30,8 +30,8 @@ namespace LibraryManagement.DTO
 
         public Author(DataRow row)
         {
-            ID = (int)row["ID"];
-            AuthorsName = row["AuthorsName"].ToString();
+            ID = (int)row["AuthorID"];
+            AuthorsName = row["AuthorName"].ToString() ?? "";
         }
     }
 }

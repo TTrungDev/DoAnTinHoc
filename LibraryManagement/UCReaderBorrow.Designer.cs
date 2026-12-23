@@ -30,6 +30,8 @@ namespace LibraryManagement
             lblOverdueCount = new Label();
             lblOverdueCountTitle = new Label();
             pnlBorrowList = new Panel();
+            btnRefresh = new Button();
+            btnDetail = new Button();
             lblListTitle = new Label();
             pnlBorrowFilter = new Panel();
             rdoAll = new RadioButton();
@@ -37,15 +39,6 @@ namespace LibraryManagement
             rdoReturned = new RadioButton();
             rdoOverdue = new RadioButton();
             dgvBorrow = new DataGridView();
-            colBorrowID = new DataGridViewTextBoxColumn();
-            colBorrowBook = new DataGridViewTextBoxColumn();
-            colBorrowDate = new DataGridViewTextBoxColumn();
-            colBorrowDueDate = new DataGridViewTextBoxColumn();
-            colBorrowStatus = new DataGridViewTextBoxColumn();
-            lblBorrowCount = new Label();
-            btnDetail = new Button();
-            btnRefresh = new Button();
-            btnRenew = new Button();
             pnlBorrowing.SuspendLayout();
             pnlReturned.SuspendLayout();
             pnlOverdue.SuspendLayout();
@@ -73,7 +66,7 @@ namespace LibraryManagement
             lblDemo.Name = "lblDemo";
             lblDemo.Size = new Size(920, 30);
             lblDemo.TabIndex = 2;
-            lblDemo.Text = "Theo dõi sách đang mượn, đã trả và quá hạn • Dữ liệu minh họa";
+            lblDemo.Text = "Theo dõi sách đang mượn, đã trả và quá hạn";
             lblDemo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlBorrowing
@@ -176,17 +169,44 @@ namespace LibraryManagement
             // 
             pnlBorrowList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlBorrowList.BackColor = Color.FromArgb(255, 252, 250);
-            pnlBorrowList.Controls.Add(btnRenew);
             pnlBorrowList.Controls.Add(btnRefresh);
             pnlBorrowList.Controls.Add(btnDetail);
             pnlBorrowList.Controls.Add(lblListTitle);
             pnlBorrowList.Controls.Add(pnlBorrowFilter);
             pnlBorrowList.Controls.Add(dgvBorrow);
-            pnlBorrowList.Controls.Add(lblBorrowCount);
             pnlBorrowList.Location = new Point(20, 232);
             pnlBorrowList.Name = "pnlBorrowList";
             pnlBorrowList.Size = new Size(930, 391);
             pnlBorrowList.TabIndex = 12;
+            // 
+            // btnRefresh
+            // 
+            btnRefresh.BackColor = Color.FromArgb(235, 96, 80);
+            btnRefresh.FlatAppearance.BorderSize = 0;
+            btnRefresh.FlatStyle = FlatStyle.Flat;
+            btnRefresh.ForeColor = Color.White;
+            btnRefresh.Location = new Point(621, 52);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(90, 36);
+            btnRefresh.TabIndex = 27;
+            btnRefresh.Text = "Làm mới";
+            btnRefresh.UseVisualStyleBackColor = false;
+            btnRefresh.Click += btnRefresh_Click;
+            // 
+            // btnDetail
+            // 
+            btnDetail.BackColor = Color.FromArgb(235, 96, 80);
+            btnDetail.Enabled = false;
+            btnDetail.FlatAppearance.BorderSize = 0;
+            btnDetail.FlatStyle = FlatStyle.Flat;
+            btnDetail.ForeColor = Color.White;
+            btnDetail.Location = new Point(525, 52);
+            btnDetail.Name = "btnDetail";
+            btnDetail.Size = new Size(90, 36);
+            btnDetail.TabIndex = 26;
+            btnDetail.Text = "Chi tiết";
+            btnDetail.UseVisualStyleBackColor = false;
+            btnDetail.Click += btnDetail_Click;
             // 
             // lblListTitle
             // 
@@ -305,7 +325,6 @@ namespace LibraryManagement
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvBorrow.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvBorrow.ColumnHeadersHeight = 40;
-            dgvBorrow.Columns.AddRange(new DataGridViewColumn[] { colBorrowID, colBorrowBook, colBorrowDate, colBorrowDueDate, colBorrowStatus });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -327,97 +346,6 @@ namespace LibraryManagement
             dgvBorrow.Size = new Size(900, 245);
             dgvBorrow.TabIndex = 19;
             dgvBorrow.CellFormatting += dgvBorrow_CellFormatting;
-            // 
-            // colBorrowID
-            // 
-            colBorrowID.FillWeight = 70F;
-            colBorrowID.HeaderText = "Mã phiếu";
-            colBorrowID.MinimumWidth = 6;
-            colBorrowID.Name = "colBorrowID";
-            colBorrowID.ReadOnly = true;
-            // 
-            // colBorrowBook
-            // 
-            colBorrowBook.FillWeight = 160F;
-            colBorrowBook.HeaderText = "Tên sách";
-            colBorrowBook.MinimumWidth = 6;
-            colBorrowBook.Name = "colBorrowBook";
-            colBorrowBook.ReadOnly = true;
-            // 
-            // colBorrowDate
-            // 
-            colBorrowDate.FillWeight = 90F;
-            colBorrowDate.HeaderText = "Ngày mượn";
-            colBorrowDate.MinimumWidth = 6;
-            colBorrowDate.Name = "colBorrowDate";
-            colBorrowDate.ReadOnly = true;
-            // 
-            // colBorrowDueDate
-            // 
-            colBorrowDueDate.FillWeight = 90F;
-            colBorrowDueDate.HeaderText = "Hạn trả";
-            colBorrowDueDate.MinimumWidth = 6;
-            colBorrowDueDate.Name = "colBorrowDueDate";
-            colBorrowDueDate.ReadOnly = true;
-            // 
-            // colBorrowStatus
-            // 
-            colBorrowStatus.HeaderText = "Trạng thái";
-            colBorrowStatus.MinimumWidth = 6;
-            colBorrowStatus.Name = "colBorrowStatus";
-            colBorrowStatus.ReadOnly = true;
-            // 
-            // lblBorrowCount
-            // 
-            lblBorrowCount.Font = new Font("Segoe UI", 10F);
-            lblBorrowCount.ForeColor = Color.FromArgb(111, 100, 95);
-            lblBorrowCount.Location = new Point(15, 350);
-            lblBorrowCount.Name = "lblBorrowCount";
-            lblBorrowCount.Size = new Size(900, 30);
-            lblBorrowCount.TabIndex = 25;
-            lblBorrowCount.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // btnDetail
-            // 
-            btnDetail.BackColor = Color.FromArgb(235, 96, 80);
-            btnDetail.Enabled = false;
-            btnDetail.FlatAppearance.BorderSize = 0;
-            btnDetail.FlatStyle = FlatStyle.Flat;
-            btnDetail.ForeColor = Color.White;
-            btnDetail.Location = new Point(525, 52);
-            btnDetail.Name = "btnDetail";
-            btnDetail.Size = new Size(90, 36);
-            btnDetail.TabIndex = 26;
-            btnDetail.Text = "Chi tiết";
-            btnDetail.UseVisualStyleBackColor = false;
-            // 
-            // btnRefresh
-            // 
-            btnRefresh.BackColor = Color.FromArgb(235, 96, 80);
-            btnRefresh.Enabled = false;
-            btnRefresh.FlatAppearance.BorderSize = 0;
-            btnRefresh.FlatStyle = FlatStyle.Flat;
-            btnRefresh.ForeColor = Color.White;
-            btnRefresh.Location = new Point(621, 52);
-            btnRefresh.Name = "btnRefresh";
-            btnRefresh.Size = new Size(90, 36);
-            btnRefresh.TabIndex = 27;
-            btnRefresh.Text = "Làm mới";
-            btnRefresh.UseVisualStyleBackColor = false;
-            // 
-            // btnRenew
-            // 
-            btnRenew.BackColor = Color.FromArgb(235, 96, 80);
-            btnRenew.Enabled = false;
-            btnRenew.FlatAppearance.BorderSize = 0;
-            btnRenew.FlatStyle = FlatStyle.Flat;
-            btnRenew.ForeColor = Color.White;
-            btnRenew.Location = new Point(717, 52);
-            btnRenew.Name = "btnRenew";
-            btnRenew.Size = new Size(90, 36);
-            btnRenew.TabIndex = 28;
-            btnRenew.Text = "Gia hạn";
-            btnRenew.UseVisualStyleBackColor = false;
             // 
             // UCReaderBorrow
             // 
@@ -465,14 +393,7 @@ namespace LibraryManagement
         private RadioButton rdoReturned = null!;
         private RadioButton rdoOverdue = null!;
         private DataGridView dgvBorrow = null!;
-        private DataGridViewTextBoxColumn colBorrowID = null!;
-        private DataGridViewTextBoxColumn colBorrowBook = null!;
-        private DataGridViewTextBoxColumn colBorrowDate = null!;
-        private DataGridViewTextBoxColumn colBorrowDueDate = null!;
-        private DataGridViewTextBoxColumn colBorrowStatus = null!;
-        private Label lblBorrowCount = null!;
         private Button btnRefresh;
         private Button btnDetail;
-        private Button btnRenew;
     }
 }
