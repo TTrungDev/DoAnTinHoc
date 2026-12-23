@@ -53,7 +53,7 @@ namespace LibraryManagement
             lblDemo.Name = "lblDemo";
             lblDemo.Size = new Size(920, 28);
             lblDemo.TabIndex = 1;
-            lblDemo.Text = "Tìm phiếu để tiếp nhận trả sách • Dữ liệu minh họa";
+            lblDemo.Text = "Tìm phiếu để tiếp nhận trả sách";
             lblDemo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlList

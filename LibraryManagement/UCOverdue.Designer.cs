@@ -49,7 +49,7 @@ namespace LibraryManagement
             lblDemo.Name = "lblDemo";
             lblDemo.Size = new Size(920, 28);
             lblDemo.TabIndex = 1;
-            lblDemo.Text = "Theo dõi phiếu trễ hạn • Số ngày minh họa, không tính phí thật";
+            lblDemo.Text = "Theo dõi phiếu trễ hạn";
             lblDemo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlList

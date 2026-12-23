@@ -14,9 +14,9 @@ namespace LibraryManagement
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             panel2 = new Panel();
             label1 = new Label();
             lblDemo = new Label();
@@ -79,7 +79,7 @@ namespace LibraryManagement
             lblDemo.Name = "lblDemo";
             lblDemo.Size = new Size(920, 28);
             lblDemo.TabIndex = 1;
-            lblDemo.Text = "Lập phiếu mượn thử • Không ghi cơ sở dữ liệu";
+            lblDemo.Text = "Lập phiếu mượn thử";
             lblDemo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // panel1
@@ -126,6 +126,7 @@ namespace LibraryManagement
             // 
             // cboFindBook
             // 
+            cboFindBook.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             cboFindBook.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             cboFindBook.AutoCompleteSource = AutoCompleteSource.ListItems;
             cboFindBook.FormattingEnabled = true;
@@ -137,6 +138,7 @@ namespace LibraryManagement
             // 
             // cboFindReader
             // 
+            cboFindReader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             cboFindReader.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             cboFindReader.AutoCompleteSource = AutoCompleteSource.ListItems;
             cboFindReader.FormattingEnabled = true;
@@ -148,6 +150,7 @@ namespace LibraryManagement
             // 
             // txtQuantityBook
             // 
+            txtQuantityBook.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             txtQuantityBook.Location = new Point(510, 154);
             txtQuantityBook.Name = "txtQuantityBook";
             txtQuantityBook.Size = new Size(110, 30);
@@ -277,7 +280,7 @@ namespace LibraryManagement
             // 
             // txtRemainingQuantityBook
             // 
-            txtRemainingQuantityBook.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtRemainingQuantityBook.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             txtRemainingQuantityBook.BorderStyle = BorderStyle.FixedSingle;
             txtRemainingQuantityBook.Font = new Font("Segoe UI", 10F);
             txtRemainingQuantityBook.ForeColor = Color.FromArgb(73, 52, 45);
@@ -289,7 +292,7 @@ namespace LibraryManagement
             // 
             // dtpReturnBook
             // 
-            dtpReturnBook.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            dtpReturnBook.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             dtpReturnBook.Format = DateTimePickerFormat.Short;
             dtpReturnBook.Location = new Point(640, 154);
             dtpReturnBook.Name = "dtpReturnBook";
@@ -340,30 +343,30 @@ namespace LibraryManagement
             // 
             dgvBorrowDetails.AllowUserToAddRows = false;
             dgvBorrowDetails.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(255, 245, 238);
-            dgvBorrowDetails.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(255, 245, 238);
+            dgvBorrowDetails.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvBorrowDetails.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvBorrowDetails.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvBorrowDetails.BackgroundColor = Color.White;
             dgvBorrowDetails.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(235, 96, 80);
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dataGridViewCellStyle5.ForeColor = Color.White;
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            dgvBorrowDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(235, 96, 80);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvBorrowDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvBorrowDetails.ColumnHeadersHeight = 38;
             dgvBorrowDetails.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = SystemColors.Window;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle6.ForeColor = Color.FromArgb(73, 52, 45);
-            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(250, 219, 216);
-            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(73, 52, 45);
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dgvBorrowDetails.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(250, 219, 216);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(73, 52, 45);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvBorrowDetails.DefaultCellStyle = dataGridViewCellStyle3;
             dgvBorrowDetails.EnableHeadersVisualStyles = false;
             dgvBorrowDetails.GridColor = Color.FromArgb(234, 217, 204);
             dgvBorrowDetails.Location = new Point(15, 48);

@@ -30,8 +30,8 @@ namespace LibraryManagement
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormLibrarian));
             panel2 = new Panel();
+            ucAuthorPublisher1 = new UCAuthorPublisher();
             ucCategory1 = new UCCategory();
             ucBook1 = new UCBook();
             ucReader1 = new UCReader();
@@ -39,8 +39,8 @@ namespace LibraryManagement
             ucReturnRecord1 = new UCReturnRecord();
             ucStatistical1 = new UCStatistical();
             ucOverdue1 = new UCOverdue();
-            pictureBox1 = new PictureBox();
             panel1 = new Panel();
+            rbtnAuPu = new RadioButton();
             lblLibraryBrand = new Label();
             lblLibraryRole = new Label();
             pnlSidebarDivider = new Panel();
@@ -53,13 +53,13 @@ namespace LibraryManagement
             rbtnBorrowRecord = new RadioButton();
             rbtnCategory = new RadioButton();
             panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
             // panel2
             // 
             panel2.BackColor = Color.FromArgb(255, 245, 238);
+            panel2.Controls.Add(ucAuthorPublisher1);
             panel2.Controls.Add(ucCategory1);
             panel2.Controls.Add(ucBook1);
             panel2.Controls.Add(ucReader1);
@@ -72,6 +72,19 @@ namespace LibraryManagement
             panel2.Name = "panel2";
             panel2.Size = new Size(972, 653);
             panel2.TabIndex = 6;
+            // 
+            // ucAuthorPublisher1
+            // 
+            ucAuthorPublisher1.AutoScroll = true;
+            ucAuthorPublisher1.AutoScrollMinSize = new Size(950, 630);
+            ucAuthorPublisher1.BackColor = Color.FromArgb(255, 245, 238);
+            ucAuthorPublisher1.Dock = DockStyle.Fill;
+            ucAuthorPublisher1.Font = new Font("Segoe UI", 10F);
+            ucAuthorPublisher1.ForeColor = Color.FromArgb(73, 52, 45);
+            ucAuthorPublisher1.Location = new Point(0, 0);
+            ucAuthorPublisher1.Name = "ucAuthorPublisher1";
+            ucAuthorPublisher1.Size = new Size(972, 653);
+            ucAuthorPublisher1.TabIndex = 7;
             // 
             // ucCategory1
             // 
@@ -157,20 +170,10 @@ namespace LibraryManagement
             ucOverdue1.Size = new Size(972, 653);
             ucOverdue1.TabIndex = 5;
             // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(60, 12);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(70, 65);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 0;
-            pictureBox1.TabStop = false;
-            // 
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(73, 52, 45);
-            panel1.Controls.Add(pictureBox1);
+            panel1.Controls.Add(rbtnAuPu);
             panel1.Controls.Add(lblLibraryBrand);
             panel1.Controls.Add(lblLibraryRole);
             panel1.Controls.Add(pnlSidebarDivider);
@@ -188,11 +191,33 @@ namespace LibraryManagement
             panel1.Size = new Size(190, 653);
             panel1.TabIndex = 9;
             // 
+            // rbtnAuPu
+            // 
+            rbtnAuPu.Appearance = Appearance.Button;
+            rbtnAuPu.BackColor = Color.FromArgb(73, 52, 45);
+            rbtnAuPu.Cursor = Cursors.Hand;
+            rbtnAuPu.FlatAppearance.BorderSize = 0;
+            rbtnAuPu.FlatAppearance.CheckedBackColor = Color.FromArgb(235, 96, 80);
+            rbtnAuPu.FlatAppearance.MouseDownBackColor = Color.FromArgb(210, 78, 65);
+            rbtnAuPu.FlatAppearance.MouseOverBackColor = Color.FromArgb(95, 72, 63);
+            rbtnAuPu.FlatStyle = FlatStyle.Flat;
+            rbtnAuPu.Font = new Font("Segoe UI", 10.8F);
+            rbtnAuPu.ForeColor = Color.White;
+            rbtnAuPu.Location = new Point(5, 250);
+            rbtnAuPu.Name = "rbtnAuPu";
+            rbtnAuPu.Size = new Size(180, 50);
+            rbtnAuPu.TabIndex = 8;
+            rbtnAuPu.TabStop = true;
+            rbtnAuPu.Text = "Tác giả và NXB";
+            rbtnAuPu.TextAlign = ContentAlignment.MiddleCenter;
+            rbtnAuPu.UseVisualStyleBackColor = false;
+            rbtnAuPu.CheckedChanged += rbtnAuPu_CheckedChanged;
+            // 
             // lblLibraryBrand
             // 
             lblLibraryBrand.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             lblLibraryBrand.ForeColor = Color.White;
-            lblLibraryBrand.Location = new Point(0, 78);
+            lblLibraryBrand.Location = new Point(0, 10);
             lblLibraryBrand.Name = "lblLibraryBrand";
             lblLibraryBrand.Size = new Size(190, 33);
             lblLibraryBrand.TabIndex = 1;
@@ -203,7 +228,7 @@ namespace LibraryManagement
             // 
             lblLibraryRole.Font = new Font("Segoe UI", 9F);
             lblLibraryRole.ForeColor = Color.FromArgb(224, 207, 196);
-            lblLibraryRole.Location = new Point(0, 111);
+            lblLibraryRole.Location = new Point(0, 43);
             lblLibraryRole.Name = "lblLibraryRole";
             lblLibraryRole.Size = new Size(190, 23);
             lblLibraryRole.TabIndex = 2;
@@ -317,7 +342,7 @@ namespace LibraryManagement
             rbtnReader.FlatStyle = FlatStyle.Flat;
             rbtnReader.Font = new Font("Segoe UI", 10.8F);
             rbtnReader.ForeColor = Color.White;
-            rbtnReader.Location = new Point(5, 250);
+            rbtnReader.Location = new Point(5, 195);
             rbtnReader.Name = "rbtnReader";
             rbtnReader.Size = new Size(180, 50);
             rbtnReader.TabIndex = 2;
@@ -339,7 +364,7 @@ namespace LibraryManagement
             rbtnBook.FlatStyle = FlatStyle.Flat;
             rbtnBook.Font = new Font("Segoe UI", 10.8F);
             rbtnBook.ForeColor = Color.White;
-            rbtnBook.Location = new Point(5, 195);
+            rbtnBook.Location = new Point(5, 140);
             rbtnBook.Name = "rbtnBook";
             rbtnBook.Size = new Size(180, 50);
             rbtnBook.TabIndex = 1;
@@ -384,7 +409,7 @@ namespace LibraryManagement
             rbtnCategory.FlatStyle = FlatStyle.Flat;
             rbtnCategory.Font = new Font("Segoe UI", 10.8F);
             rbtnCategory.ForeColor = Color.White;
-            rbtnCategory.Location = new Point(5, 140);
+            rbtnCategory.Location = new Point(5, 85);
             rbtnCategory.Name = "rbtnCategory";
             rbtnCategory.Size = new Size(180, 50);
             rbtnCategory.TabIndex = 0;
@@ -409,7 +434,6 @@ namespace LibraryManagement
             Text = "Quản Lý Thư Viện (Thủ Thư)";
             Load += FormLibrarian_Load;
             panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel1.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -432,9 +456,10 @@ namespace LibraryManagement
         private UCReturnRecord ucReturnRecord1;
         private UCBorrowRecord ucBorrowRecord1;
         private UCReader ucReader1;
-        private PictureBox pictureBox1;
         private Label lblLibraryBrand;
         private Label lblLibraryRole;
         private Panel pnlSidebarDivider;
+        private RadioButton rbtnAuPu;
+        private UCAuthorPublisher ucAuthorPublisher1;
     }
 }

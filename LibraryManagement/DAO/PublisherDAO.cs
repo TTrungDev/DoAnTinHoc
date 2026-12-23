@@ -37,11 +37,11 @@ namespace LibraryManagement.DAO
         }
 
         //Tìm NXB theo tên (LIKE)
-        public List<Publisher> SearchPublishers(string PublisherName)
+        public List<Publisher> SearchPublishers(string keyword)
         {
             List<Publisher> publishers = new List<Publisher>();
-            string query = "EXEC USP_SearchPublishers @PublisherName";
-            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { PublisherName });
+            string query = "EXEC USP_SearchPublishers @keyword";
+            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { keyword });
             foreach (DataRow item in data.Rows)
             {
                 Publisher publisher = new Publisher(item);
@@ -53,20 +53,15 @@ namespace LibraryManagement.DAO
         //Thêm NXB
         public bool AddPublisher(Publisher publisher)
         {
-            string query = "EXEC USP_AddPublisher @name , @ID";
-            object result = DataProvider.Instance.ExecuteScalar(query, new object[] { publisher.Name,publisher.ID });
-            if (result != null && int.TryParse(result.ToString(), out int newPublisherId))
-            {
-                publisher.ID = newPublisherId;
-                return true;
-            }
-            return false;
+            string query = "EXEC USP_AddPublisher @publisherName";
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { publisher.Name });
+            return result > 0;
         }
 
         //Sửa NXB theo publisher.ID
         public bool UpdatePublisher(Publisher publisher)
         {
-            string query = "EXEC USP_UpdatePublisher @publisherId , @name";
+            string query = "EXEC USP_UpdatePublisher @publisherId , @publisherName";
             int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { publisher.ID, publisher.Name });
             return result > 0;
         }

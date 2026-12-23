@@ -37,10 +37,10 @@ namespace LibraryManagement.DAO
         }
 
         //Tìm tác giả theo tên (LIKE)
-        public List<Author> SearchAuthors(string AuthorsName)
+        public List<Author> SearchAuthors(string keyword)
         {
-            string query = "EXEC USP_SearchAuthors @AthorsName";
-            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { AuthorsName});
+            string query = "EXEC USP_SearchAuthors @keyword";
+            DataTable data = DataProvider.Instance.ExecuteQuery(query, new object[] { keyword });
             List<Author> authors = new List<Author>();
             foreach (DataRow item in data.Rows)
             {
@@ -53,16 +53,16 @@ namespace LibraryManagement.DAO
         //Thêm tác giả
         public bool AddAuthor(Author author)
         {
-            string query = "EXEC USP_AddAuthor @name , @ID";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { author.AuthorsName,author.ID });
+            string query = "EXEC USP_AddAuthor @authorName";
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { author.AuthorsName });
             return result > 0;
         }
 
         //Sửa tác giả theo author.ID
         public bool UpdateAuthor(Author author)
         {
-            string query = "EXEC USP_UpdateAuthor @name , @ID";
-            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { author.AuthorsName, author.ID });
+            string query = "EXEC USP_UpdateAuthor @authorId , @authorName";
+            int result = DataProvider.Instance.ExecuteNoQuery(query, new object[] { author.ID, author.AuthorsName });
             return result > 0;
         }
 
