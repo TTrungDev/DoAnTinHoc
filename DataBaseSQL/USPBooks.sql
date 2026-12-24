@@ -29,6 +29,7 @@ BEGIN
     JOIN Authors A ON B.AuthorID = A.AuthorID
     JOIN Publishers P ON B.PublisherID = P.PublisherID
     WHERE Title LIKE '%' + @keyword + '%'
+            OR B.BookID LIKE '%' + @keyword + '%'
 END
 GO
 
