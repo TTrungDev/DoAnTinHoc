@@ -4,7 +4,6 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Nhà xuất bản (bảng Publishers)</summary>
    public class Publisher
     {
         private int iD;

@@ -4,7 +4,6 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Chi tiết phiếu mượn (bảng BorrowDetails). ReturnDate = null là chưa trả. BookTitle/BorrowDate/DueDate chỉ có khi query JOIN</summary>
     public class BorrowDetail
     {
         private int iD;
@@ -62,7 +61,6 @@ namespace LibraryManagement.DTO
             get { return dueDate; }
             set { dueDate = value; }
         }
-        /// <summary>Số ngày trễ: (ngày trả, hoặc hôm nay nếu chưa trả) trừ hạn trả; không trễ thì bằng 0</summary>
         public int DaysLate
         {
             get

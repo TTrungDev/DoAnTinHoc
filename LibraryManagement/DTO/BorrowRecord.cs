@@ -4,7 +4,6 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Phiếu mượn (bảng BorrowRecords). Details chứa các cuốn trong phiếu, dùng khi lập phiếu mới</summary>
     public class BorrowRecord
     {
         private int iD;

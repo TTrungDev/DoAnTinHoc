@@ -4,7 +4,6 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Cấu hình hệ thống (bảng Settings)</summary>
     public class Setting
     {
         private string key;

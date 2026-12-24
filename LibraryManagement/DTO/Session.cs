@@ -5,11 +5,17 @@ namespace LibraryManagement.DTO
 {
     public class Session
     {
-        public int ID { get; }
-        public int UserID { get; }
-        public string Username { get; }
-        public string Role { get; }
-        public string FullName { get; }
+        private int iD;
+        private int userID;
+        private string username;
+        private string role;
+        private string fullName;
+
+        public int ID { get => iD; set => iD = value; }
+        public int UserID { get => userID; set => userID = value; }
+        public string Username { get => username; set => username = value; }
+        public string Role { get => role; set => role = value; }
+        public string FullName { get => fullName; set => fullName = value; }
 
         public Session(int id, int userId, string username, string role, string fullName)
         {

@@ -4,7 +4,6 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Một dòng sách quá hạn chưa trả (kết quả query, không phải bảng). FineAmount là phạt tạm tính đến hôm nay</summary>
     public class OverdueItem
     {
         private int borrowID;

@@ -4,7 +4,6 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Thể loại sách (bảng Categories)</summary>
    public class Category
     {
         private int iD;

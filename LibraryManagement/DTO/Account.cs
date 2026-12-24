@@ -4,7 +4,6 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Tài khoản đăng nhập (bảng Accounts). Role: Admin, Librarian, Reader. FullName lấy từ Users khi JOIN</summary>
     public class Account
     {
         private int iD;

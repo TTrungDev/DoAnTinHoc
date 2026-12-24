@@ -4,7 +4,6 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Tổng hợp mượn/trả trong một khoảng ngày (kết quả query)</summary>
     public class BorrowSummary
     {
         private int totalBorrowed;

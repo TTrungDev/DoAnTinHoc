@@ -4,42 +4,29 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Độc giả (bảng Users). Balance là số dư quỹ</summary>
     public class Reader
     {
         private int iD;
         private string fullName;
         private DateTime? birthDate;
         private string gender;
+        private string phoneNumber;
+        private string email;
+        private string address;
+        private decimal balance;
+        private DateTime createdAt;
 
-        public int ID
-        {
-            get { return iD; }
-            set { iD = value; }
-        }
 
-        public string FullName
-        {
-            get { return fullName; }
-            set { fullName = value; }
-        }
 
-        public DateTime? BirthDate
-        {
-            get { return birthDate; }
-            set { birthDate = value; }
-        }
-
-        public string Gender
-        {
-            get { return gender; }
-            set { gender = value; }
-        }
-        public string PhoneNumber { get; set; } = "";
-        public string Email { get; set; } = "";
-        public string Address { get; set; } = "";
-        public decimal Balance { get; set; }
-        public DateTime CreatedAt { get; set; }
+        public int ID { get => iD; set => iD = value; }
+        public string FullName { get => fullName; set => fullName = value; }
+        public DateTime? BirthDate { get => birthDate; set => birthDate = value; }
+        public string Gender { get => gender; set => gender = value; }
+        public string PhoneNumber { get => phoneNumber; set => phoneNumber = value; }
+        public string Email { get => email; set => email = value; }
+        public string Address { get => address; set => address = value; }
+        public decimal Balance { get => balance; set => balance = value; }
+        public DateTime CreatedAt { get => createdAt; set => createdAt = value; }
 
         public Reader() { }
 

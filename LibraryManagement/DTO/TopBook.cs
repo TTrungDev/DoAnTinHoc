@@ -4,7 +4,6 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Sách được mượn nhiều (kết quả query)</summary>
     public class TopBook
     {
         private int bookID;

@@ -4,7 +4,6 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Thống kê mượn/trả theo ngày (kết quả query)</summary>
     public class BorrowStat
     {
         private DateTime date;

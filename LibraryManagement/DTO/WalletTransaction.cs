@@ -4,7 +4,6 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Giao dịch quỹ (bảng WalletTransactions). Amount dương = nạp, âm = trừ phạt; TransType: Deposit, Fine</summary>
     public class WalletTransaction
     {
         private int id;
@@ -13,6 +12,7 @@ namespace LibraryManagement.DTO
         private string transType;
         private string note;
         private int? createdBy;
+        private DateTime createdAt;
 
         public int ID
         {
@@ -49,7 +49,8 @@ namespace LibraryManagement.DTO
             get { return createdBy; }
             set { createdBy = value; }
         }
-        public DateTime CreatedAt { get; set; }
+
+        public DateTime CreatedAt { get => createdAt; set => createdAt = value; }
 
         public WalletTransaction() { }
         public WalletTransaction(int id, int userID, decimal amount, string transType, string note, int? createdBy, DateTime createdAt)

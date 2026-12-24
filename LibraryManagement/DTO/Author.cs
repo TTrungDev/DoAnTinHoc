@@ -4,7 +4,6 @@ using System.Data;
 
 namespace LibraryManagement.DTO
 {
-    /// <summary>Tác giả (bảng Authors)</summary>
     public class Author
     {
         private int iD;
